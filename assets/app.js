@@ -223,7 +223,7 @@
         const btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'שולח...';
         try {
           if (C.formEndpoint) {
-            const data = { form: 'order' }; fd.forEach((v, k) => { if (typeof v === 'string' && k !== 'bot-field') data[k] = v; });
+            const data = { form: 'order' }; fd.forEach((v, k) => { if (typeof v === 'string' && k !== 'bot-field') data[k] = v; }); const ph = (data.phone || '').replace(/\D/g, ''); if (ph.length >= 9) data.phone = ph.slice(0, 3) + '-' + ph.slice(3);
             data.photos = []; for (let i = 0; i < items.length; i++) if (items[i].photo) data.photos.push({ name: orderNo + '-item' + (i + 1) + '.jpg', data: items[i].photo });
             await fetch(C.formEndpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
           } else {
