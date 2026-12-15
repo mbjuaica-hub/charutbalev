@@ -1,0 +1,255 @@
+/* תפילה חרוטה – לוגיקת האתר: טעינת מוצרים מהגיליון, עגלה, הזמנה */
+(function () {
+  const C = window.SITE_CONFIG;
+  const $ = (s, el) => (el || document).querySelector(s);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ils = (n) => '₪' + Number(n || 0).toLocaleString('he-IL');
+  const qs = (k) => new URLSearchParams(location.search).get(k);
+  const yes = (v) => /^(כן|yes|true|1|v|✓)$/i.test(String(v || '').trim());
+
+  const WA_ICON = '<svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>';
+  const CART_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>';
+  // תמונת ברירת מחדל כשעוד אין תמונה למוצר
+  const placeholder = (label) => '<svg viewBox="0 0 200 200" width="60%" role="img" aria-label="' + esc(label || 'סידור') + '"><rect x="50" y="30" width="100" height="140" rx="6" fill="#1E3A5F"/><rect x="58" y="38" width="84" height="124" rx="3" fill="none" stroke="#B08D4A" stroke-width="2"/><text x="100" y="92" text-anchor="middle" font-family="Frank Ruhl Libre,serif" font-size="22" fill="#D9BE86">סידור</text><path d="M100 108c-6-8-18-4-14 5 3 6 14 13 14 13s11-7 14-13c4-9-8-13-14-5z" fill="#D9BE86"/></svg>';
+  const wa = (text) => 'https://wa.me/' + C.whatsapp + (text ? '?text=' + encodeURIComponent(text) : '');
+
+  /* ---------- מבנה משותף: כותרת, תחתית, וואטסאפ ---------- */
+  function chrome() {
+    const page = document.body.dataset.page;
+    const nav = [['index.html', 'דף הבית', 'home'], ['index.html#cats', 'קטגוריות', 'cats'], ['about.html', 'אודותינו', 'about'], ['index.html#how', 'איך מזמינים', 'how'], ['contact', 'צור קשר', 'contact']];
+    const links = nav.map(([h, t, k]) => {
+      const href = k === 'contact' ? wa('היי, הגעתי מהאתר תפילה חרוטה') : h;
+      const ext = k === 'contact' ? ' target="_blank" rel="noopener"' : '';
+      return '<a href="' + href + '"' + ext + (k === page ? ' aria-current="page"' : '') + '>' + t + '</a>';
+    }).join('');
+    document.body.insertAdjacentHTML('afterbegin',
+      '<a class="skip" href="#main">דילוג לתוכן</a>' +
+      '<aside class="strip" aria-label="הודעה">משלוח לכל הארץ ב־' + C.shippingPrice + ' ₪ · ' + C.shippingDays + ' · הקדשה אישית על כל סידור</aside>' +
+      '<header class="site"><div class="wrap">' +
+      '<a class="brand" href="index.html"><span class="mono" aria-hidden="true">MB</span><span><b>' + C.siteName + '</b><small>' + C.tagline + '</small></span></a>' +
+      '<nav class="main" id="mainnav" aria-label="תפריט ראשי">' + links + '</nav>' +
+      '<div style="display:flex;gap:10px;align-items:center"><a class="cart-btn" href="cart.html">' + CART_ICON + '<span>עגלה (<span id="cartCount" aria-live="polite">0</span>)</span></a>' +
+      '<button class="menu-btn" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="mainnav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E3A5F" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>' +
+      '</div></header>');
+    document.body.insertAdjacentHTML('beforeend',
+      '<footer class="site"><div class="wrap">' +
+      '<div><strong>' + C.siteName + '</strong><br>סידורים, תהילים, מחזורים ותיקי טלית ותפילין<br>' + C.tagline + '</div>' +
+      '<div>טלפון / וואטסאפ: <a href="tel:0' + C.whatsapp.slice(3) + '">' + C.phoneDisplay + '</a><br>מייל: <a href="mailto:' + C.email + '">' + C.email + '</a><br><a href="' + C.instagram + '" target="_blank" rel="noopener">אינסטגרם</a></div>' +
+      '<div><a href="terms.html">תקנון האתר</a><br><a href="terms.html#returns">מדיניות ביטולים והחזרות</a><br><a href="cancel.html">ביטול עסקה</a><br><a href="privacy.html">מדיניות פרטיות</a><br><a href="accessibility.html">הצהרת נגישות</a></div>' +
+      '</div><div class="copy">© ' + new Date().getFullYear() + ' ' + C.siteName + ' · מיכאל ביטון, M.B JUDAICA · עוסק פטור' + (C.businessId ? ' ' + C.businessId : '') + (C.address ? ' · ' + C.address : '') + '</div></footer>' +
+      '<aside class="wa-float" aria-label="וואטסאפ"><a class="wa-btn" href="' + wa('היי, יש לי שאלה על סידור מהאתר') + '" target="_blank" rel="noopener" aria-label="שליחת הודעה בוואטסאפ">' + WA_ICON + '</a>' +
+      '<div class="wa-bubble" role="status"><button type="button" aria-label="סגירה">✕</button>שאלה על סידור או הקדשה? כתבו לנו בוואטסאפ</div></aside>' +
+      '<div class="toast" role="status" aria-live="polite"></div>');
+    window.__reveal = () => { const els = document.querySelectorAll('main section, main .card, .steps .step, .story > div'); const rm = matchMedia('(prefers-reduced-motion: reduce)').matches; if (!('IntersectionObserver' in window) || rm) return; const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -40px 0px' }); els.forEach((el) => { if (el.classList.contains('rv')) return; const r = el.getBoundingClientRect(); if (r.top < innerHeight) return; el.classList.add('rv'); io.observe(el); }); };
+    setTimeout(() => window.__reveal(), 50);
+    const sv = document.getElementById('storyVideo');
+    if (sv && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) { new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { sv.play().catch(() => {}); } else sv.pause(); }), { threshold: .5 }).observe(sv); }
+    const cf = document.getElementById('cancelForm');
+    if (cf && C.formEndpoint) cf.addEventListener('submit', async (e) => { e.preventDefault(); if (cf['bot-field'] && cf['bot-field'].value) return; const d = { form: 'cancel' }; new FormData(cf).forEach((v, k) => { if (k !== 'bot-field' && k !== 'form-name') d[k] = v; }); const b = cf.querySelector('button[type=submit]'); b.disabled = true; b.textContent = 'שולח...'; try { await fetch(C.formEndpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) }); location.href = 'cancel-thanks.html'; } catch (x) { b.disabled = false; b.textContent = 'שליחת הודעת ביטול'; alert('ההודעה לא נשלחה. אפשר לנסות שוב או לכתוב לנו בוואטסאפ 053-957-0987'); } });
+    document.querySelectorAll('[data-c]').forEach((el) => { const v = C[el.dataset.c]; if (v) el.textContent = (el.dataset.pre || '') + v; });
+    const mb = $('.menu-btn'), mn = $('#mainnav');
+    mb.addEventListener('click', () => { const o = mn.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+    const bub = $('.wa-bubble');
+    try { if (!sessionStorage.getItem('waClosed')) setTimeout(() => bub.classList.add('show'), 4000); } catch (e) {}
+    bub.querySelector('button').addEventListener('click', () => { bub.classList.remove('show'); try { sessionStorage.setItem('waClosed', '1'); } catch (e) {} });
+    updateCount();
+  }
+  function toast(msg) { const t = $('.toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600); }
+
+  /* ---------- מוצרים ---------- */
+  const HEB = { 'מזהה': 'id', 'שם': 'name', 'שם המוצר': 'name', 'קטגוריה': 'category', 'מחיר': 'price', 'תיאור': 'description', 'נוסח': 'nusach', 'תמונה': 'image', 'תמונה 1': 'image', 'תמונה 2': 'image2', 'תמונה 3': 'image3', 'מומלץ': 'featured', 'מוצג באתר': 'active', 'מוצג': 'active', 'הקדשה': 'dedication', 'תמונה לחריטה': 'photo', 'אפשרויות': 'options', 'תוספות': 'addons', 'תמונות לפי צבע': 'colorImages' };
+  function parseCSV(text) {
+    const rows = []; let row = [], f = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(f); f = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+      else f += c;
+    }
+    if (f !== '' || row.length) { row.push(f); rows.push(row); }
+    const head = (rows.shift() || []).map((h) => { h = h.trim(); return HEB[h] || h.toLowerCase(); });
+    return rows.filter((r) => r.some((x) => x.trim())).map((r) => { const o = {}; head.forEach((h, i) => (o[h] = (r[i] || '').trim())); return o; });
+  }
+  // קישור שיתוף מגוגל דרייב -> קישור תמונה ישיר
+  function img(u) {
+    u = (u || '').trim(); if (!u) return '';
+    const m = u.match(/\/d\/([\w-]{20,})/) || u.match(/[?&]id=([\w-]{20,})/);
+    return m && /google\./.test(u) ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1200' : u;
+  }
+  function slug(s, i) { return (s || 'p').replace(/\s+/g, '-').replace(/[^\w֐-׿-]/g, '') + '-' + i; }
+  let _products;
+  async function products() {
+    if (_products) return _products;
+    let list = [];
+    try {
+      if (C.productsCsvUrl) { const r = await fetch(C.productsCsvUrl, { cache: 'no-store' }); list = parseCSV(await r.text()); }
+      else { const r = await fetch('data/products.json', { cache: 'no-store' }); list = await r.json(); }
+    } catch (e) { console.error('טעינת מוצרים נכשלה', e); }
+    _products = list.map((p, i) => ({
+      ...p, id: p.id || slug(p.name, i + 2), price: Number(String(p.price || '').replace(/[^\d.]/g, '')) || 0,
+      images: [p.image, p.image2, p.image3].map(img).filter(Boolean),
+      options: (p.options || '').split(';').map((g) => g.trim()).filter(Boolean).map((g) => { const k = g.indexOf('='); const vals = (k > -1 ? g.slice(k + 1) : g).split('|').map((x) => x.trim()).filter(Boolean).map((x) => { const m = x.match(/^(.*?)\s*\+\s*(\d+)\s*(?:₪|ש"?ח)?$/); return m ? { v: m[1].trim(), add: Number(m[2]) } : { v: x, add: 0 }; }); const label = k > -1 ? g.slice(0, k).trim() : (vals.every((o) => /זהב|כסף/.test(o.v)) ? 'צבע ההטבעה' : 'בחירה'); return { label, vals }; }).filter((g) => g.vals.length),
+      colorImgs: Object.fromEntries((p.colorImages || '').split('|').map((s) => { const k = s.indexOf('='); return k > -1 ? [s.slice(0, k).trim(), img(s.slice(k + 1).trim())] : null; }).filter((e) => e && e[0] && e[1])),
+      addons: (p.addons || '').split('|').map((s) => s.trim()).filter(Boolean).map((s) => { const [n, pr, fl] = s.split(':').map((x) => (x || '').trim()); return { name: n, price: Number(String(pr || '').replace(/[^\d.]/g, '')) || 0, flag: fl || '' }; }).filter((a) => a.name)
+    })).filter((p) => p.name && p.images.length && (p.active === undefined || p.active === '' || yes(p.active)));
+    return _products;
+  }
+  function categories(list) {
+    const found = [...new Set(list.map((p) => p.category).filter(Boolean))];
+    const order = C.categoryOrder.concat(found.filter((c) => !C.categoryOrder.includes(c)));
+    return order.map((name) => ({ name, items: list.filter((p) => p.category === name) })).filter((c) => c.items.length);
+  }
+  const media = (p, cls) => '<div class="media' + (cls ? ' ' + cls : '') + '">' + (p && p.images && p.images[0] ? '<img src="' + esc(p.images[0]) + '" alt="' + esc(p.name) + '" loading="lazy">' : placeholder(p && p.name)) + '</div>';
+  const card = (p) => '<a class="card" href="product.html?id=' + encodeURIComponent(p.id) + '">' + media(p) + '<div class="info"><span class="name">' + esc(p.name) + '</span>' + (p.nusach ? '<span class="meta">נוסח ' + esc(p.nusach) + '</span>' : '') + '<span class="price">' + (p.price ? ils(p.price) : 'מחיר בפנייה') + '</span></div></a>';
+
+  /* ---------- עגלה ---------- */
+  const CK = 'cb_cart';
+  const cart = { get() { try { return JSON.parse(localStorage.getItem(CK)) || []; } catch (e) { return []; } }, set(v) { try { localStorage.setItem(CK, JSON.stringify(v)); } catch (e) { toast('הדפדפן לא שמר את העגלה. נסו להעלות תמונה קטנה יותר.'); throw e; } updateCount(); } };
+  function updateCount() { const el = $('#cartCount'); if (el) el.textContent = cart.get().reduce((a, b) => a + b.qty, 0); }
+  // מקטין תמונה לפני שמירה (כדי שתיכנס בזיכרון הדפדפן)
+  function shrink(file, max = 1400) {
+    return new Promise((res, rej) => {
+      const r = new FileReader(); r.onerror = rej;
+      r.onload = () => { const im = new Image(); im.onerror = rej; im.onload = () => { const s = Math.min(1, max / Math.max(im.width, im.height)); const cv = document.createElement('canvas'); cv.width = Math.round(im.width * s); cv.height = Math.round(im.height * s); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); res(cv.toDataURL('image/jpeg', 0.85)); }; im.src = r.result; };
+      r.readAsDataURL(file);
+    });
+  }
+
+  /* ---------- עמודים ---------- */
+  const pages = {
+    async home() {
+      const list = await products();
+      const cats = categories(list);
+      $('#catGrid').innerHTML = cats.map((c) => '<a class="card" href="category.html?c=' + encodeURIComponent(c.name) + '">' + media(c.items.find((p) => p.images.length) || c.items[0]) + '<div class="info"><span class="name">' + esc(c.name) + '</span><span class="meta">' + (c.items.length ? (c.items.length === 1 ? 'מוצר אחד' : c.items.length + ' מוצרים') : 'בקרוב') + '</span></div></a>').join('');
+      const feat = list.filter((p) => yes(p.featured)).sort((x, y) => (y.images.length ? 1 : 0) - (x.images.length ? 1 : 0));
+      $('#featGrid').innerHTML = feat.length ? feat.map(card).join('') : '<p class="empty">כאן יופיעו המוצרים שתסמן "מומלץ" בגיליון.</p>'; setTimeout(() => window.__reveal && window.__reveal(), 30);
+      const best = list.find((p) => p.category === 'סידורים בהנצחה אישית');
+      if (!best) { const bs = document.querySelector('section[aria-labelledby="bestH"]'); if (bs) bs.style.display = 'none'; const gh = document.querySelector('.hero .btn.ghost'); if (gh) gh.style.display = 'none'; }
+      if (best) { $('#bestPrice').textContent = ils(best.price); $('#bestLink').href = 'product.html?id=' + encodeURIComponent(best.id); if (best.images[0]) $('#bestMedia').innerHTML = '<img src="' + esc(best.images[0]) + '" alt="' + esc(best.name) + '">'; }
+    },
+    async category() {
+      const name = qs('c') || '';
+      const list = (await products()).filter((p) => p.category === name);
+      document.title = name + ' | ' + C.siteName;
+      $('#catTitle').textContent = name || 'קטגוריה';
+      $('#crumbName').textContent = name;
+      $('#catGrid').innerHTML = list.length ? list.map(card).join('') : '<p class="empty" style="grid-column:1/-1">המוצרים בקטגוריה הזאת יעלו בקרוב. מחפשים משהו מסוים? <a href="' + wa('היי, אני מחפש ' + name) + '" target="_blank" rel="noopener">כתבו לנו בוואטסאפ</a></p>';
+    },
+    async product() {
+      const p = (await products()).find((x) => x.id === qs('id'));
+      const root = $('#prod');
+      if (!p) { root.innerHTML = '<div class="prose"><h1>המוצר לא נמצא</h1><p><a href="index.html">חזרה לדף הבית</a></p></div>'; return; }
+      document.title = p.name + ' | ' + C.siteName;
+      $('#crumbCat').textContent = p.category; $('#crumbCat').href = 'category.html?c=' + encodeURIComponent(p.category); $('#crumbName').textContent = p.name;
+      const photoAddon = p.addons.some((a) => a.flag === 'תמונה');
+      const showPreview = yes(p.dedication) || yes(p.photo) || photoAddon;
+      const addonsHtml = p.addons.length ? '<fieldset class="field" style="border:0;padding:0;margin:0"><legend class="lbl" style="font-weight:700;margin-bottom:6px">תוספות</legend>' + p.addons.map((a, i) => '<div class="addon"><label class="chk"><input type="checkbox" data-ai="' + i + '"><span>' + esc(a.name) + ' <b>(+' + (a.flag === 'לאות' ? ils(a.price) + ' לאות' : ils(a.price)) + ')</b></span></label>' + (a.flag === 'טקסט' || a.flag === 'לאות' ? '<input type="text" class="addon-txt" data-ai="' + i + '" hidden maxlength="40" aria-label="' + esc(a.name) + ' – הטקסט" placeholder="' + (a.flag === 'לאות' ? 'השם לרקמה (המחיר לפי מספר האותיות)' : 'מה לכתוב?') + '">' : '') + '</div>').join('') + '</fieldset>' : '';
+      const opts = p.options.map((g, gi) => '<fieldset class="field" style="border:0;padding:0;margin:0"><legend class="lbl" style="font-weight:700;margin-bottom:6px">' + esc(g.label) + '</legend><div class="pills">' + g.vals.map((o, i) => '<label><input type="radio" name="opt' + gi + '" data-label="' + esc(g.label) + '" value="' + esc(o.v) + '" data-add="' + o.add + '"' + (i ? '' : ' checked') + '><span>' + esc(o.v) + (o.add ? '&nbsp;<b>(+' + ils(o.add) + ')</b>' : '') + '</span></label>').join('') + '</div></fieldset>').join('');
+      const gal = p.images.length ? '<div class="media" id="mainImg"><img src="' + esc(p.images[0]) + '" alt="' + esc(p.name) + '"></div>' + (p.images.length > 1 ? '<div class="thumbs">' + p.images.map((u, i) => '<button type="button" aria-label="תמונה ' + (i + 1) + '" aria-pressed="' + !i + '" data-u="' + esc(u) + '"><img src="' + esc(u) + '" alt=""></button>').join('') + '</div>' : '') : media(p);
+      root.innerHTML =
+        '<div class="gallery">' + (showPreview ? '<div class="preview-cover" aria-label="תצוגה מקדימה של הכריכה"><span class="t gold" id="pvT">סידור</span>' + (yes(p.photo) ? '<div class="ph" id="pvPh">כאן תופיע<br>התמונה החרוטה</div>' : '') + '<span class="ded" id="pvD">' + (yes(p.dedication) ? 'לעילוי נשמת' : '') + '</span></div><p style="text-align:center;font-size:14px;color:var(--muted)">תצוגה מקדימה להמחשה בלבד. לפני החריטה נשלח לך סקיצה לאישור.</p>' + (p.images.length ? '<h2 class="sr">תמונות המוצר</h2>' + gal : '') : gal) + '</div>' +
+        '<form class="pinfo" id="addForm" novalidate><h1>' + esc(p.name) + '</h1><div class="price" id="pPrice" aria-live="polite">' + (p.price ? ils(p.price) : 'מחיר בפנייה') + '</div>' +
+        (p.nusach ? '<div><strong>נוסח:</strong> ' + esc(p.nusach) + '</div>' : '') +
+        (p.description ? '<p class="desc">' + esc(p.description) + '</p>' : '') + opts + addonsHtml +
+        (yes(p.dedication) || photoAddon ? '<div class="field" id="dedField"' + (yes(p.dedication) ? '' : ' hidden') + '><label for="ded">טקסט ההקדשה</label><textarea id="ded" maxlength="200" placeholder="לדוגמה: לעילוי נשמת סבא היקר..."></textarea><small>עד 200 תווים. אפשר לכתוב כמה שורות.</small></div>' : '') +
+        (yes(p.photo) || photoAddon ? '<div class="field" id="photoField"' + (yes(p.photo) ? '' : ' hidden') + '><span class="lbl">תמונה לחריטה</span><input type="file" id="photo" accept="image/*" class="sr"><label for="photo" class="btn ghost" id="photoLbl" style="font-weight:500">בחירת תמונה מהטלפון</label><small>תמונה ברורה של הפנים, באור טוב. אם צריך תמונה אחרת, נחזור אליך.</small></div>' : '') +
+        '<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="qty"><button type="button" data-d="-1" aria-label="הפחתת כמות">−</button><input id="qty" type="text" inputmode="numeric" value="1" aria-label="כמות"><button type="button" data-d="1" aria-label="הוספת כמות">+</button></div>' +
+        '<button class="btn" type="submit">הוספה לעגלה</button></div><p class="err" id="addErr" role="alert"></p>' +
+        '<ul class="trust">' + ((yes(p.photo) || p.addons.some((a) => a.flag === 'תמונה')) ? '<li>✓ בחריטת תמונה: סקיצה לאישור שלך לפני החריטה</li>' : '') + '<li>✓ משלוח ' + C.shippingPrice + ' ₪ לכל הארץ, ' + C.shippingDays + '</li><li>✓ שאלות? <a href="' + wa('היי, יש לי שאלה על ' + p.name) + '" target="_blank" rel="noopener">וואטסאפ ' + C.phoneDisplay + '</a></li></ul></form>';
+      const f = $('#addForm');
+      root.querySelectorAll('.thumbs button').forEach((b) => b.addEventListener('click', () => { $('#mainImg img').src = b.dataset.u; root.querySelectorAll('.thumbs button').forEach((x) => x.setAttribute('aria-pressed', x === b)); }));
+      f.querySelectorAll('.qty button').forEach((b) => b.addEventListener('click', () => { const q = $('#qty'); q.value = Math.max(1, Math.min(20, (parseInt(q.value) || 1) + +b.dataset.d)); }));
+      const ded = $('#ded'); if (ded) ded.addEventListener('input', () => { $('#pvD').textContent = ded.value || 'לעילוי נשמת'; });
+      f.querySelectorAll('input[type=radio][data-label]').forEach((r) => r.addEventListener('change', () => { const t = $('#pvT'); if (t) t.className = 't ' + (/כסף/.test(r.value) ? 'silver' : 'gold'); }));
+      const letters = (t) => (t.match(/\p{L}/gu) || []).length;
+      const calcAddons = () => p.addons.map((a, i) => { const cb = f.querySelector('input[type=checkbox][data-ai="' + i + '"]'); if (!cb || !cb.checked) return null; const tx = f.querySelector('.addon-txt[data-ai="' + i + '"]'); const text = tx ? tx.value.trim() : ''; return { name: a.name, flag: a.flag, text, price: a.flag === 'לאות' ? a.price * letters(text) : a.price }; }).filter(Boolean);
+      const optAdd = () => [...f.querySelectorAll('input[type=radio][data-label]:checked')].reduce((x, r) => x + (Number(r.dataset.add) || 0), 0);
+      const showColor = (v) => { const u = p.colorImgs[v]; if (!u || !$('#mainImg img')) return; $('#mainImg img').src = u; root.querySelectorAll('.thumbs button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.u === u)); };
+      const refresh = () => { const ch = calcAddons(); const oa = optAdd(); const tot = p.price + oa + ch.reduce((x, y) => x + y.price, 0); if (p.price) $('#pPrice').textContent = ils(tot) + (ch.length || oa ? ' (כולל תוספות)' : ''); const pf = $('#photoField'); if (pf && !yes(p.photo)) pf.hidden = !ch.some((a) => a.flag === 'תמונה'); const df = $('#dedField'); if (df && !yes(p.dedication)) df.hidden = !ch.some((a) => a.flag === 'תמונה'); };
+      f.querySelectorAll('input[type=checkbox][data-ai]').forEach((cb) => cb.addEventListener('change', () => { const tx = f.querySelector('.addon-txt[data-ai="' + cb.dataset.ai + '"]'); if (tx) { tx.hidden = !cb.checked; if (cb.checked) tx.focus(); } refresh(); }));
+      f.querySelectorAll('.addon-txt').forEach((tx) => tx.addEventListener('input', refresh));
+      f.querySelectorAll('input[type=radio][data-label]').forEach((r) => r.addEventListener('change', () => { showColor(r.value); refresh(); }));
+      f.querySelectorAll('input[type=radio][data-label]:checked').forEach((r) => showColor(r.value));
+      let photoData = '';
+      const ph = $('#photo');
+      if (ph) ph.addEventListener('change', async () => { if (!ph.files[0]) return; try { photoData = await shrink(ph.files[0]); $('#pvPh').innerHTML = '<img src="' + photoData + '" alt="התמונה שבחרת">'; $('#photoLbl').textContent = 'התמונה נבחרה ✓ (להחלפה לחצו כאן)'; } catch (e) { $('#addErr').textContent = 'לא הצלחנו לקרוא את התמונה. נסו תמונה אחרת.'; } });
+      f.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const opt = [...f.querySelectorAll('input[type=radio][data-label]:checked')].map((r) => r.dataset.label + ': ' + r.value + (Number(r.dataset.add) ? ' (+' + ils(Number(r.dataset.add)) + ')' : '')).join(', ');
+        const adds = calcAddons();
+        const missing = adds.find((a) => (a.flag === 'טקסט' || a.flag === 'לאות') && !a.text);
+        if (missing) { $('#addErr').textContent = 'נא לכתוב את הטקסט עבור: ' + missing.name; return; }
+        $('#addErr').textContent = '';
+        const item = { key: Date.now() + '', id: p.id, name: p.name, addons: adds, price: p.price + optAdd() + adds.reduce((x, y) => x + y.price, 0), qty: Math.max(1, parseInt($('#qty').value) || 1), option: opt, dedication: ded && !ded.closest('[hidden]') ? ded.value.trim() : '', photo: photoData, needsPhoto: yes(p.photo) || adds.some((a) => a.flag === 'תמונה'), image: ($('#mainImg img') && $('#mainImg img').getAttribute('src')) || p.images[0] || '' };
+        const c = cart.get(); c.push(item);
+        try { cart.set(c); } catch (err) { item.photo = ''; c[c.length - 1] = item; try { cart.set(c); } catch (e2) { return; } }
+        toast('נוסף לעגלה ✓');
+        f.querySelector('button[type=submit]').textContent = 'נוסף ✓ להוסיף עוד אחד?';
+      });
+    },
+    cart() {
+      const render = () => {
+        const items = cart.get();
+        const wrap = $('#cartItems');
+        if (!items.length) { wrap.innerHTML = '<div class="empty">העגלה ריקה. <a href="index.html#cats">לכל הסידורים</a></div>'; $('#checkout').hidden = true; return; }
+        $('#checkout').hidden = false;
+        wrap.innerHTML = items.map((it) => '<div class="citem"><div class="media">' + (it.photo ? '<img src="' + it.photo + '" alt="התמונה לחריטה">' : it.image ? '<img src="' + esc(it.image) + '" alt="">' : placeholder(it.name)) + '</div><div class="body"><div class="row"><strong>' + esc(it.name) + '</strong><span>' + ils(it.price * it.qty) + '</span></div>' +
+          '<div class="extra">' + [it.option && esc(it.option), ...(it.addons || []).map((a) => '+ ' + esc(a.name) + (a.text ? ' "' + esc(a.text) + '"' : '') + ' (' + ils(a.price) + ')'), it.dedication && 'הקדשה: ' + esc(it.dedication), it.needsPhoto && (it.photo ? 'תמונה לחריטה: צורפה ✓' : 'תמונה לחריטה: לא צורפה – אפשר לשלוח אחר כך בוואטסאפ')].filter(Boolean).join('\n') + '</div>' +
+          '<div class="row"><div class="qty"><button type="button" data-k="' + it.key + '" data-d="-1" aria-label="הפחתת כמות">−</button><input type="text" value="' + it.qty + '" aria-label="כמות" readonly><button type="button" data-k="' + it.key + '" data-d="1" aria-label="הוספת כמות">+</button></div><button class="link-btn" data-rm="' + it.key + '">הסרה</button></div></div></div>').join('');
+        const sub = items.reduce((a, b) => a + b.price * b.qty, 0);
+        $('#sub').textContent = ils(sub); $('#ship').textContent = ils(C.shippingPrice); $('#total').textContent = ils(sub + C.shippingPrice);
+        wrap.querySelectorAll('[data-d]').forEach((b) => b.addEventListener('click', () => { const c = cart.get(); const it = c.find((x) => x.key === b.dataset.k); it.qty = Math.max(1, Math.min(20, it.qty + +b.dataset.d)); cart.set(c); render(); }));
+        wrap.querySelectorAll('[data-rm]').forEach((b) => b.addEventListener('click', () => { cart.set(cart.get().filter((x) => x.key !== b.dataset.rm)); render(); }));
+      };
+      render();
+      const form = $('#orderForm');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const err = $('#formErr'); err.textContent = '';
+        const bad = [...form.querySelectorAll('[required]')].find((i) => !i.value.trim());
+        if (bad) { err.textContent = 'נא למלא: ' + bad.closest('.field').querySelector('label').textContent; bad.focus(); return; }
+        if (!/^0\d{8,9}$/.test(form.phone.value.replace(/\D/g, ''))) { err.textContent = 'מספר הטלפון לא נראה תקין'; form.phone.focus(); return; }
+        if (!form.agree.checked) { err.textContent = 'כדי להמשיך יש לאשר את התקנון ומדיניות הפרטיות'; form.agree.focus(); return; }
+        const items = cart.get(); if (!items.length) return;
+        const sub = items.reduce((a, b) => a + b.price * b.qty, 0), total = sub + C.shippingPrice;
+        const orderNo = 'TC' + Date.now().toString().slice(-6);
+        const details = items.map((it, i) => (i + 1) + '. ' + it.name + ' × ' + it.qty + ' – ' + ils(it.price * it.qty) + (it.option ? ' | ' + it.option : '') + (it.addons || []).map((a) => ' | תוספת: ' + a.name + (a.text ? ' "' + a.text + '"' : '') + ' (' + ils(a.price) + ')').join('') + (it.dedication ? ' | הקדשה: ' + it.dedication : '') + (it.needsPhoto ? ' | תמונה: ' + (it.photo ? 'מצורפת (photo' + (i + 1) + ')' : 'תישלח בוואטסאפ') : '')).join('\n');
+        const fd = new FormData(form);
+        fd.set('form-name', 'order'); fd.set('order_number', orderNo); fd.set('order_details', details); fd.set('total', ils(total) + ' (כולל משלוח ' + ils(C.shippingPrice) + ')');
+        let n = 0;
+        for (let i = 0; i < items.length && n < 5; i++) { if (items[i].photo) { const b = await (await fetch(items[i].photo)).blob(); n++; fd.set('photo' + n, b, orderNo + '-item' + (i + 1) + '.jpg'); } }
+        const btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'שולח...';
+        try {
+          if (C.formEndpoint) {
+            const data = { form: 'order' }; fd.forEach((v, k) => { if (typeof v === 'string' && k !== 'bot-field') data[k] = v; });
+            data.photos = []; for (let i = 0; i < items.length; i++) if (items[i].photo) data.photos.push({ name: orderNo + '-item' + (i + 1) + '.jpg', data: items[i].photo });
+            await fetch(C.formEndpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+          } else {
+            const r = await fetch('/', { method: 'POST', body: fd });
+            if (!r.ok) throw new Error(r.status);
+          }
+          try { sessionStorage.setItem('cb_last', JSON.stringify({ orderNo, total, name: form.fullname.value })); } catch (x) {}
+          cart.set([]); location.href = 'thanks.html';
+        } catch (x) {
+          btn.disabled = false; btn.textContent = 'שליחת ההזמנה';
+          err.innerHTML = 'ההזמנה לא נשלחה. אפשר לנסות שוב, או <a href="' + wa('היי, אני רוצה להזמין:\n' + details) + '" target="_blank" rel="noopener">לשלוח אותה בוואטסאפ</a>.';
+        }
+      });
+    },
+    thanks() {
+      let o = {}; try { o = JSON.parse(sessionStorage.getItem('cb_last')) || {}; } catch (e) {}
+      if (o.orderNo) $('#orderNo').textContent = o.orderNo;
+      const pay = $('#payBtn');
+      if (C.paymentUrl) { pay.href = C.paymentUrl; pay.textContent = 'לתשלום מאובטח' + (o.total ? ' – ' + ils(o.total) : ''); }
+      else { pay.href = wa('היי, ביצעתי הזמנה מספר ' + (o.orderNo || '') + ' באתר' + (o.total ? ' על סך ' + ils(o.total) : '') + '. איך משלמים?'); pay.textContent = 'לסגירת התשלום בוואטסאפ'; pay.classList.add('wa'); pay.target = '_blank'; pay.rel = 'noopener'; }
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    chrome();
+    const p = pages[document.body.dataset.page];
+    if (p) Promise.resolve().then(p).catch((e) => console.error(e));
+  });
+})();

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ביטול עסקה | תפילה חרוטה</title>
+<meta name="description" content="טופס להודעה על ביטול עסקה באתר תפילה חרוטה.">
+<meta property="og:title" content="ביטול עסקה | תפילה חרוטה">
+<meta property="og:description" content="טופס להודעה על ביטול עסקה באתר תפילה חרוטה.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta name="theme-color" content="#1E3A5F">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="תפילה חרוטה">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/config.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body data-page="">
+<main id="main" class="prose">
+<h1>ביטול עסקה</h1>
+<p>מלאו את הטופס, ונחזור אליכם תוך יום עסקים. את תנאי הביטול המלאים אפשר לקרוא ב<a href="terms.html#returns">מדיניות הביטולים וההחזרות</a>.</p>
+<p>אפשר גם להודיע על ביטול בוואטסאפ או בטלפון <a href="tel:0539570987">053-957-0987</a>, או במייל <a href="mailto:m.b.j.u.a.i.c.a@gmail.com">m.b.j.u.a.i.c.a@gmail.com</a>.</p>
+<form id="cancelForm" name="cancel" method="POST" action="cancel-thanks.html" data-netlify="true" netlify-honeypot="bot-field" class="card-form">
+  <input type="hidden" name="form-name" value="cancel">
+  <p class="sr"><label>לא למלא <input name="bot-field"></label></p>
+  <div class="form-grid">
+    <div class="field full"><label for="c1">שם מלא *</label><input id="c1" type="text" name="fullname" autocomplete="name" required></div>
+    <div class="field"><label for="c2">טלפון *</label><input id="c2" type="tel" name="phone" autocomplete="tel" inputmode="tel" required></div>
+    <div class="field"><label for="c3">מייל</label><input id="c3" type="email" name="email" autocomplete="email"></div>
+    <div class="field"><label for="c4">מספר הזמנה *</label><input id="c4" type="text" name="order_number" required aria-describedby="c4h"><small id="c4h" class="hint">מתחיל ב־TC, מופיע בעמוד התודה ובהודעה שקיבלתם</small></div>
+    <div class="field"><label for="c5">מה תרצו לבטל? *</label><select id="c5" name="scope" required><option value="">בחרו</option><option>את כל ההזמנה</option><option>חלק מההזמנה (פרטו למטה)</option></select></div>
+    <div class="field full"><label for="c6">סיבת הביטול / פרטים נוספים</label><textarea id="c6" name="details" placeholder="לא חובה. אם המוצר פגום, ספרו לנו מה הבעיה."></textarea></div>
+  </div>
+  <button class="btn" type="submit" style="width:100%;margin-top:12px">שליחת הודעת ביטול</button>
+</form>
+</main>
+</body>
+</html>
