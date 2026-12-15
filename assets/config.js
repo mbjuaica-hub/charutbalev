@@ -21,7 +21,7 @@ window.SITE_CONFIG = {
   productsCsvUrl: "",
 
   // קישור לדף התשלום ב־SUMIT. כל עוד הוא ריק, אחרי ההזמנה הלקוח מקבל כפתור לסגירת התשלום בוואטסאפ
-  formEndpoint: "",
+  formEndpoint: "https://script.google.com/macros/s/AKfycbyznYwbm9mHnhdvd0VHJw-QXkWvaocj-rcy8V09VnCSK9oHi8ewviYaCaO13OitAfpGCw/exec",
   paymentUrl: "",
 
   // סדר הקטגוריות באתר. קטגוריה חדשה שתוסיף בגיליון תופיע אוטומטית בסוף
