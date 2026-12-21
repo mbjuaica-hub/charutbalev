@@ -1,5 +1,20 @@
 [
-  {"before":"img/ba/saba-before.jpg","after":"img/ba/saba-after.jpg","title":"לזכר הרב משה ביטון זצ\"ל","note":"תמונה מהמשפחה, חרוטה על כריכת סידור"},
-  {"before":"img/ba/rasad-before.jpg","after":"img/ba/rasad-after.jpg","title":"לעילוי נשמת זוג הורים","note":"תמונה ישנה, הפכה לסקיצה עם הקדשה לחריטה"},
-  {"before":"img/ba/suit-before.jpg","after":"img/ba/suit-after.jpg","title":"פורטרט אישי","note":"צילום רגיל, הפך לסקיצת חריטה עדינה"}
+ {
+  "before": "img/ba/saba-before.jpg",
+  "after": "img/ba/saba-after.jpg",
+  "title": "לזכר הרב משה ביטון זצ\"ל",
+  "note": "תמונה מהמשפחה, חרוטה על כריכת סידור"
+ },
+ {
+  "before": "img/ba/rasad-before.jpg",
+  "after": "img/ba/rasad-after.jpg",
+  "title": "לעילוי נשמת זוג הורים",
+  "note": "תמונה ישנה, הפכה לסקיצה עם הקדשה לחריטה"
+ },
+ {
+  "before": "img/ba/suit-before.jpg",
+  "after": "img/ba/suit-after.jpg",
+  "title": "אבא איתי בכל תפילה",
+  "note": "צילום רגיל, חרוט על כריכת סידור עם הקדשה"
+ }
 ]

@@ -1,8 +1,42 @@
 [
-  {"src":"img/own/memorial-1.jpg","caption":"סידור לזכר הרב משה ביטון זצ\"ל"},
-  {"src":"img/own/memorial-2.jpg","caption":"פורטרט חרוט על כריכת סידור"},
-  {"src":"img/own/machzor-1.jpg","caption":"מחזור עם פורטרט והקדשה בצד"},
-  {"src":"img/own/memorial-3.jpg","caption":"חריטת פורטרט עדינה על סידור"},
-  {"src":"img/ba/rasad-after.jpg","caption":"סקיצה לחריטה: זוג הורים עם הקדשה"},
-  {"src":"img/ba/suit-after.jpg","caption":"סקיצה לחריטה: פורטרט אישי"}
+ {
+  "src": "img/own/memorial-1.jpg",
+  "caption": "סידור לזכר הרב משה ביטון זצ\"ל"
+ },
+ {
+  "src": "img/ba/suit-after.jpg",
+  "caption": "\"אבא איתי בכל תפילה\": פורטרט והקדשה"
+ },
+ {
+  "src": "img/own/gal-zug.jpg",
+  "caption": "זוג על כריכה אחת: \"אוהב שלום ורודף שלום\""
+ },
+ {
+  "src": "img/own/gal-katzat.jpg",
+  "caption": "פורטרט עדין עם משפט אישי"
+ },
+ {
+  "src": "img/own/gal-tehilim.jpg",
+  "caption": "תהילים המבואר עם חריטה והקדשה לעילוי נשמה"
+ },
+ {
+  "src": "img/own/memorial-2.jpg",
+  "caption": "פורטרט חרוט על כריכת סידור"
+ },
+ {
+  "src": "img/own/machzor-1.jpg",
+  "caption": "מחזור עם פורטרט והקדשה בצד"
+ },
+ {
+  "src": "img/own/gal-ofer.jpg",
+  "caption": "ארוז כמתנה ומוכן למסירה"
+ },
+ {
+  "src": "img/own/memorial-3.jpg",
+  "caption": "חריטת פורטרט עדינה על סידור"
+ },
+ {
+  "src": "img/ba/rasad-after.jpg",
+  "caption": "סקיצה לחריטה: זוג הורים עם הקדשה"
+ }
 ]
