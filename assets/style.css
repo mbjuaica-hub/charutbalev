@@ -213,3 +213,65 @@ input.sr:focus-visible + label{outline:3px solid #2D7FD3;outline-offset:2px}
 .hero-img{background:linear-gradient(160deg,#EAF3FB,#DCEBF7) !important;display:flex;align-items:center;justify-content:center}
 .hero-img img{object-fit:contain !important;width:auto !important;height:88% !important;max-width:80%;filter:drop-shadow(0 18px 28px rgba(30,58,95,.28));border-radius:6px}
 @media (max-width:860px){.hero > div:first-child{text-align:center}.hero p{margin-inline:auto}.hero .cta{justify-content:center}.hero-img{aspect-ratio:4/3 !important}}
+
+/* ===== עיצוב יוקרתי – דצמבר 2026 ===== */
+:root{--bg:#FAF7F2;--card:#FFFFFF;--tint:#F3EEE5;--tint2:#EEE6D8;--line:#E8E0D2;--navy:#1B2A41;--navy-d:#111C2C;--ink:#1A2230;--muted:#6E675B;--body:#3E4352;--gold:#B4924F;--gold-t:#83652B;--radius:6px}
+body{font-size:17px}
+.strip{background:var(--navy);color:#F3EAD7;font-size:13px;font-weight:400;letter-spacing:.3px;padding:9px 16px}
+header.site{border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(180,146,79,.25)}
+nav.main{gap:22px}
+nav.main a{color:var(--ink);font-size:16px;position:relative;padding:6px 0}
+nav.main a[aria-current]{color:var(--gold-t)}
+nav.main a[aria-current]::after{content:"";position:absolute;inset-inline:0;bottom:-2px;height:2px;background:var(--gold)}
+@media (max-width:1060px) and (min-width:861px){nav.main{gap:14px}nav.main a{font-size:15px}}
+@media (max-width:860px){nav.main a{padding:15px 22px;font-size:17px}nav.main a[aria-current]::after{display:none}nav.main a[aria-current]{background:var(--tint)}}
+.cart-btn{border-color:var(--line);color:var(--ink)}
+.cart-btn:hover{border-color:var(--gold)}
+.btn{border-radius:3px;letter-spacing:.3px;font-weight:600}
+.btn.ghost{border-color:var(--ink);color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.hero .kicker,.band .kicker,.story-text .kicker{letter-spacing:1.5px;font-weight:600;font-size:13px;text-transform:uppercase}
+.hero-img{background:linear-gradient(160deg,#FFFFFF,#F1EADD) !important;box-shadow:0 20px 50px rgba(27,42,65,.12)}
+.band{background:#F3EEE5;border-color:var(--line)}
+.sec-head{flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:26px}
+.sec-head h2,.cat-page h1{font-size:clamp(28px,4vw,38px);font-weight:500}
+.sec-head::after{content:"";width:44px;height:2px;background:var(--gold);margin-top:6px}
+.sec-head .count{color:var(--muted);font-size:15px;order:3}
+.media{background:#fff}
+.card .media img,.dept .media img{object-fit:contain;padding:6%}
+.card{border:1px solid var(--line);border-radius:var(--radius);transition:border-color .2s,box-shadow .25s}
+.card:hover{transform:none;box-shadow:0 10px 28px rgba(27,42,65,.08);border-color:#D8C9AA}
+.card:hover img{transform:scale(1.03)}
+.card .info{padding:12px 14px 16px;gap:6px;border-top:1px solid var(--line)}
+.card .name{font-weight:500;font-size:16px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .price{color:var(--gold-t);font-weight:700;font-size:17px;margin-top:auto}
+.card .meta{font-size:13px}
+.grid{gap:18px}
+@media (max-width:700px){.grid{gap:10px}.card .info{padding:10px 10px 12px}.card .name{font-size:15px}}
+/* מחלקות בדף הבית */
+.depts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.dept{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:border-color .2s,box-shadow .25s}
+.dept:hover{border-color:var(--gold);box-shadow:0 10px 28px rgba(27,42,65,.08);color:var(--ink)}
+.dept .media{border-radius:0;aspect-ratio:1/1}
+.dept .dn{font-family:var(--serif);font-size:22px;color:var(--navy);text-align:center;padding:14px 8px 2px}
+.dept .dc{font-size:13px;color:var(--muted);text-align:center;padding:0 8px 16px}
+@media (max-width:960px){.depts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.depts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.depts .dept:first-child{grid-column:1/-1}.depts .dept:first-child .media{aspect-ratio:16/10}.dept .dn{font-size:20px}}
+/* צ'יפים לסינון */
+.cat-page{padding-top:18px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px;margin:0 0 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chips:empty{display:none}
+.chips a{flex:none;display:inline-flex;align-items:center;min-height:42px;padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-size:15px;white-space:nowrap}
+.chips a:hover{border-color:var(--gold)}
+.chips a[aria-current]{background:var(--navy);border-color:var(--navy);color:#fff}
+.crumbs a{color:var(--muted)}
+input[type=text],input[type=tel],input[type=email],textarea,select,.pills span,.qty,.chk{border-color:#D9CFBF}
+.note{background:var(--tint);color:var(--ink)}
+.empty{border-color:#D9CFBF}
+.step{border-color:var(--line)}
+.step .n{color:var(--gold)}
+footer.site{background:var(--navy-d);color:#D9D3C7}
+.copy{color:#A9A294}
+.thumbs button{background:#fff}
+.gallery .media img{object-fit:contain}

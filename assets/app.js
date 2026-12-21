@@ -16,11 +16,11 @@
   /* ---------- מבנה משותף: כותרת, תחתית, וואטסאפ ---------- */
   function chrome() {
     const page = document.body.dataset.page;
-    const nav = [['index.html', 'דף הבית', 'home'], ['index.html#cats', 'קטגוריות', 'cats'], ['about.html', 'אודותינו', 'about'], ['index.html#how', 'איך מזמינים', 'how'], ['contact', 'צור קשר', 'contact']];
+    const nav = (C.groups || []).map((g) => ['category.html?g=' + g.slug, g.name, 'g-' + g.slug]).concat([['about.html', 'אודות', 'about'], ['contact', 'צור קשר', 'contact']]);
     const links = nav.map(([h, t, k]) => {
       const href = k === 'contact' ? wa('היי, הגעתי מהאתר תפילה חרוטה') : h;
       const ext = k === 'contact' ? ' target="_blank" rel="noopener"' : '';
-      return '<a href="' + href + '"' + ext + (k === page ? ' aria-current="page"' : '') + '>' + t + '</a>';
+      const cur = k === page || (page === 'category' && k === 'g-' + (window.__grp || '')); return '<a href="' + href + '"' + ext + (cur ? ' aria-current="page"' : '') + '>' + t + '</a>';
     }).join('');
     document.body.insertAdjacentHTML('afterbegin',
       '<a class="skip" href="#main">דילוג לתוכן</a>' +
@@ -96,6 +96,10 @@
     })).filter((p) => p.name && p.images.length && (p.active === undefined || p.active === '' || yes(p.active)));
     return _products;
   }
+  const groupOf = (cat) => (C.groups || []).find((g) => g.cats.includes(cat));
+  function groups(list) {
+    return (C.groups || []).map((g) => { const items = list.filter((p) => g.cats.includes(p.category)); const cov = items.find((p) => p.id === g.cover) || items[0]; return Object.assign({}, g, { items, cov }); }).filter((g) => g.items.length);
+  }
   function categories(list) {
     const found = [...new Set(list.map((p) => p.category).filter(Boolean))];
     const order = C.categoryOrder.concat(found.filter((c) => !C.categoryOrder.includes(c)));
@@ -122,7 +126,7 @@
     async home() {
       const list = await products();
       const cats = categories(list);
-      $('#catGrid').innerHTML = cats.map((c) => '<a class="card" href="category.html?c=' + encodeURIComponent(c.name) + '">' + media(c.items.find((p) => p.images.length) || c.items[0]) + '<div class="info"><span class="name">' + esc(c.name) + '</span><span class="meta">' + (c.items.length ? (c.items.length === 1 ? 'מוצר אחד' : c.items.length + ' מוצרים') : 'בקרוב') + '</span></div></a>').join('');
+      $('#catGrid').className = 'depts'; $('#catGrid').innerHTML = groups(list).map((g) => '<a class="dept" href="category.html?g=' + g.slug + '">' + media(g.cov) + '<span class="dn">' + esc(g.name) + '</span><span class="dc">' + (g.cats.filter((c) => list.some((p) => p.category === c)).length > 1 ? g.cats.filter((c) => list.some((p) => p.category === c)).length + ' קטגוריות · ' : '') + (g.items.length === 1 ? 'פריט אחד' : g.items.length + ' פריטים') + '</span></a>').join(''); $('#catGrid').removeAttribute('aria-busy');
       const feat = list.filter((p) => yes(p.featured)).sort((x, y) => (y.images.length ? 1 : 0) - (x.images.length ? 1 : 0));
       $('#featGrid').innerHTML = feat.length ? feat.map(card).join('') : '<p class="empty">כאן יופיעו המוצרים שתסמן "מומלץ" בגיליון.</p>'; setTimeout(() => window.__reveal && window.__reveal(), 30);
       const best = list.find((p) => p.category === 'סידורים בהנצחה אישית');
@@ -130,12 +134,26 @@
       if (best) { $('#bestPrice').textContent = ils(best.price); $('#bestLink').href = 'product.html?id=' + encodeURIComponent(best.id); if (best.images[0]) $('#bestMedia').innerHTML = '<img src="' + esc(best.images[0]) + '" alt="' + esc(best.name) + '">'; }
     },
     async category() {
-      const name = qs('c') || '';
-      const list = (await products()).filter((p) => p.category === name);
-      document.title = name + ' | ' + C.siteName;
-      $('#catTitle').textContent = name || 'קטגוריה';
-      $('#crumbName').textContent = name;
-      $('#catGrid').innerHTML = list.length ? list.map(card).join('') : '<p class="empty" style="grid-column:1/-1">המוצרים בקטגוריה הזאת יעלו בקרוב. מחפשים משהו מסוים? <a href="' + wa('היי, אני מחפש ' + name) + '" target="_blank" rel="noopener">כתבו לנו בוואטסאפ</a></p>';
+      const all = await products();
+      let g = (C.groups || []).find((x) => x.slug === qs('g'));
+      let cat = qs('c') || '';
+      if (!g && cat) g = groupOf(cat);
+      window.__grp = g ? g.slug : '';
+      document.querySelectorAll('nav.main a').forEach((a) => a.toggleAttribute('aria-current', !!g && a.getAttribute('href') === 'category.html?g=' + g.slug));
+      const subs = g ? categories(all).filter((c) => g.cats.includes(c.name)) : [];
+      const render = () => {
+        const list = cat ? all.filter((p) => p.category === cat) : (g ? all.filter((p) => g.cats.includes(p.category)) : []);
+        const title = cat || (g ? g.name : 'קטגוריה');
+        document.title = title + ' | ' + C.siteName;
+        $('#catTitle').textContent = title;
+        $('#catCount').textContent = list.length ? (list.length === 1 ? 'פריט אחד' : list.length + ' פריטים') : '';
+        $('#crumbName').innerHTML = g && cat ? '<a href="category.html?g=' + g.slug + '">' + esc(g.name) + '</a> / ' + esc(cat) : esc(title);
+        $('#chips').innerHTML = subs.length > 1 ? '<a href="category.html?g=' + g.slug + '" data-c=""' + (cat ? '' : ' aria-current="true"') + '>הכול</a>' + subs.map((c) => '<a href="category.html?c=' + encodeURIComponent(c.name) + '" data-c="' + esc(c.name) + '"' + (c.name === cat ? ' aria-current="true"' : '') + '>' + esc(c.name) + '</a>').join('') : '';
+        $('#catGrid').innerHTML = list.length ? list.map(card).join('') : '<p class="empty" style="grid-column:1/-1">המוצרים כאן יעלו בקרוב. מחפשים משהו מסוים? <a href="' + wa('היי, אני מחפש ' + title) + '" target="_blank" rel="noopener">כתבו לנו בוואטסאפ</a></p>';
+        setTimeout(() => window.__reveal && window.__reveal(), 30);
+      };
+      $('#chips').addEventListener('click', (e) => { const a = e.target.closest('a[data-c]'); if (!a) return; e.preventDefault(); cat = a.dataset.c; history.replaceState(null, '', a.getAttribute('href')); render(); const cur = $('#chips [aria-current]'); if (cur) cur.scrollIntoView({ inline: 'center', block: 'nearest' }); });
+      render();
     },
     async product() {
       const p = (await products()).find((x) => x.id === qs('id'));
