@@ -16,11 +16,11 @@
   /* ---------- מבנה משותף: כותרת, תחתית, וואטסאפ ---------- */
   function chrome() {
     const page = document.body.dataset.page;
-    const nav = (C.groups || []).map((g) => ['category.html?g=' + g.slug, g.name, 'g-' + g.slug]).concat([['about.html', 'אודות', 'about'], ['contact', 'צור קשר', 'contact']]);
+    const nav = (C.groups || []).map((g) => ['category.html?g=' + g.slug, g.name, 'g-' + g.slug]).concat([['gallery.html', 'גלריה', 'gallery'], ['articles/', 'מאמרים', 'articles'], ['about.html', 'אודות', 'about'], ['contact', 'צור קשר', 'contact']]);
     const links = nav.map(([h, t, k]) => {
       const href = k === 'contact' ? wa('היי, הגעתי מהאתר תפילה חרוטה') : h;
       const ext = k === 'contact' ? ' target="_blank" rel="noopener"' : '';
-      const cur = k === page || (page === 'category' && k === 'g-' + (window.__grp || '')); return '<a href="' + href + '"' + ext + (cur ? ' aria-current="page"' : '') + '>' + t + '</a>';
+      const cur = k === page || (page === 'article' && k === 'articles') || (page === 'category' && k === 'g-' + (window.__grp || '')); return '<a href="' + href + '"' + ext + (cur ? ' aria-current="page"' : '') + '>' + t + '</a>';
     }).join('');
     document.body.insertAdjacentHTML('afterbegin',
       '<a class="skip" href="#main">דילוג לתוכן</a>' +
@@ -121,9 +121,25 @@
     });
   }
 
+  function loadReviews() {
+    const sec = $('#reviews'); if (!sec) return;
+    fetch('data/testimonials.json', { cache: 'no-cache' }).then((r) => r.json()).then((rv) => { rv = rv.filter((x) => x && x.text); if (!rv.length) return; $('#revGrid').innerHTML = rv.map((x) => '<blockquote class="rev"><p>' + esc(x.text) + '</p><footer>' + esc(x.name || '') + (x.city ? ', ' + esc(x.city) : '') + '</footer></blockquote>').join(''); sec.hidden = false; }).catch(() => {});
+  }
+
   /* ---------- עמודים ---------- */
   const pages = {
+    async gallery() {
+      const g = await fetch('data/gallery.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => []);
+      const grid = $('#galGrid'); grid.innerHTML = g.map((x) => '<figure class="gal-item"><img src="' + esc(x.src) + '" alt="' + esc(x.caption) + '" loading="lazy"><figcaption>' + esc(x.caption) + '</figcaption></figure>').join(''); grid.removeAttribute('aria-busy');
+      const lb = $('#lb'); const close = () => { lb.hidden = true; };
+      grid.addEventListener('click', (e) => { const im = e.target.closest('img'); if (!im) return; lb.querySelector('img').src = im.src; lb.querySelector('img').alt = im.alt; lb.hidden = false; lb.querySelector('button').focus(); });
+      lb.addEventListener('click', (e) => { if (e.target === lb || e.target.tagName === 'BUTTON') close(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    },
     async home() {
+      const baImg = (u, t) => '<figure><img src="' + esc(u) + '" alt="' + t + '" loading="lazy" width="800" height="1000"><figcaption>' + t + '</figcaption></figure>';
+      fetch('data/before-after.json', { cache: 'no-cache' }).then((r) => r.json()).then((ba) => { if (!ba.length) return; $('#baGrid').innerHTML = ba.map((x) => '<article class="ba"><div class="ba-pair">' + baImg(x.before, 'לפני') + baImg(x.after, 'אחרי') + '</div><h3>' + esc(x.title) + '</h3>' + (x.note ? '<p>' + esc(x.note) + '</p>' : '') + '</article>').join(''); $('#ba').hidden = false; }).catch(() => {});
+      loadReviews();
       const list = await products();
       const cats = categories(list);
       $('#catGrid').className = 'depts'; $('#catGrid').innerHTML = groups(list).map((g) => '<a class="dept" href="category.html?g=' + g.slug + '">' + media(g.cov) + '<span class="dn">' + esc(g.name) + '</span><span class="dc">' + (g.cats.filter((c) => list.some((p) => p.category === c)).length > 1 ? g.cats.filter((c) => list.some((p) => p.category === c)).length + ' קטגוריות · ' : '') + (g.items.length === 1 ? 'פריט אחד' : g.items.length + ' פריטים') + '</span></a>').join(''); $('#catGrid').removeAttribute('aria-busy');
@@ -168,7 +184,8 @@
       const gal = p.images.length ? '<div class="media" id="mainImg"><img src="' + esc(p.images[0]) + '" alt="' + esc(p.name) + '"></div>' + (p.images.length > 1 ? '<div class="thumbs">' + p.images.map((u, i) => '<button type="button" aria-label="תמונה ' + (i + 1) + '" aria-pressed="' + !i + '" data-u="' + esc(u) + '"><img src="' + esc(u) + '" alt=""></button>').join('') + '</div>' : '') : media(p);
       root.innerHTML =
         '<div class="gallery">' + (showPreview ? '<div class="preview-cover" aria-label="תצוגה מקדימה של הכריכה"><span class="t gold" id="pvT">סידור</span>' + (yes(p.photo) ? '<div class="ph" id="pvPh">כאן תופיע<br>התמונה החרוטה</div>' : '') + '<span class="ded" id="pvD">' + (yes(p.dedication) ? 'לעילוי נשמת' : '') + '</span></div><p style="text-align:center;font-size:14px;color:var(--muted)">תצוגה מקדימה להמחשה בלבד. לפני החריטה נשלח לך סקיצה לאישור.</p>' + (p.images.length ? '<h2 class="sr">תמונות המוצר</h2>' + gal : '') : gal) + '</div>' +
-        '<form class="pinfo" id="addForm" novalidate><h1>' + esc(p.name) + '</h1><div class="price" id="pPrice" aria-live="polite">' + (p.price ? ils(p.price) : 'מחיר בפנייה') + '</div>' +
+        '<form class="pinfo" id="addForm" novalidate><h1>' + esc(p.name) + '</h1><div class="price" id="pPrice" aria-live="polite">' + (p.price ? ils(p.price) : 'מחיר בפנייה') + '</div>' + (p.price ? '<div class="price-break" id="pBreak">+ משלוח ' + ils(C.shippingPrice) + ' לכל הארץ</div>' : '') +
+        (showPreview ? '<div class="order-steps" aria-label="שלבי ההזמנה"><span>1. בוחרים אפשרויות</span><span>2. הקדשה ותמונה</span><span>3. סקיצה לאישור</span></div>' : '') +
         (p.nusach ? '<div><strong>נוסח:</strong> ' + esc(p.nusach) + '</div>' : '') +
         (p.description ? '<p class="desc">' + esc(p.description) + '</p>' : '') + opts + addonsHtml +
         (yes(p.dedication) || photoAddon ? '<div class="field" id="dedField"' + (yes(p.dedication) ? '' : ' hidden') + '><label for="ded">טקסט ההקדשה</label><textarea id="ded" maxlength="200" placeholder="לדוגמה: לעילוי נשמת סבא היקר..."></textarea><small>עד 200 תווים. אפשר לכתוב כמה שורות.</small></div>' : '') +
@@ -177,6 +194,7 @@
         '<button class="btn" type="submit">הוספה לעגלה</button></div><p class="err" id="addErr" role="alert"></p>' +
         '<ul class="trust">' + ((yes(p.photo) || p.addons.some((a) => a.flag === 'תמונה')) ? '<li>✓ בחריטת תמונה: סקיצה לאישור שלך לפני החריטה</li>' : '') + '<li>✓ משלוח ' + C.shippingPrice + ' ₪ לכל הארץ, ' + C.shippingDays + '</li><li>✓ שאלות? <a href="' + wa('היי, יש לי שאלה על ' + p.name) + '" target="_blank" rel="noopener">וואטסאפ ' + C.phoneDisplay + '</a></li></ul></form>';
       const f = $('#addForm');
+      if (p.price) { const bar = document.createElement('div'); bar.className = 'sticky-buy'; bar.innerHTML = '<b id="stickyPrice">' + ils(p.price) + '</b><button type="button" class="btn">הוספה לעגלה</button>'; document.body.appendChild(bar); document.body.classList.add('has-sticky'); const sbtn = f.querySelector('button[type=submit]'); bar.querySelector('button').addEventListener('click', () => { if (f.requestSubmit) f.requestSubmit(sbtn); else sbtn.click(); setTimeout(() => { const er = $('#addErr'); if (er && er.textContent) er.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60); }); if ('IntersectionObserver' in window) new IntersectionObserver((e) => { bar.hidden = e[0].isIntersecting; }).observe(sbtn); }
       root.querySelectorAll('.thumbs button').forEach((b) => b.addEventListener('click', () => { $('#mainImg img').src = b.dataset.u; root.querySelectorAll('.thumbs button').forEach((x) => x.setAttribute('aria-pressed', x === b)); }));
       f.querySelectorAll('.qty button').forEach((b) => b.addEventListener('click', () => { const q = $('#qty'); q.value = Math.max(1, Math.min(20, (parseInt(q.value) || 1) + +b.dataset.d)); }));
       const ded = $('#ded'); if (ded) ded.addEventListener('input', () => { $('#pvD').textContent = ded.value || 'לעילוי נשמת'; });
@@ -185,7 +203,7 @@
       const calcAddons = () => p.addons.map((a, i) => { const cb = f.querySelector('input[type=checkbox][data-ai="' + i + '"]'); if (!cb || !cb.checked) return null; const tx = f.querySelector('.addon-txt[data-ai="' + i + '"]'); const text = tx ? tx.value.trim() : ''; return { name: a.name, flag: a.flag, text, price: a.flag === 'לאות' ? a.price * letters(text) : a.price }; }).filter(Boolean);
       const optAdd = () => [...f.querySelectorAll('input[type=radio][data-label]:checked')].reduce((x, r) => x + (Number(r.dataset.add) || 0), 0);
       const showColor = (v) => { const u = p.colorImgs[v]; if (!u || !$('#mainImg img')) return; $('#mainImg img').src = u; root.querySelectorAll('.thumbs button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.u === u)); };
-      const refresh = () => { const ch = calcAddons(); const oa = optAdd(); const tot = p.price + oa + ch.reduce((x, y) => x + y.price, 0); if (p.price) $('#pPrice').textContent = ils(tot) + (ch.length || oa ? ' (כולל תוספות)' : ''); const pf = $('#photoField'); if (pf && !yes(p.photo)) pf.hidden = !ch.some((a) => a.flag === 'תמונה'); const df = $('#dedField'); if (df && !yes(p.dedication)) df.hidden = !ch.some((a) => a.flag === 'תמונה'); };
+      const refresh = () => { const ch = calcAddons(); const oa = optAdd(); const tot = p.price + oa + ch.reduce((x, y) => x + y.price, 0); if (p.price) { $('#pPrice').textContent = ils(tot); $('#pBreak').textContent = (ch.length || oa ? ils(p.price) + ' מחיר בסיס' + (oa ? ' + ' + ils(oa) + ' לפי הבחירה' : '') + ch.map((a) => ' + ' + ils(a.price) + ' ' + a.name).join('') + ' · ' : '') + 'משלוח ' + ils(C.shippingPrice) + ' לכל הארץ'; const sb = $('#stickyPrice'); if (sb) sb.textContent = ils(tot); } const pf = $('#photoField'); if (pf && !yes(p.photo)) pf.hidden = !ch.some((a) => a.flag === 'תמונה'); const df = $('#dedField'); if (df && !yes(p.dedication)) df.hidden = !ch.some((a) => a.flag === 'תמונה'); };
       f.querySelectorAll('input[type=checkbox][data-ai]').forEach((cb) => cb.addEventListener('change', () => { const tx = f.querySelector('.addon-txt[data-ai="' + cb.dataset.ai + '"]'); if (tx) { tx.hidden = !cb.checked; if (cb.checked) tx.focus(); } refresh(); }));
       f.querySelectorAll('.addon-txt').forEach((tx) => tx.addEventListener('input', refresh));
       f.querySelectorAll('input[type=radio][data-label]').forEach((r) => r.addEventListener('change', () => { showColor(r.value); refresh(); }));
