@@ -25,7 +25,7 @@ window.SITE_CONFIG = {
   paymentUrl: "",
 
   // תשלום באשראי דרך SUMIT (דף תשלום מאובטח). להפעלה: true, אחרי שהמפתחות הוגדרו ב-Cloudflare
-  payOnline: false,
+  payOnline: true,
 
   // סדר הקטגוריות באתר. קטגוריה חדשה שתוסיף בגיליון תופיע אוטומטית בסוף
   categoryOrder: [
