@@ -350,3 +350,5 @@ footer.site{background:var(--navy-d);color:#D9D3C7}
   body.has-sticky{padding-bottom:76px}
 }
 @media (max-width:760px){body.has-sticky .wa-float{bottom:86px}}
+.laser-video.photo{aspect-ratio:4/5;background:var(--card)}
+.laser-video.photo img{width:100%;height:100%;object-fit:cover;display:block}
