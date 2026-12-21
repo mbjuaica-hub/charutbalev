@@ -24,6 +24,9 @@ window.SITE_CONFIG = {
   formEndpoint: "https://script.google.com/macros/s/AKfycbyznYwbm9mHnhdvd0VHJw-QXkWvaocj-rcy8V09VnCSK9oHi8ewviYaCaO13OitAfpGCw/exec",
   paymentUrl: "",
 
+  // תשלום באשראי דרך SUMIT (דף תשלום מאובטח). להפעלה: true, אחרי שהמפתחות הוגדרו ב-Cloudflare
+  payOnline: false,
+
   // סדר הקטגוריות באתר. קטגוריה חדשה שתוסיף בגיליון תופיע אוטומטית בסוף
   categoryOrder: [
     "סידורים בהנצחה אישית",

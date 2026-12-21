@@ -182,7 +182,7 @@
         const missing = adds.find((a) => (a.flag === 'טקסט' || a.flag === 'לאות') && !a.text);
         if (missing) { $('#addErr').textContent = 'נא לכתוב את הטקסט עבור: ' + missing.name; return; }
         $('#addErr').textContent = '';
-        const item = { key: Date.now() + '', id: p.id, name: p.name, addons: adds, price: p.price + optAdd() + adds.reduce((x, y) => x + y.price, 0), qty: Math.max(1, parseInt($('#qty').value) || 1), option: opt, dedication: ded && !ded.closest('[hidden]') ? ded.value.trim() : '', photo: photoData, needsPhoto: yes(p.photo) || adds.some((a) => a.flag === 'תמונה'), image: ($('#mainImg img') && $('#mainImg img').getAttribute('src')) || p.images[0] || '' };
+        const item = { key: Date.now() + '', id: p.id, name: p.name, addons: adds, opts: p.options.map((g, gi) => { const r = f.querySelector('input[name="opt' + gi + '"]:checked'); return r ? r.value : ''; }), price: p.price + optAdd() + adds.reduce((x, y) => x + y.price, 0), qty: Math.max(1, parseInt($('#qty').value) || 1), option: opt, dedication: ded && !ded.closest('[hidden]') ? ded.value.trim() : '', photo: photoData, needsPhoto: yes(p.photo) || adds.some((a) => a.flag === 'תמונה'), image: ($('#mainImg img') && $('#mainImg img').getAttribute('src')) || p.images[0] || '' };
         const c = cart.get(); c.push(item);
         try { cart.set(c); } catch (err) { item.photo = ''; c[c.length - 1] = item; try { cart.set(c); } catch (e2) { return; } }
         toast('נוסף לעגלה ✓');
@@ -230,8 +230,10 @@
             const r = await fetch('/', { method: 'POST', body: fd });
             if (!r.ok) throw new Error(r.status);
           }
-          try { sessionStorage.setItem('cb_last', JSON.stringify({ orderNo, total, name: form.fullname.value })); } catch (x) {}
-          cart.set([]); location.href = 'thanks.html';
+          let payUrl = '';
+          if (C.payOnline) { btn.textContent = 'מעביר לתשלום...'; try { const pr = await fetch('/api/pay', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderNo, customer: { name: form.fullname.value, phone: form.phone.value, email: form.email ? form.email.value : '', city: form.city ? form.city.value : '', address: form.address ? form.address.value : '' }, items: items.map((it) => ({ id: it.id, qty: it.qty, opts: it.opts || [], addons: (it.addons || []).map((a) => ({ name: a.name, text: a.text })) })) }) }); const pj = await pr.json(); if (pj.ok && pj.url) payUrl = pj.url; } catch (x) {} }
+          try { sessionStorage.setItem('cb_last', JSON.stringify({ orderNo, total, name: form.fullname.value, payUrl })); } catch (x) {}
+          cart.set([]); location.href = payUrl || 'thanks.html';
         } catch (x) {
           btn.disabled = false; btn.textContent = 'שליחת ההזמנה';
           err.innerHTML = 'ההזמנה לא נשלחה. אפשר לנסות שוב, או <a href="' + wa('היי, אני רוצה להזמין:\n' + details) + '" target="_blank" rel="noopener">לשלוח אותה בוואטסאפ</a>.';
@@ -240,10 +242,15 @@
     },
     thanks() {
       let o = {}; try { o = JSON.parse(sessionStorage.getItem('cb_last')) || {}; } catch (e) {}
+      const q = new URLSearchParams(location.search);
       if (o.orderNo) $('#orderNo').textContent = o.orderNo;
-      const pay = $('#payBtn');
-      if (C.paymentUrl) { pay.href = C.paymentUrl; pay.textContent = 'לתשלום מאובטח' + (o.total ? ' – ' + ils(o.total) : ''); }
-      else { pay.href = wa('היי, ביצעתי הזמנה מספר ' + (o.orderNo || '') + ' באתר' + (o.total ? ' על סך ' + ils(o.total) : '') + '. איך משלמים?'); pay.textContent = 'לסגירת התשלום בוואטסאפ'; pay.classList.add('wa'); pay.target = '_blank'; pay.rel = 'noopener'; }
+      const pay = $('#payBtn'), msg = $('#payMsg'), h = $('main h1');
+      const waPay = () => { pay.href = wa('היי, ביצעתי הזמנה מספר ' + (o.orderNo || '') + ' באתר' + (o.total ? ' על סך ' + ils(o.total) : '') + '. איך משלמים?'); pay.textContent = 'לסגירת התשלום בוואטסאפ'; pay.classList.add('wa'); pay.target = '_blank'; pay.rel = 'noopener'; };
+      if (q.get('paid')) { h.textContent = 'תודה, התשלום התקבל'; if (msg) msg.textContent = 'ההזמנה נכנסה לעבודה. אישור וקבלה נשלחים אליכם. אם הזמנתם חריטת תמונה, נשלח לכם קודם סקיצה לאישור בוואטסאפ.'; pay.closest('p').hidden = true; return; }
+      if (q.get('cancel') && msg) msg.textContent = 'התשלום לא הושלם. ההזמנה שמורה אצלנו, ואפשר לנסות שוב או לסגור את התשלום בוואטסאפ.';
+      if (o.payUrl) { pay.href = o.payUrl; pay.textContent = 'לתשלום מאובטח באשראי' + (o.total ? ' – ' + ils(o.total) : ''); const alt = document.createElement('p'); alt.innerHTML = '<a href="' + wa('היי, ביצעתי הזמנה מספר ' + (o.orderNo || '') + ' ואני רוצה לשלם בדרך אחרת') + '" target="_blank" rel="noopener">מעדיפים לשלם בדרך אחרת? כתבו לנו בוואטסאפ</a>'; pay.closest('p').after(alt); }
+      else if (C.paymentUrl) { pay.href = C.paymentUrl; pay.textContent = 'לתשלום מאובטח' + (o.total ? ' – ' + ils(o.total) : ''); }
+      else waPay();
     }
   };
 
