@@ -24,7 +24,7 @@ export async function onRequest(ctx) {
       const price = Number(String(it.price || '').replace(/[^\d.]/g, '')) || 0;
       title = cut(it.name, 55) + (price ? ' · ' + price + ' ₪' : '') + ' | תפילה חרוטה';
       desc = cut((it.description || it.name) + '. משלוח לכל הארץ.', 158);
-      canon = SITE + '/product.html?id=' + encodeURIComponent(id);
+      canon = SITE + '/product?id=' + encodeURIComponent(id);
       const im = String(it.images || it.image || '').split(/[,|\s]+/).filter(Boolean)[0];
       if (im) img = im.startsWith('http') ? im : SITE + '/' + im.replace(/^\//, '');
       ld = '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: it.name, description: cut(it.description || it.name, 300), image: img, sku: String(it.id), category: it.category, brand: { '@type': 'Brand', name: 'תפילה חרוטה' }, offers: price ? { '@type': 'Offer', priceCurrency: 'ILS', price, availability: 'https://schema.org/InStock', url: canon } : undefined }).replace(/</g, '\\u003c') + '</script>';
@@ -33,7 +33,7 @@ export async function onRequest(ctx) {
       const name = c || GROUPS[g]; if (!name) return res;
       title = name + ' בחריטה אישית | תפילה חרוטה';
       desc = cut(name + ' עם חריטת שם, תמונה והקדשה אישית. סקיצה לאישור לפני החריטה, תשלום מאובטח ומשלוח לכל הארץ.', 158);
-      canon = SITE + '/category.html?' + (c ? 'c=' + encodeURIComponent(c) : 'g=' + encodeURIComponent(g));
+      canon = SITE + '/category?' + (c ? 'c=' + encodeURIComponent(c) : 'g=' + encodeURIComponent(g));
     }
     return new HTMLRewriter()
       .on('title', new Text(title))
