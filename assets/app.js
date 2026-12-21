@@ -220,35 +220,52 @@
         fd.set('form-name', 'order'); fd.set('order_number', orderNo); fd.set('order_details', details); fd.set('total', ils(total) + ' (כולל משלוח ' + ils(C.shippingPrice) + ')');
         let n = 0;
         for (let i = 0; i < items.length && n < 5; i++) { if (items[i].photo) { const b = await (await fetch(items[i].photo)).blob(); n++; fd.set('photo' + n, b, orderNo + '-item' + (i + 1) + '.jpg'); } }
-        const btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'שולח...';
+        const btn = form.querySelector('button[type=submit]'); const btnTxt = btn.textContent; btn.disabled = true; btn.textContent = C.payOnline ? 'מעביר לתשלום...' : 'שולח...';
+        const data = { form: 'order' }; fd.forEach((v, k) => { if (typeof v === 'string' && k !== 'bot-field') data[k] = v; }); const ph = (data.phone || '').replace(/\D/g, ''); if (ph.length >= 9) data.phone = ph.slice(0, 3) + '-' + ph.slice(3);
+        data.photos = []; for (let i = 0; i < items.length; i++) if (items[i].photo) data.photos.push({ name: orderNo + '-item' + (i + 1) + '.jpg', data: items[i].photo });
+        const sendOrder = (extra) => fetch(C.formEndpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({}, data, extra || {})) });
+        const done = (o, url) => { try { sessionStorage.setItem('cb_last', JSON.stringify(o)); } catch (x) {} cart.set([]); location.href = url; };
         try {
-          if (C.formEndpoint) {
-            const data = { form: 'order' }; fd.forEach((v, k) => { if (typeof v === 'string' && k !== 'bot-field') data[k] = v; }); const ph = (data.phone || '').replace(/\D/g, ''); if (ph.length >= 9) data.phone = ph.slice(0, 3) + '-' + ph.slice(3);
-            data.photos = []; for (let i = 0; i < items.length; i++) if (items[i].photo) data.photos.push({ name: orderNo + '-item' + (i + 1) + '.jpg', data: items[i].photo });
-            await fetch(C.formEndpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
-          } else {
-            const r = await fetch('/', { method: 'POST', body: fd });
-            if (!r.ok) throw new Error(r.status);
+          if (C.payOnline && C.formEndpoint) {
+            let payUrl = '';
+            try { const pr = await fetch('/api/pay', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderNo, customer: { name: form.fullname.value, phone: form.phone.value, email: form.email ? form.email.value : '', city: form.city ? form.city.value : '', address: form.address ? form.address.value : '' }, items: items.map((it) => ({ id: it.id, qty: it.qty, opts: it.opts || [], addons: (it.addons || []).map((a) => ({ name: a.name, text: a.text })) })) }) }); const pj = await pr.json(); if (pj.ok && pj.url) payUrl = pj.url; } catch (x) {}
+            if (payUrl) {
+              let kept = true; try { localStorage.setItem('cb_pending', JSON.stringify({ orderNo, total, name: form.fullname.value, payUrl, data })); } catch (x) { kept = false; }
+              if (!kept) await sendOrder({ total: data.total + ' – ממתין לתשלום באשראי (לבדוק ב-SUMIT)' });
+              done({ orderNo, total, name: form.fullname.value, payUrl }, payUrl); return;
+            }
+            await sendOrder({ total: data.total + ' – לא שולם, דף התשלום לא נפתח. לסגור תשלום בוואטסאפ' });
+            done({ orderNo, total, name: form.fullname.value }, 'thanks.html'); return;
           }
-          let payUrl = '';
-          if (C.payOnline) { btn.textContent = 'מעביר לתשלום...'; try { const pr = await fetch('/api/pay', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderNo, customer: { name: form.fullname.value, phone: form.phone.value, email: form.email ? form.email.value : '', city: form.city ? form.city.value : '', address: form.address ? form.address.value : '' }, items: items.map((it) => ({ id: it.id, qty: it.qty, opts: it.opts || [], addons: (it.addons || []).map((a) => ({ name: a.name, text: a.text })) })) }) }); const pj = await pr.json(); if (pj.ok && pj.url) payUrl = pj.url; } catch (x) {} }
-          try { sessionStorage.setItem('cb_last', JSON.stringify({ orderNo, total, name: form.fullname.value, payUrl })); } catch (x) {}
-          cart.set([]); location.href = payUrl || 'thanks.html';
+          if (C.formEndpoint) await sendOrder();
+          else { const r = await fetch('/', { method: 'POST', body: fd }); if (!r.ok) throw new Error(r.status); }
+          done({ orderNo, total, name: form.fullname.value }, 'thanks.html');
         } catch (x) {
-          btn.disabled = false; btn.textContent = 'שליחת ההזמנה';
+          btn.disabled = false; btn.textContent = btnTxt;
           err.innerHTML = 'ההזמנה לא נשלחה. אפשר לנסות שוב, או <a href="' + wa('היי, אני רוצה להזמין:\n' + details) + '" target="_blank" rel="noopener">לשלוח אותה בוואטסאפ</a>.';
         }
       });
     },
     thanks() {
       let o = {}; try { o = JSON.parse(sessionStorage.getItem('cb_last')) || {}; } catch (e) {}
+      let pend = null; try { pend = JSON.parse(localStorage.getItem('cb_pending')); } catch (e) {}
       const q = new URLSearchParams(location.search);
+      if (pend && pend.orderNo) o = Object.assign({}, o, pend);
       if (o.orderNo) $('#orderNo').textContent = o.orderNo;
-      const pay = $('#payBtn'), msg = $('#payMsg'), h = $('main h1');
-      const waPay = () => { pay.href = wa('היי, ביצעתי הזמנה מספר ' + (o.orderNo || '') + ' באתר' + (o.total ? ' על סך ' + ils(o.total) : '') + '. איך משלמים?'); pay.textContent = 'לסגירת התשלום בוואטסאפ'; pay.classList.add('wa'); pay.target = '_blank'; pay.rel = 'noopener'; };
-      if (q.get('paid')) { h.textContent = 'תודה, התשלום התקבל'; if (msg) msg.textContent = 'ההזמנה נכנסה לעבודה. אישור וקבלה נשלחים אליכם. אם הזמנתם חריטת תמונה, נשלח לכם קודם סקיצה לאישור בוואטסאפ.'; pay.closest('p').hidden = true; return; }
-      if (q.get('cancel') && msg) msg.textContent = 'התשלום לא הושלם. ההזמנה שמורה אצלנו, ואפשר לנסות שוב או לסגור את התשלום בוואטסאפ.';
-      if (o.payUrl) { pay.href = o.payUrl; pay.textContent = 'לתשלום מאובטח באשראי' + (o.total ? ' – ' + ils(o.total) : ''); const alt = document.createElement('p'); alt.innerHTML = '<a href="' + wa('היי, ביצעתי הזמנה מספר ' + (o.orderNo || '') + ' ואני רוצה לשלם בדרך אחרת') + '" target="_blank" rel="noopener">מעדיפים לשלם בדרך אחרת? כתבו לנו בוואטסאפ</a>'; pay.closest('p').after(alt); }
+      const pay = $('#payBtn'), msg = $('#payMsg'), h = $('main h1'), payP = pay.closest('p');
+      const waLink = (t) => wa('היי, ביצעתי הזמנה מספר ' + (o.orderNo || '') + ' באתר' + (o.total ? ' על סך ' + ils(o.total) : '') + '. ' + t);
+      const waPay = () => { pay.href = waLink('איך משלמים?'); pay.textContent = 'לסגירת התשלום בוואטסאפ'; pay.classList.add('wa'); pay.target = '_blank'; pay.rel = 'noopener'; };
+      if (q.get('paid')) {
+        payP.hidden = true; h.textContent = 'התשלום התקבל, מאשרים את ההזמנה...'; if (msg) msg.textContent = 'רגע אחד, לא לסגור את הדף.';
+        const pid = q.get('OG-PaymentID') || q.get('og-paymentid') || '';
+        const ok = () => { try { localStorage.removeItem('cb_pending'); } catch (e) {} h.textContent = 'תודה, התשלום התקבל וההזמנה בדרך אלינו'; if (msg) msg.textContent = 'קבלה נשלחת אליכם למייל. אם הזמנתם חריטת תמונה, נשלח לכם קודם סקיצה לאישור בוואטסאפ.'; };
+        const fail = () => { h.textContent = 'התשלום התקבל'; if (msg) msg.innerHTML = 'לא הצלחנו לאשר את פרטי ההזמנה אוטומטית. <a href="' + waLink('שילמתי באשראי, מספר תשלום ' + pid + '.') + '" target="_blank" rel="noopener">שלחו לנו הודעה בוואטסאפ</a> ונסדר מיד.'; };
+        if (!pend || !pend.data) { ok(); return; }
+        fetch('/api/confirm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ paymentId: pid, order: pend.data }) }).then((r) => r.json()).then((j) => (j.ok ? ok() : fail())).catch(fail);
+        return;
+      }
+      if (q.get('cancel') && msg) msg.textContent = 'התשלום לא הושלם, ולכן ההזמנה עוד לא נשלחה אלינו. אפשר לנסות שוב, או לסגור את התשלום בוואטסאפ.';
+      if (o.payUrl) { pay.href = o.payUrl; pay.textContent = 'מעבר לתשלום בטוח' + (o.total ? ' – ' + ils(o.total) : ''); const alt = document.createElement('p'); alt.innerHTML = '<a href="' + waLink('אני רוצה לשלם בדרך אחרת.') + '" target="_blank" rel="noopener">מעדיפים לשלם בדרך אחרת? כתבו לנו בוואטסאפ</a>'; payP.after(alt); }
       else if (C.paymentUrl) { pay.href = C.paymentUrl; pay.textContent = 'לתשלום מאובטח' + (o.total ? ' – ' + ils(o.total) : ''); }
       else waPay();
     }
