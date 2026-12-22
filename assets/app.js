@@ -57,7 +57,7 @@
   function toast(msg) { const t = $('.toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600); }
 
   /* ---------- מוצרים ---------- */
-  const HEB = { 'מזהה': 'id', 'שם': 'name', 'שם המוצר': 'name', 'קטגוריה': 'category', 'מחיר': 'price', 'תיאור': 'description', 'נוסח': 'nusach', 'תמונה': 'image', 'תמונה 1': 'image', 'תמונה 2': 'image2', 'תמונה 3': 'image3', 'מומלץ': 'featured', 'מוצג באתר': 'active', 'מוצג': 'active', 'הקדשה': 'dedication', 'תמונה לחריטה': 'photo', 'אפשרויות': 'options', 'תוספות': 'addons', 'תמונות לפי צבע': 'colorImages' };
+  const HEB = { 'מזהה': 'id', 'שם': 'name', 'שם המוצר': 'name', 'קטגוריה': 'category', 'מחיר': 'price', 'תיאור': 'description', 'נוסח': 'nusach', 'תמונה': 'image', 'תמונה 1': 'image', 'תמונה 2': 'image2', 'תמונה 3': 'image3', 'תמונה 4': 'image4', 'תמונה 5': 'image5', 'מומלץ': 'featured', 'מוצג באתר': 'active', 'מוצג': 'active', 'הקדשה': 'dedication', 'תמונה לחריטה': 'photo', 'אפשרויות': 'options', 'תוספות': 'addons', 'תמונות לפי צבע': 'colorImages' };
   function parseCSV(text) {
     const rows = []; let row = [], f = '', q = false;
     for (let i = 0; i < text.length; i++) {
@@ -89,7 +89,7 @@
     } catch (e) { console.error('טעינת מוצרים נכשלה', e); }
     _products = list.map((p, i) => ({
       ...p, id: p.id || slug(p.name, i + 2), price: Number(String(p.price || '').replace(/[^\d.]/g, '')) || 0,
-      images: [p.image, p.image2, p.image3].map(img).filter(Boolean),
+      images: [p.image, p.image2, p.image3, p.image4, p.image5].map(img).filter(Boolean),
       options: (p.options || '').split(';').map((g) => g.trim()).filter(Boolean).map((g) => { const k = g.indexOf('='); const vals = (k > -1 ? g.slice(k + 1) : g).split('|').map((x) => x.trim()).filter(Boolean).map((x) => { const m = x.match(/^(.*?)\s*\+\s*(\d+)\s*(?:₪|ש"?ח)?$/); return m ? { v: m[1].trim(), add: Number(m[2]) } : { v: x, add: 0 }; }); const label = k > -1 ? g.slice(0, k).trim() : (vals.every((o) => /זהב|כסף/.test(o.v)) ? 'צבע ההטבעה' : 'בחירה'); return { label, vals }; }).filter((g) => g.vals.length),
       colorImgs: Object.fromEntries((p.colorImages || '').split('|').map((s) => { const k = s.indexOf('='); return k > -1 ? [s.slice(0, k).trim(), img(s.slice(k + 1).trim())] : null; }).filter((e) => e && e[0] && e[1])),
       addons: (p.addons || '').split('|').map((s) => s.trim()).filter(Boolean).map((s) => { const [n, pr, fl] = s.split(':').map((x) => (x || '').trim()); return { name: n, price: Number(String(pr || '').replace(/[^\d.]/g, '')) || 0, flag: fl || '' }; }).filter((a) => a.name)

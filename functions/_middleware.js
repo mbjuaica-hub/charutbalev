@@ -33,6 +33,10 @@ export async function onRequest(ctx) {
       const name = c || GROUPS[g]; if (!name) return res;
       title = name + ' בחריטה אישית | תפילה חרוטה';
       desc = cut(name + ' עם חריטת שם, תמונה והקדשה אישית. סקיצה לאישור לפני החריטה, תשלום מאובטח ומשלוח לכל הארץ.', 158);
+      if (c === 'תפילין') {
+        title = 'תפילין בהמה גסה ובהמה דקה | תפילה חרוטה';
+        desc = 'תפילין בהמה גסה ותפילין בהמה דקה, עם הסבר ברור על ההבדל. תשלום מאובטח ומשלוח לכל הארץ.';
+      }
       canon = SITE + '/category?' + (c ? 'c=' + encodeURIComponent(c) : 'g=' + encodeURIComponent(g));
     }
     return new HTMLRewriter()
