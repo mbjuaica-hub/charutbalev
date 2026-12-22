@@ -8,14 +8,17 @@ function parse(p) {
     const k = g.indexOf('=');
     return (k > -1 ? g.slice(k + 1) : g).split('|').map((x) => x.trim()).filter(Boolean).map((x) => {
       const m = x.match(/^(.*?)\s*\+\s*(\d+)\s*(?:₪|ש"?ח)?$/);
-      return m ? { v: m[1].trim(), add: Number(m[2]) } : { v: x, add: 0 };
+      if (m) return { v: m[1].trim(), add: Number(m[2]) };
+      const d = x.match(/^(.*\S)\s+-(\d+)$/);
+      return d ? { v: d[1], add: -Number(d[2]) } : { v: x, add: 0 };
     });
   });
   const addons = (p.addons || '').split('|').map((s) => s.trim()).filter(Boolean).map((s) => {
     const [n, pr, fl] = s.split(':').map((x) => (x || '').trim());
     return { name: n, price: num(pr), flag: fl || '' };
   });
-  return { id: p.id, name: p.name, price: num(p.price), options, addons };
+  const labels = (p.options || '').split(';').map((g) => g.trim()).filter(Boolean).map((g) => g.slice(0, Math.max(0, g.indexOf('='))).trim());
+  return { id: p.id, name: p.name, price: num(p.price), options, labels, addons };
 }
 
 export async function onRequestPost({ request, env }) {
@@ -33,6 +36,8 @@ export async function onRequestPost({ request, env }) {
     if (!p || !p.price) return json({ ok: false, error: 'unknown-item' }, 400);
     let unit = p.price;
     const chosen = Array.isArray(it.opts) ? it.opts : [];
+    // במידה ובקשירה אין ברירת מחדל: בלי בחירה תקינה לא יוצרים תשלום
+    if (p.options.some((g, gi) => ['מידה', 'קשירה'].includes(p.labels[gi]) && !g.some((x) => x.v === chosen[gi]))) return json({ ok: false, error: 'missing-option' }, 400);
     p.options.forEach((g, gi) => { const o = g.find((x) => x.v === chosen[gi]) || g[0]; unit += o ? o.add : 0; });
     const extra = [];
     for (const a of (it.addons || [])) {

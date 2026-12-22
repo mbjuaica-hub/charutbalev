@@ -1689,6 +1689,315 @@
   "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/1911-c1.jpg|חום=https://tfilacharuta.co.il/img/p/1911-c2.jpg|בז'=https://tfilacharuta.co.il/img/p/1911-c3.jpg|לבן=https://tfilacharuta.co.il/img/p/1911-c4.jpg"
  },
  {
+  "id": "tallit-musaf",
+  "name": "טלית צמר דגם מוסף",
+  "category": "טליתות",
+  "price": "340",
+  "description": "טלית 100% צמר באריגה משובצת, שעוזרת לה לשבת על הכתפיים ולא להחליק. דגם מכובד עם נוכחות, שמתאים לשבתות, לחגים וגם לכל יום. הציציות כבר קשורות, לפי הקשירה שתבחרו.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/tallit-musaf-1a.jpg",
+  "image2": "https://tfilacharuta.co.il/img/p/tallit-musaf-1b.jpg",
+  "image3": "https://tfilacharuta.co.il/img/p/tallit-musaf-1c.jpg",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "צבע=שחור|כחול|לבן|לבן מבריק;מידה=50|55+40|60+80|70+130|80+170;קשירה=ספרדית עבה|אשכנזית עבה|קשר פשוט -15",
+  "addons": "",
+  "image4": "",
+  "image5": "",
+  "colorSets": {
+   "שחור": [
+    "https://tfilacharuta.co.il/img/p/tallit-musaf-1a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-musaf-1b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-musaf-1c.jpg"
+   ],
+   "כחול": [
+    "https://tfilacharuta.co.il/img/p/tallit-musaf-2a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-musaf-2b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-musaf-2c.jpg"
+   ],
+   "לבן": [
+    "https://tfilacharuta.co.il/img/p/tallit-musaf-3a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-musaf-3b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-musaf-3c.jpg"
+   ],
+   "לבן מבריק": [
+    "https://tfilacharuta.co.il/img/p/tallit-musaf-4a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-musaf-4b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-musaf-4c.jpg"
+   ]
+  },
+  "sizeGuide": "50,120 × 170,עד 155 ס\"מ|55,130 × 185,160 עד 170 ס\"מ|60,140 × 185,170 עד 175 ס\"מ|70,150 × 185,175 עד 185 ס\"מ|80,170 × 190,מעל 180 ס\"מ"
+ },
+ {
+  "id": "tallit-lamnatzeach",
+  "name": "טלית צמר דגם למנצח",
+  "category": "טליתות",
+  "price": "315",
+  "description": "טלית 100% צמר, קלה ונעימה, באריגה משובצת נגד החלקה. הדגם עם הכי הרבה צבעים לבחירה, מפסים שחורים קלאסיים ועד תכלת ולבן נקי. הציציות כבר קשורות, לפי הקשירה שתבחרו.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/tallit-lamnatzeach-1a.jpg",
+  "image2": "https://tfilacharuta.co.il/img/p/tallit-lamnatzeach-1b.jpg",
+  "image3": "https://tfilacharuta.co.il/img/p/tallit-lamnatzeach-1c.jpg",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "צבע=שחור|כחול רויאל|ג'ינס|תכלת|לבן|לבן כסף|לבן מבריק;מידה=50|55+40|60+80|70+130|80+170;קשירה=ספרדית עבה|אשכנזית עבה|קשר פשוט -15",
+  "addons": "",
+  "image4": "",
+  "image5": "",
+  "colorSets": {
+   "שחור": [
+    "https://tfilacharuta.co.il/img/p/tallit-lamnatzeach-1a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-lamnatzeach-1b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-lamnatzeach-1c.jpg"
+   ],
+   "כחול רויאל": [
+    "https://tfilacharuta.co.il/img/p/tallit-lamnatzeach-2a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-lamnatzeach-2b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-lamnatzeach-2c.jpg"
+   ],
+   "ג'ינס": [
+    "https://tfilacharuta.co.il/img/p/tallit-lamnatzeach-3a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-lamnatzeach-3b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-lamnatzeach-3c.jpg"
+   ],
+   "תכלת": [
+    "https://tfilacharuta.co.il/img/p/tallit-lamnatzeach-4a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-lamnatzeach-4b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-lamnatzeach-4c.jpg"
+   ],
+   "לבן": [
+    "https://tfilacharuta.co.il/img/p/tallit-lamnatzeach-5a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-lamnatzeach-5b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-lamnatzeach-5c.jpg"
+   ],
+   "לבן כסף": [
+    "https://tfilacharuta.co.il/img/p/tallit-lamnatzeach-6a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-lamnatzeach-6b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-lamnatzeach-6c.jpg"
+   ],
+   "לבן מבריק": [
+    "https://tfilacharuta.co.il/img/p/tallit-lamnatzeach-7a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-lamnatzeach-7b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-lamnatzeach-7c.jpg"
+   ]
+  },
+  "sizeGuide": "50,120 × 170,עד 155 ס\"מ|55,130 × 185,160 עד 170 ס\"מ|60,140 × 185,170 עד 175 ס\"מ|70,150 × 185,175 עד 185 ס\"מ|80,170 × 190,מעל 180 ס\"מ"
+ },
+ {
+  "id": "tallit-yishtabach",
+  "name": "טלית צמר דגם ישתבח",
+  "category": "טליתות",
+  "price": "300",
+  "description": "טלית 100% צמר באריגה עדינה ומשובצת נגד החלקה. בחירה טובה לטלית יומיומית איכותית, במחיר הנוח ביותר מבין טליתות הצמר שלנו. הציציות כבר קשורות, לפי הקשירה שתבחרו.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/tallit-yishtabach-1a.jpg",
+  "image2": "https://tfilacharuta.co.il/img/p/tallit-yishtabach-1b.jpg",
+  "image3": "https://tfilacharuta.co.il/img/p/tallit-yishtabach-1c.jpg",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "צבע=שחור|כחול|תכלת|לבן|לבן מבריק;מידה=50|55+40|60+80|70+130|80+170;קשירה=ספרדית עבה|אשכנזית עבה|קשר פשוט -15",
+  "addons": "",
+  "image4": "",
+  "image5": "",
+  "colorSets": {
+   "שחור": [
+    "https://tfilacharuta.co.il/img/p/tallit-yishtabach-1a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-yishtabach-1b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-yishtabach-1c.jpg"
+   ],
+   "כחול": [
+    "https://tfilacharuta.co.il/img/p/tallit-yishtabach-2a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-yishtabach-2b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-yishtabach-2c.jpg"
+   ],
+   "תכלת": [
+    "https://tfilacharuta.co.il/img/p/tallit-yishtabach-3a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-yishtabach-3b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-yishtabach-3c.jpg"
+   ],
+   "לבן": [
+    "https://tfilacharuta.co.il/img/p/tallit-yishtabach-4a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-yishtabach-4b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-yishtabach-4c.jpg"
+   ],
+   "לבן מבריק": [
+    "https://tfilacharuta.co.il/img/p/tallit-yishtabach-5a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-yishtabach-5b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-yishtabach-5c.jpg"
+   ]
+  },
+  "sizeGuide": "50,120 × 170,עד 155 ס\"מ|55,130 × 185,160 עד 170 ס\"מ|60,140 × 185,170 עד 175 ס\"מ|70,150 × 185,175 עד 185 ס\"מ|80,170 × 190,מעל 180 ס\"מ"
+ },
+ {
+  "id": "tallit-hallel",
+  "name": "טלית צמר דגם הלל",
+  "category": "טליתות",
+  "price": "340",
+  "description": "טלית 100% צמר נגד החלקה, עם פסים בגוונים מיוחדים: כחול, אפור, בורדו או ירוק. למי שרוצה טלית קלאסית עם קצת צבע. הציציות כבר קשורות, לפי הקשירה שתבחרו.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/tallit-hallel-1a.jpg",
+  "image2": "https://tfilacharuta.co.il/img/p/tallit-hallel-1b.jpg",
+  "image3": "https://tfilacharuta.co.il/img/p/tallit-hallel-1c.jpg",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "צבע=כחול|אפור|בורדו|ירוק;מידה=50|55+40|60+80|70+130;קשירה=ספרדית עבה|אשכנזית עבה|קשר פשוט -15",
+  "addons": "",
+  "image4": "",
+  "image5": "",
+  "colorSets": {
+   "כחול": [
+    "https://tfilacharuta.co.il/img/p/tallit-hallel-1a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-hallel-1b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-hallel-1c.jpg"
+   ],
+   "אפור": [
+    "https://tfilacharuta.co.il/img/p/tallit-hallel-2a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-hallel-2b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-hallel-2c.jpg"
+   ],
+   "בורדו": [
+    "https://tfilacharuta.co.il/img/p/tallit-hallel-3a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-hallel-3b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-hallel-3c.jpg"
+   ],
+   "ירוק": [
+    "https://tfilacharuta.co.il/img/p/tallit-hallel-4a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-hallel-4b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-hallel-4c.jpg"
+   ]
+  },
+  "sizeGuide": "50,120 × 170,עד 155 ס\"מ|55,130 × 185,160 עד 170 ס\"מ|60,140 × 185,170 עד 175 ס\"מ|70,150 × 185,175 עד 185 ס\"מ"
+ },
+ {
+  "id": "tallit-halleluya",
+  "name": "טלית צמר דגם הללויה",
+  "category": "טליתות",
+  "price": "520",
+  "description": "טלית 100% צמר באריגה עבה, עם פסים רחבים ומראה של עבודת יד. דגם עשיר ומכובד, מתאים גם כמתנה לחתן. הציציות כבר קשורות, לפי הקשירה שתבחרו.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/tallit-halleluya-1a.jpg",
+  "image2": "https://tfilacharuta.co.il/img/p/tallit-halleluya-1b.jpg",
+  "image3": "https://tfilacharuta.co.il/img/p/tallit-halleluya-1c.jpg",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "צבע=שחור|כחול רויאל|שחור כחול;מידה=60|70+60|80+160;קשירה=ספרדית עבה|אשכנזית עבה|קשר פשוט -15",
+  "addons": "",
+  "image4": "",
+  "image5": "",
+  "colorSets": {
+   "שחור": [
+    "https://tfilacharuta.co.il/img/p/tallit-halleluya-1a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-halleluya-1b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-halleluya-1c.jpg"
+   ],
+   "כחול רויאל": [
+    "https://tfilacharuta.co.il/img/p/tallit-halleluya-2a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-halleluya-2b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-halleluya-2c.jpg"
+   ],
+   "שחור כחול": [
+    "https://tfilacharuta.co.il/img/p/tallit-halleluya-3a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-halleluya-3b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-halleluya-3c.jpg"
+   ]
+  },
+  "sizeGuide": "60,140 × 185,170 עד 175 ס\"מ|70,150 × 185,175 עד 185 ס\"מ|80,170 × 190,מעל 180 ס\"מ"
+ },
+ {
+  "id": "tallit-shir",
+  "name": "טלית צמר דגם שיר",
+  "category": "טליתות",
+  "price": "380",
+  "description": "טלית 100% צמר נגד החלקה, צבועה כולה בגוון תכלת או כחול ג'ינס עם פסים לבנים. מראה צעיר ושונה מהרגיל. הציציות כבר קשורות, לפי הקשירה שתבחרו.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/tallit-shir-1a.jpg",
+  "image2": "https://tfilacharuta.co.il/img/p/tallit-shir-1b.jpg",
+  "image3": "https://tfilacharuta.co.il/img/p/tallit-shir-1c.jpg",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "צבע=כחול ג'ינס|תכלת;מידה=55|60+70|70+140;קשירה=ספרדית עבה|אשכנזית עבה|קשר פשוט -15",
+  "addons": "",
+  "image4": "",
+  "image5": "",
+  "colorSets": {
+   "כחול ג'ינס": [
+    "https://tfilacharuta.co.il/img/p/tallit-shir-1a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-shir-1b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-shir-1c.jpg"
+   ],
+   "תכלת": [
+    "https://tfilacharuta.co.il/img/p/tallit-shir-2a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-shir-2b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-shir-2c.jpg"
+   ]
+  },
+  "sizeGuide": "55,130 × 185,160 עד 170 ס\"מ|60,140 × 185,170 עד 175 ס\"מ|70,150 × 185,175 עד 185 ס\"מ"
+ },
+ {
+  "id": "tallit-cotton",
+  "name": "טלית כותנה",
+  "category": "טליתות",
+  "price": "190",
+  "description": "טלית 100% כותנה, קלה ונעימה, באריגה משובצת נגד החלקה. מתאימה לקיץ, לנסיעות ולמי שמעדיף בד קליל על פני צמר. הציציות כבר קשורות, לפי הקשירה שתבחרו.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/tallit-cotton-1a.jpg",
+  "image2": "https://tfilacharuta.co.il/img/p/tallit-cotton-1b.jpg",
+  "image3": "https://tfilacharuta.co.il/img/p/tallit-cotton-1c.jpg",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "צבע=שחור|כחול|ג'ינס|תכלת|לבן|לבן כסף;מידה=50|55+45|60+80|70+109;קשירה=ספרדית עבה|אשכנזית עבה|קשר פשוט -15",
+  "addons": "",
+  "image4": "",
+  "image5": "",
+  "colorSets": {
+   "שחור": [
+    "https://tfilacharuta.co.il/img/p/tallit-cotton-1a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-cotton-1b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-cotton-1c.jpg"
+   ],
+   "כחול": [
+    "https://tfilacharuta.co.il/img/p/tallit-cotton-2a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-cotton-2b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-cotton-2c.jpg"
+   ],
+   "ג'ינס": [
+    "https://tfilacharuta.co.il/img/p/tallit-cotton-3a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-cotton-3b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-cotton-3c.jpg"
+   ],
+   "תכלת": [
+    "https://tfilacharuta.co.il/img/p/tallit-cotton-4a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-cotton-4b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-cotton-4c.jpg"
+   ],
+   "לבן": [
+    "https://tfilacharuta.co.il/img/p/tallit-cotton-5a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-cotton-5b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-cotton-5c.jpg"
+   ],
+   "לבן כסף": [
+    "https://tfilacharuta.co.il/img/p/tallit-cotton-6a.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-cotton-6b.jpg",
+    "https://tfilacharuta.co.il/img/p/tallit-cotton-6c.jpg"
+   ]
+  },
+  "sizeGuide": "50,120 × 170,עד 155 ס\"מ|55,130 × 185,160 עד 170 ס\"מ|60,140 × 185,170 עד 175 ס\"מ|70,150 × 185,175 עד 185 ס\"מ"
+ },
+ {
   "id": "tefillin-gasa",
   "name": "תפילין בהמה גסה",
   "category": "תפילין",
