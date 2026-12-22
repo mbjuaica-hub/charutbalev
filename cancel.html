@@ -15,12 +15,9 @@
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="תפילה חרוטה">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=202612221200">
-<script src="assets/config.js?v=202612221200" defer></script>
-<script src="assets/app.js?v=202612221200" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=202612221300">
+<script src="assets/config.js?v=202612221300" defer></script>
+<script src="assets/app.js?v=202612221300" defer></script>
 <link rel="canonical" href="https://tfilacharuta.co.il/cancel">
 <meta property="og:url" content="https://tfilacharuta.co.il/cancel">
 <meta property="og:image" content="https://tfilacharuta.co.il/img/own/hero.jpg">
@@ -37,10 +34,11 @@
     <div class="field full"><label for="c1">שם מלא *</label><input id="c1" type="text" name="fullname" autocomplete="name" required></div>
     <div class="field"><label for="c2">טלפון *</label><input id="c2" type="tel" name="phone" autocomplete="tel" inputmode="tel" required></div>
     <div class="field"><label for="c3">מייל</label><input id="c3" type="email" name="email" autocomplete="email"></div>
-    <div class="field"><label for="c4">מספר הזמנה *</label><input id="c4" type="text" name="order_number" required aria-describedby="c4h"><small id="c4h" class="hint">מתחיל ב־TC, מופיע בעמוד התודה ובהודעה שקיבלתם</small></div>
+    <div class="field"><label for="c4">מספר הזמנה</label><input id="c4" type="text" name="order_number" aria-describedby="c4h"><small id="c4h" class="hint">מתחיל ב־TC ומופיע במסמך פרטי העסקה. אם אין לכם אותו, נאתר את ההזמנה לפי השם והטלפון</small></div>
     <div class="field"><label for="c5">מה תרצו לבטל? *</label><select id="c5" name="scope" required><option value="">בחרו</option><option>את כל ההזמנה</option><option>חלק מההזמנה (פרטו למטה)</option></select></div>
     <div class="field full"><label for="c6">סיבת הביטול / פרטים נוספים</label><textarea id="c6" name="details" placeholder="לא חובה. אם המוצר פגום, ספרו לנו מה הבעיה."></textarea></div>
   </div>
+  <p class="note">הפרטים ישמשו רק לטיפול בביטול. אין חובה חוקית למסור אותם, אבל בלי שם וטלפון לא נוכל לאתר את ההזמנה. אפשר לבקש לעיין בהם ולתקן אותם. פירוט ב<a href="privacy.html">מדיניות הפרטיות</a>.</p>
   <button class="btn" type="submit" style="width:100%;margin-top:12px">שליחת הודעת ביטול</button>
 </form>
 </main>

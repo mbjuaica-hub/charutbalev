@@ -24,7 +24,7 @@
     }).join('');
     document.body.insertAdjacentHTML('afterbegin',
       '<a class="skip" href="#main">דילוג לתוכן</a>' +
-      '<aside class="strip" aria-label="הודעה">משלוח לכל הארץ ב־' + C.shippingPrice + ' ₪ · ' + C.shippingDays + ' · הקדשה אישית על כל סידור</aside>' +
+      '<aside class="strip" aria-label="הודעה">משלוח לכל הארץ ב־' + C.shippingPrice + ' ₪ · ' + C.shippingDays + ' · חריטה והקדשה אישית</aside>' +
       '<header class="site"><div class="wrap">' +
       '<a class="brand" href="index.html"><span class="mono" aria-hidden="true">MB</span><span><b>' + C.siteName + '</b><small>' + C.tagline + '</small></span></a>' +
       '<nav class="main" id="mainnav" aria-label="תפריט ראשי">' + links + '</nav>' +
@@ -48,7 +48,10 @@
     if (cf && C.formEndpoint) cf.addEventListener('submit', async (e) => { e.preventDefault(); if (cf['bot-field'] && cf['bot-field'].value) return; const d = { form: 'cancel' }; new FormData(cf).forEach((v, k) => { if (k !== 'bot-field' && k !== 'form-name') d[k] = v; }); const b = cf.querySelector('button[type=submit]'); b.disabled = true; b.textContent = 'שולח...'; try { await fetch(C.formEndpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) }); location.href = 'cancel-thanks.html'; } catch (x) { b.disabled = false; b.textContent = 'שליחת הודעת ביטול'; alert('ההודעה לא נשלחה. אפשר לנסות שוב או לכתוב לנו בוואטסאפ 053-957-0987'); } });
     document.querySelectorAll('[data-c]').forEach((el) => { const v = C[el.dataset.c]; if (v) el.textContent = (el.dataset.pre || '') + v; });
     const mb = $('.menu-btn'), mn = $('#mainnav');
-    mb.addEventListener('click', () => { const o = mn.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+    mb.addEventListener('click', () => { const o = mn.classList.toggle('open'); mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'סגירת תפריט' : 'פתיחת תפריט'); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mn.classList.contains('open')) { mb.click(); mb.focus(); } });
+    const nw = () => document.querySelectorAll('a[target="_blank"]:not([data-nw])').forEach((a) => { a.dataset.nw = 1; if (a.getAttribute('aria-label')) a.setAttribute('aria-label', a.getAttribute('aria-label') + ' (נפתח בחלון חדש)'); else a.insertAdjacentHTML('beforeend', '<span class="sr"> (נפתח בחלון חדש)</span>'); });
+    nw(); setTimeout(nw, 1500);
     const bub = $('.wa-bubble');
     try { if (!sessionStorage.getItem('waClosed')) setTimeout(() => bub.classList.add('show'), 4000); } catch (e) {}
     bub.querySelector('button').addEventListener('click', () => { bub.classList.remove('show'); try { sessionStorage.setItem('waClosed', '1'); } catch (e) {} });
@@ -109,7 +112,7 @@
   const card = (p) => '<a class="card" href="product.html?id=' + encodeURIComponent(p.id) + '">' + media(p) + '<div class="info"><span class="name">' + esc(p.name) + '</span>' + (p.nusach ? '<span class="meta">נוסח ' + esc(p.nusach) + '</span>' : '') + '<span class="price">' + (p.price ? ils(p.price) : 'מחיר בפנייה') + '</span></div></a>';
 
   /* ---------- עגלה ---------- */
-  const SKV = '202612221200';
+  const SKV = '202612221300';
   const SWATCH = { 'חום שוקולד': '#5a413a', 'אבן טבעית': '#b9b1a0', 'ניוד פנינה': '#c49a88', 'ורוד': '#df8489', 'תכלת יהלום': '#74b8c0', 'ירוק פיסטוק': '#647f61', 'לבן': '#f3f3f1' };
   const CK = 'cb_cart';
   const cart = { get() { try { return JSON.parse(localStorage.getItem(CK)) || []; } catch (e) { return []; } }, set(v) { try { localStorage.setItem(CK, JSON.stringify(v)); } catch (e) { toast('הדפדפן לא שמר את העגלה. נסו להעלות תמונה קטנה יותר.'); throw e; } updateCount(); } };
@@ -157,15 +160,16 @@
   const pages = {
     async gallery() {
       const g = await fetch('data/gallery.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => []);
-      const grid = $('#galGrid'); grid.innerHTML = g.map((x) => '<figure class="gal-item"><img src="' + esc(x.src) + '" alt="' + esc(x.caption) + '" loading="lazy"><figcaption>' + esc(x.caption) + '</figcaption></figure>').join(''); grid.removeAttribute('aria-busy');
-      const lb = $('#lb'); const close = () => { lb.hidden = true; };
-      grid.addEventListener('click', (e) => { const im = e.target.closest('img'); if (!im) return; lb.querySelector('img').src = im.src; lb.querySelector('img').alt = im.alt; lb.hidden = false; lb.querySelector('button').focus(); });
+      const grid = $('#galGrid'); grid.innerHTML = g.map((x) => '<figure class="gal-item"><button type="button" aria-label="הגדלת תמונה: ' + esc(x.caption) + '"><img src="' + esc(x.src) + '" alt="' + esc(x.caption) + '" loading="lazy"></button><figcaption>' + esc(x.caption) + '</figcaption></figure>').join(''); grid.removeAttribute('aria-busy');
+      const lb = $('#lb'); let from = null; const close = () => { if (lb.hidden) return; lb.hidden = true; if (from) from.focus(); };
+      lb.addEventListener('keydown', (e) => { if (e.key === 'Tab') { e.preventDefault(); lb.querySelector('button').focus(); } });
+      grid.addEventListener('click', (e) => { const bt = e.target.closest('button'); if (!bt) return; from = bt; const im = bt.querySelector('img'); lb.querySelector('img').src = im.src; lb.querySelector('img').alt = im.alt; lb.hidden = false; lb.querySelector('button').focus(); });
       lb.addEventListener('click', (e) => { if (e.target === lb || e.target.tagName === 'BUTTON') close(); });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
     },
     async home() {
-      const baImg = (u, t) => '<figure><img src="' + esc(u) + '" alt="' + t + '" loading="lazy" width="800" height="1000"><figcaption>' + t + '</figcaption></figure>';
-      fetch('data/before-after.json', { cache: 'no-cache' }).then((r) => r.json()).then((ba) => { if (!ba.length) return; $('#baGrid').innerHTML = ba.map((x) => '<article class="ba"><div class="ba-pair">' + baImg(x.before, 'לפני') + baImg(x.after, 'אחרי') + '</div><h3>' + esc(x.title) + '</h3>' + (x.note ? '<p>' + esc(x.note) + '</p>' : '') + '</article>').join(''); $('#ba').hidden = false; }).catch(() => {});
+      const baImg = (u, t, w) => '<figure><img src="' + esc(u) + '" alt="' + esc((t === 'לפני' ? 'התמונה המקורית: ' : 'החריטה על הסידור: ') + w) + '" loading="lazy" width="800" height="1000"><figcaption>' + t + '</figcaption></figure>';
+      fetch('data/before-after.json', { cache: 'no-cache' }).then((r) => r.json()).then((ba) => { if (!ba.length) return; $('#baGrid').innerHTML = ba.map((x) => '<article class="ba"><div class="ba-pair">' + baImg(x.before, 'לפני', x.title) + baImg(x.after, 'אחרי', x.title) + '</div><h3>' + esc(x.title) + '</h3>' + (x.note ? '<p>' + esc(x.note) + '</p>' : '') + '</article>').join(''); $('#ba').hidden = false; }).catch(() => {});
       loadReviews();
       const list = await products();
       const cats = categories(list);
@@ -212,16 +216,16 @@
       root.innerHTML =
         '<div class="gallery">' + (showPreview ? '<div id="sketch" class="sketch"' + (yes(p.photo) ? '' : ' hidden') + '></div>' + (p.images.length && yes(p.photo) ? '<h2 class="sk-h">דוגמאות של עבודות</h2>' : '') + gal : gal) + '</div>' +
         '<form class="pinfo" id="addForm" novalidate><h1>' + esc(p.name) + '</h1><div class="price" id="pPrice" aria-live="polite">' + (p.price ? ils(p.price) : 'מחיר בפנייה') + '</div>' + (p.price ? '<div class="price-break" id="pBreak">+ משלוח ' + ils(C.shippingPrice) + ' לכל הארץ</div>' : '') +
-        (showPreview ? '<div class="order-steps" aria-label="שלבי ההזמנה"><span>1. בוחרים אפשרויות</span><span>2. הקדשה ותמונה</span><span>3. סקיצה לאישור</span></div>' : '') +
+        (showPreview ? '<div class="order-steps" role="group" aria-label="שלבי ההזמנה"><span>1. בוחרים אפשרויות</span><span>2. הקדשה ותמונה</span><span>3. סקיצה לאישור</span></div>' : '') +
         (p.nusach ? '<div><strong>נוסח:</strong> ' + esc(p.nusach) + '</div>' : '') +
         (p.description ? '<p class="desc">' + esc(p.description) + '</p>' : '') + opts + addonsHtml +
         (yes(p.dedication) || photoAddon ? '<div class="field" id="dedField"' + (yes(p.dedication) ? '' : ' hidden') + '><label for="ded">טקסט ההקדשה</label><textarea id="ded" maxlength="200" placeholder="לדוגמה: לעילוי נשמת סבא היקר..."></textarea><small>עד 200 תווים. אפשר לכתוב כמה שורות.</small></div>' : '') +
-        (yes(p.photo) || photoAddon ? '<div class="field" id="photoField"' + (yes(p.photo) ? '' : ' hidden') + '><span class="lbl">תמונה לחריטה</span><input type="file" id="photo" accept="image/*" class="sr"><label for="photo" class="btn ghost" id="photoLbl" style="font-weight:500">בחירת תמונה מהטלפון</label><small>תמונה ברורה של הפנים, באור טוב. אם צריך תמונה אחרת, נחזור אליך.</small></div>' : '') +
+        (yes(p.photo) || photoAddon ? '<div class="field" id="photoField"' + (yes(p.photo) ? '' : ' hidden') + '><span class="lbl">תמונה לחריטה</span><input type="file" id="photo" accept="image/*" class="sr"><label for="photo" class="btn ghost" id="photoLbl" style="font-weight:500">בחירת תמונה מהטלפון</label><small>תמונה ברורה של הפנים, באור טוב. אם צריך תמונה אחרת, נחזור אליך. התמונה נשלחת אלינו רק עם ההזמנה, לצורך הכנת החריטה. <a href="privacy.html">פרטיות</a></small></div>' : '') +
         '<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="qty"><button type="button" data-d="-1" aria-label="הפחתת כמות">−</button><input id="qty" type="text" inputmode="numeric" value="1" aria-label="כמות"><button type="button" data-d="1" aria-label="הוספת כמות">+</button></div>' +
         '<button class="btn" type="submit">הוספה לעגלה</button></div><p class="err" id="addErr" role="alert"></p>' +
         '<ul class="trust">' + ((yes(p.photo) || p.addons.some((a) => a.flag === 'תמונה')) ? '<li>✓ בחריטת תמונה: סקיצה לאישור שלך לפני החריטה</li>' : '') + '<li>✓ משלוח ' + C.shippingPrice + ' ₪ לכל הארץ, ' + C.shippingDays + '</li><li>✓ שאלות? <a href="' + wa('היי, יש לי שאלה על ' + p.name) + '" target="_blank" rel="noopener">וואטסאפ ' + C.phoneDisplay + '</a></li></ul></form>';
       const f = $('#addForm');
-      if (p.price) { const bar = document.createElement('div'); bar.className = 'sticky-buy'; bar.innerHTML = '<b id="stickyPrice">' + ils(p.price) + '</b><button type="button" class="btn">הוספה לעגלה</button>'; document.body.appendChild(bar); document.body.classList.add('has-sticky'); const sbtn = f.querySelector('button[type=submit]'); bar.querySelector('button').addEventListener('click', () => { if (f.requestSubmit) f.requestSubmit(sbtn); else sbtn.click(); setTimeout(() => { const er = $('#addErr'); if (er && er.textContent) er.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60); }); if ('IntersectionObserver' in window) new IntersectionObserver((e) => { bar.hidden = e[0].isIntersecting; }).observe(sbtn); }
+      if (p.price) { const bar = document.createElement('div'); bar.className = 'sticky-buy'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'הוספה מהירה לעגלה'); bar.innerHTML = '<b id="stickyPrice">' + ils(p.price) + '</b><button type="button" class="btn">הוספה לעגלה</button>'; document.body.appendChild(bar); document.body.classList.add('has-sticky'); const sbtn = f.querySelector('button[type=submit]'); bar.querySelector('button').addEventListener('click', () => { if (f.requestSubmit) f.requestSubmit(sbtn); else sbtn.click(); setTimeout(() => { const er = $('#addErr'); if (er && er.textContent) er.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60); }); if ('IntersectionObserver' in window) new IntersectionObserver((e) => { bar.hidden = e[0].isIntersecting; }).observe(sbtn); }
       root.querySelectorAll('.thumbs button').forEach((b) => b.addEventListener('click', () => { $('#mainImg img').src = b.dataset.u; root.querySelectorAll('.thumbs button').forEach((x) => x.setAttribute('aria-pressed', x === b)); }));
       f.querySelectorAll('.qty button').forEach((b) => b.addEventListener('click', () => { const q = $('#qty'); q.value = Math.max(1, Math.min(20, (parseInt(q.value) || 1) + +b.dataset.d)); }));
       const ded = $('#ded');
@@ -274,21 +278,21 @@
         $('#checkout').hidden = false;
         wrap.innerHTML = items.map((it) => '<div class="citem"><div class="media">' + (it.sketch || it.photo ? '<img src="' + (it.sketch || it.photo) + '" alt="' + (it.sketch ? 'סקיצה להמחשה' : 'התמונה לחריטה') + '">' : it.image ? '<img src="' + esc(it.image) + '" alt="">' : placeholder(it.name)) + '</div><div class="body"><div class="row"><strong>' + esc(it.name) + '</strong><span>' + ils(it.price * it.qty) + '</span></div>' +
           '<div class="extra">' + [it.option && esc(it.option), ...(it.addons || []).map((a) => '+ ' + esc(a.name) + (a.text ? ' "' + esc(a.text) + '"' : '') + ' (' + ils(a.price) + ')'), it.dedication && 'הקדשה: ' + esc(it.dedication), it.needsPhoto && (it.photo ? 'תמונה לחריטה: צורפה ✓' : 'תמונה לחריטה: לא צורפה – אפשר לשלוח אחר כך בוואטסאפ')].filter(Boolean).join('\n') + '</div>' +
-          '<div class="row"><div class="qty"><button type="button" data-k="' + it.key + '" data-d="-1" aria-label="הפחתת כמות">−</button><input type="text" value="' + it.qty + '" aria-label="כמות" readonly><button type="button" data-k="' + it.key + '" data-d="1" aria-label="הוספת כמות">+</button></div><button class="link-btn" data-rm="' + it.key + '">הסרה</button></div></div></div>').join('');
+          '<div class="row"><div class="qty"><button type="button" data-k="' + it.key + '" data-d="-1" aria-label="הפחתת כמות: ' + esc(it.name) + '">−</button><input type="text" value="' + it.qty + '" aria-label="כמות: ' + esc(it.name) + '" readonly><button type="button" data-k="' + it.key + '" data-d="1" aria-label="הוספת כמות: ' + esc(it.name) + '">+</button></div><button class="link-btn" data-rm="' + it.key + '" aria-label="הסרה: ' + esc(it.name) + '">הסרה</button></div></div></div>').join('');
         const sub = items.reduce((a, b) => a + b.price * b.qty, 0);
         $('#sub').textContent = ils(sub); $('#ship').textContent = ils(C.shippingPrice); $('#total').textContent = ils(sub + C.shippingPrice);
-        wrap.querySelectorAll('[data-d]').forEach((b) => b.addEventListener('click', () => { const c = cart.get(); const it = c.find((x) => x.key === b.dataset.k); it.qty = Math.max(1, Math.min(20, it.qty + +b.dataset.d)); cart.set(c); render(); }));
-        wrap.querySelectorAll('[data-rm]').forEach((b) => b.addEventListener('click', () => { cart.set(cart.get().filter((x) => x.key !== b.dataset.rm)); render(); }));
+        wrap.querySelectorAll('[data-d]').forEach((b) => b.addEventListener('click', () => { const c = cart.get(); const it = c.find((x) => x.key === b.dataset.k); it.qty = Math.max(1, Math.min(20, it.qty + +b.dataset.d)); cart.set(c); render(); const again = wrap.querySelector('[data-k="' + b.dataset.k + '"][data-d="' + b.dataset.d + '"]'); if (again) again.focus(); toast('הכמות עודכנה ל־' + it.qty + '. ' + $('#total').textContent + ' סך הכול'); }));
+        wrap.querySelectorAll('[data-rm]').forEach((b) => b.addEventListener('click', () => { cart.set(cart.get().filter((x) => x.key !== b.dataset.rm)); render(); const h1 = $('main h1'); h1.tabIndex = -1; h1.focus(); toast('הפריט הוסר מהעגלה'); }));
       };
       render();
       const form = $('#orderForm');
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const err = $('#formErr'); err.textContent = '';
+        const err = $('#formErr'); err.textContent = ''; form.querySelectorAll('[aria-invalid]').forEach((x) => { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); }); const flag = (x) => { x.setAttribute('aria-invalid', 'true'); x.setAttribute('aria-describedby', 'formErr'); x.focus(); x.addEventListener('input', () => { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); }, { once: true }); };
         const bad = [...form.querySelectorAll('[required]')].find((i) => !i.value.trim());
-        if (bad) { err.textContent = 'נא למלא: ' + bad.closest('.field').querySelector('label').textContent; bad.focus(); return; }
-        if (!/^0\d{8,9}$/.test(form.phone.value.replace(/\D/g, ''))) { err.textContent = 'מספר הטלפון לא נראה תקין'; form.phone.focus(); return; }
-        if (!form.agree.checked) { err.textContent = 'כדי להמשיך יש לאשר את התקנון ומדיניות הפרטיות'; form.agree.focus(); return; }
+        if (bad) { err.textContent = 'נא למלא: ' + bad.closest('.field').querySelector('label').textContent.replace(' *', ''); flag(bad); return; }
+        if (!/^0\d{8,9}$/.test(form.phone.value.replace(/\D/g, ''))) { err.textContent = 'מספר הטלפון לא נראה תקין'; flag(form.phone); return; }
+        if (!form.agree.checked) { err.textContent = 'כדי להמשיך יש לאשר את התקנון ומדיניות הפרטיות'; flag(form.agree); return; }
         const items = cart.get(); if (!items.length) return;
         const sub = items.reduce((a, b) => a + b.price * b.qty, 0), total = sub + C.shippingPrice;
         const orderNo = 'TC' + Date.now().toString().slice(-6);
@@ -301,7 +305,7 @@
         const data = { form: 'order' }; fd.forEach((v, k) => { if (typeof v === 'string' && k !== 'bot-field') data[k] = v; }); const ph = (data.phone || '').replace(/\D/g, ''); if (ph.length >= 9) data.phone = ph.slice(0, 3) + '-' + ph.slice(3);
         data.photos = []; data.photos = await orderPhotos(items, orderNo);
         const sendOrder = (extra) => fetch(C.formEndpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({}, data, extra || {})) });
-        const done = (o, url) => { try { sessionStorage.setItem('cb_last', JSON.stringify(o)); } catch (x) {} cart.set([]); location.href = url; };
+        const done = (o, url) => { try { const deal = Object.assign({}, data, { date: new Date().toLocaleDateString('he-IL') }); delete deal.photos; localStorage.setItem('cb_deal', JSON.stringify(deal)); } catch (x) {} try { sessionStorage.setItem('cb_last', JSON.stringify(o)); } catch (x) {} cart.set([]); location.href = url; };
         try {
           if (C.payOnline && C.formEndpoint) {
             let payUrl = '';
@@ -323,6 +327,14 @@
         }
       });
     },
+    deal() {
+      let d = {}; try { d = JSON.parse(localStorage.getItem('cb_deal')) || {}; } catch (e) {}
+      if (new URLSearchParams(location.search).has('blank')) d = {};
+      const set = (id, v) => { $(id).textContent = v || ''; };
+      set('#dNo', d.order_number); set('#dDate', d.date); set('#dWho', [d.fullname, d.phone, d.email, [d.address, d.city].filter(Boolean).join(', ')].filter(Boolean).join('\n'));
+      set('#dItems', d.order_details); set('#dTotal', d.total); set('#dPay', d.paid ? 'כרטיס אשראי, שולם' : ''); set('#dMaker', d.order_number ? 'כפי שמסומן על המוצר. פרטים נוספים: 053-957-0987' : '');
+      $('#printDeal').addEventListener('click', () => window.print());
+    },
     thanks() {
       let o = {}; try { o = JSON.parse(sessionStorage.getItem('cb_last')) || {}; } catch (e) {}
       let pend = null; try { pend = JSON.parse(localStorage.getItem('cb_pending')); } catch (e) {}
@@ -335,7 +347,7 @@
       if (q.get('paid')) {
         payP.hidden = true; h.textContent = 'התשלום התקבל, מאשרים את ההזמנה...'; if (msg) msg.textContent = 'רגע אחד, לא לסגור את הדף.';
         const pid = q.get('OG-PaymentID') || q.get('og-paymentid') || '';
-        const ok = () => { try { localStorage.removeItem('cb_pending'); } catch (e) {} h.textContent = 'תודה, התשלום התקבל וההזמנה בדרך אלינו'; if (msg) msg.textContent = 'קבלה נשלחת אליכם למייל. אם הזמנתם חריטת תמונה, נשלח לכם קודם סקיצה לאישור בוואטסאפ.'; };
+        const ok = () => { try { localStorage.removeItem('cb_pending'); } catch (e) {} h.textContent = 'תודה, התשלום התקבל וההזמנה בדרך אלינו'; if (msg) msg.textContent = 'קבלה נשלחת אליכם למייל, אם מסרתם כתובת. אם הזמנתם חריטת תמונה, נשלח לכם קודם סקיצה לאישור בוואטסאפ.'; try { const d = JSON.parse(localStorage.getItem('cb_deal')); d.paid = 1; localStorage.setItem('cb_deal', JSON.stringify(d)); } catch (e) {} };
         const fail = () => { h.textContent = 'התשלום התקבל'; if (msg) msg.innerHTML = 'לא הצלחנו לאשר את פרטי ההזמנה אוטומטית. <a href="' + waLink('שילמתי באשראי, מספר תשלום ' + pid + '.') + '" target="_blank" rel="noopener">שלחו לנו הודעה בוואטסאפ</a> ונסדר מיד.'; };
         if (!pend || !pend.data) { ok(); return; }
         fetch('/api/confirm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ paymentId: pid, order: pend.data }) }).then((r) => r.json()).then((j) => (j.ok ? ok() : fail())).catch(fail);

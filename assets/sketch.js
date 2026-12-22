@@ -118,9 +118,10 @@ export function mount(el, opt) { // opt: cover (שם הצבע או ''), label (i
         g.drawImage(ink(C.f, C.ink), bx, by, bw, bh, cx - w / 2 + st.dx, bot - h + (st.z < 1 ? -(bot - top) * (1 - st.z) / 2 : 0) + st.dy, w, h); g.restore();
       } else { const hint = C.f === 'brown' ? '240,226,205' : C.ink; g.globalCompositeOperation = 'source-over'; g.strokeStyle = 'rgba(' + hint + ',.7)'; g.lineWidth = 2; g.setLineDash([9, 8]); g.beginPath(); g.ellipse(cx, (top + bot) / 2, 120, Math.min(160, (bot - top) / 2 - 6), 0, 0, 7); g.stroke(); g.setLineDash([]); g.fillStyle = 'rgb(' + hint + ')'; g.font = '500 24px Heebo,Arial,sans-serif'; g.textAlign = 'center'; g.direction = 'rtl'; g.fillText('כאן תופיע', cx, (top + bot) / 2 - 6); g.fillText('התמונה שלכם', cx, (top + bot) / 2 + 26); g.globalCompositeOperation = 'multiply'; }
       if (lines.length) { g.fillStyle = 'rgba(' + C.ink + ',.9)'; g.font = '700 ' + size + 'px "Frank Ruhl Libre",serif'; g.textAlign = 'center'; g.direction = 'rtl'; lines.forEach((l, i) => g.fillText(l, cx, FH - 48 - th + size + i * size * 1.25)); }
-      g.globalCompositeOperation = 'source-over'; if (clean !== true) badge(g, 800, 1000); $('#skColor').textContent = ' · ' + st.cover; el.querySelectorAll('.sk-dots button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === st.cover));
+      g.globalCompositeOperation = 'source-over'; if (clean !== true) badge(g, 800, 1000); $('#skColor').textContent = ' · ' + st.cover; cov.setAttribute('aria-label', 'הדמיה: סידור בצבע ' + st.cover + (st.sk ? ', עם התמונה שהעליתם חרוטה מתחת למילה סידור' : ', עדיין בלי תמונה') + (st.text ? ', ולמטה ההקדשה: ' + st.text : '') + '. להמחשה בלבד.'); el.querySelectorAll('.sk-dots button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === st.cover));
     }
     if (st.sk) {
+      pap.setAttribute('aria-label', 'הסקיצה על רקע לבן: רישום בשחור לבן של התמונה שהעליתם' + (st.text ? ', ומתחתיו ההקדשה: ' + st.text : ''));
       const g = pap.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#fff'; g.fillRect(0, 0, 800, 1000);
       let size = 40, lines = [];
       if (st.text) for (size = 44; size >= 20; size -= 2) { g.font = '700 ' + size + 'px "Frank Ruhl Libre",serif'; lines = wrap(g, st.text, 700); if (lines.length * size * 1.25 <= 220) break; }
