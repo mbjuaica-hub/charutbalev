@@ -109,7 +109,7 @@
   const card = (p) => '<a class="card" href="product.html?id=' + encodeURIComponent(p.id) + '">' + media(p) + '<div class="info"><span class="name">' + esc(p.name) + '</span>' + (p.nusach ? '<span class="meta">נוסח ' + esc(p.nusach) + '</span>' : '') + '<span class="price">' + (p.price ? ils(p.price) : 'מחיר בפנייה') + '</span></div></a>';
 
   /* ---------- עגלה ---------- */
-  const SKV = '202612221130';
+  const SKV = '202612221200';
   const SWATCH = { 'חום שוקולד': '#5a413a', 'אבן טבעית': '#b9b1a0', 'ניוד פנינה': '#c49a88', 'ורוד': '#df8489', 'תכלת יהלום': '#74b8c0', 'ירוק פיסטוק': '#647f61', 'לבן': '#f3f3f1' };
   const CK = 'cb_cart';
   const cart = { get() { try { return JSON.parse(localStorage.getItem(CK)) || []; } catch (e) { return []; } }, set(v) { try { localStorage.setItem(CK, JSON.stringify(v)); } catch (e) { toast('הדפדפן לא שמר את העגלה. נסו להעלות תמונה קטנה יותר.'); throw e; } updateCount(); } };
@@ -121,6 +121,31 @@
       r.onload = () => { const im = new Image(); im.onerror = rej; im.onload = () => { const s = Math.min(1, max / Math.max(im.width, im.height)); const cv = document.createElement('canvas'); cv.width = Math.round(im.width * s); cv.height = Math.round(im.height * s); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); res(cv.toDataURL('image/jpeg', 0.85)); }; im.src = r.result; };
       r.readAsDataURL(file);
     });
+  }
+
+  // סקריפט ההזמנות שומר עד 5 תמונות להזמנה, אז כשיש יותר מאחדים אותן בלי לאבד אף אחת
+  const MAX_PHOTOS = 5;
+  async function sheet(rows) { // rows: מערך של שורות, כל שורה מערך תמונות זו לצד זו
+    const im = await Promise.all(rows.map((r) => Promise.all(r.map((u) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; })))));
+    const W = Math.max(...im.map((r) => r.reduce((a, x) => a + x.width, 0))), H = im.reduce((a, r) => a + Math.max(...r.map((x) => x.height)), 0), k = Math.min(1, 4000 / Math.max(W, H));
+    const c = document.createElement('canvas'); c.width = Math.round(W * k); c.height = Math.round(H * k); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.scale(k, k);
+    let y = 0; im.forEach((r) => { let x = 0; r.forEach((m) => { g.drawImage(m, x, y); x += m.width; }); y += Math.max(...r.map((m) => m.height)); });
+    return c.toDataURL('image/jpeg', 0.86);
+  }
+  async function orderPhotos(items, no) {
+    const nm = (i, x) => no + '-item' + (i + 1) + x + '.jpg', ph = [], sk = [];
+    items.forEach((it, i) => { if (it.photo) ph.push({ i, d: it.photo }); const s = [it.sketch, it.sketchWhite].filter(Boolean); if (s.length) sk.push({ i, s, it }); });
+    const all = ph.map((p) => ({ name: nm(p.i, ''), data: p.d }));
+    const flat = all.concat(...sk.map((k) => [[k.it.sketch, '-sketch-siddur'], [k.it.sketchWhite, '-sketch-white']].filter((x) => x[0]).map((x) => ({ name: nm(k.i, x[1]), data: x[0] }))));
+    if (flat.length <= MAX_PHOTOS) return flat;
+    try {
+      if (ph.length + sk.length <= MAX_PHOTOS) return all.concat(await Promise.all(sk.map(async (k) => ({ name: nm(k.i, '-sketch'), data: await sheet([k.s]) }))));
+      const out = sk.length ? [{ name: no + '-all-sketches.jpg', data: await sheet(sk.map((k) => k.s)) }] : [], room = MAX_PHOTOS - out.length;
+      if (ph.length <= room) return all.concat(out);
+      const per = Math.ceil(ph.length / room), merged = [];
+      for (let a = 0; a < ph.length; a += per) { const part = ph.slice(a, a + per); merged.push({ name: no + '-items' + part.map((p) => p.i + 1).join('-') + '.jpg', data: await sheet(part.map((p) => [p.d])) }); }
+      return merged.concat(out);
+    } catch (e) { console.error(e); return flat; }
   }
 
   function loadReviews() {
@@ -274,7 +299,7 @@
         for (let i = 0; i < items.length && n < 5; i++) { if (items[i].photo) { const b = await (await fetch(items[i].photo)).blob(); n++; fd.set('photo' + n, b, orderNo + '-item' + (i + 1) + '.jpg'); } }
         const btn = form.querySelector('button[type=submit]'); const btnTxt = btn.textContent; btn.disabled = true; btn.textContent = C.payOnline ? 'מעביר לתשלום...' : 'שולח...';
         const data = { form: 'order' }; fd.forEach((v, k) => { if (typeof v === 'string' && k !== 'bot-field') data[k] = v; }); const ph = (data.phone || '').replace(/\D/g, ''); if (ph.length >= 9) data.phone = ph.slice(0, 3) + '-' + ph.slice(3);
-        data.photos = []; items.forEach((it, i) => { const nm = orderNo + '-item' + (i + 1); [[it.photo, ''], [it.sketch, '-sketch-siddur'], [it.sketchWhite, '-sketch-white']].forEach(([d, x]) => { if (d) data.photos.push({ name: nm + x + '.jpg', data: d }); }); });
+        data.photos = []; data.photos = await orderPhotos(items, orderNo);
         const sendOrder = (extra) => fetch(C.formEndpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({}, data, extra || {})) });
         const done = (o, url) => { try { sessionStorage.setItem('cb_last', JSON.stringify(o)); } catch (x) {} cart.set([]); location.href = url; };
         try {
