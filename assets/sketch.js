@@ -1,14 +1,16 @@
 /* סקיצה ראשונית לחריטה: הופך תמונה של לקוח לרישום, ומציג אותו על הסידור ועל רקע לבן.
    הכול רץ בדפדפן של הלקוח. התמונה לא נשלחת לשום מקום בשלב הזה. */
 export const COVERS = {
-  'חום שוקולד': { f: 'brown', c: '#5a413a', q: [[93, 88], [627, 58], [646, 942], [99, 888]], t: [230, 430, 324], ink: [16, 11, 8] },
-  'אבן טבעית': { f: 'stone', c: '#b9b1a0', q: [[65, 80], [656, 58], [659, 942], [71, 920]], t: [232, 439, 323], ink: [52, 40, 31] },
-  'ניוד פנינה': { f: 'nude', c: '#c49a88', q: [[72, 68], [649, 58], [649, 942], [76, 917]], t: [236, 453, 321], ink: [58, 36, 28] },
-  'ורוד': { f: 'pink', c: '#df8489', q: [[64, 62], [657, 58], [647, 942], [62, 896]], t: [214, 422, 321], ink: [66, 32, 30] },
-  'תכלת יהלום': { f: 'teal', c: '#74b8c0', q: [[74, 73], [646, 58], [643, 942], [79, 899]], t: [215, 420, 313], ink: [38, 40, 38] },
-  'ירוק פיסטוק': { f: 'green', c: '#647f61', q: [[82, 72], [639, 58], [640, 942], [92, 916]], t: [237, 447, 319], ink: [28, 28, 20] },
-  'לבן': { f: 'white', c: '#f3f3f1', q: [[62, 73], [658, 58], [658, 942], [67, 899]], t: [226, 435, 317], ink: [92, 72, 52] }
+  'חום שוקולד': { f: 'brown', c: '#5a413a', t: [225, 444, 324], ink: [16, 11, 8] },
+  'אבן טבעית': { f: 'stone', c: '#b9b1a0', t: [236, 441, 316], ink: [52, 40, 31] },
+  'ניוד פנינה': { f: 'nude', c: '#c49a88', t: [236, 457, 318], ink: [58, 36, 28] },
+  'ורוד': { f: 'pink', c: '#df8489', t: [222, 429, 323], ink: [66, 32, 30] },
+  'תכלת יהלום': { f: 'teal', c: '#74b8c0', t: [217, 428, 310], ink: [38, 40, 38] },
+  'ירוק פיסטוק': { f: 'green', c: '#647f61', t: [233, 454, 313], ink: [28, 28, 20] },
+  'לבן': { f: 'white', c: '#f3f3f1', t: [234, 440, 315], ink: [92, 72, 52] }
 };
+// הצילומים מיושרים: חזית הסידור היא מלבן ישר בכל הצבעים
+const FACE = [66, 62, 650, 928];
 const V = 'vendor/mp/';
 const base = () => new URL('./', document.baseURI).href;
 const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
@@ -55,14 +57,14 @@ export async function makeSketch(src) {
   }
   if (!box) box = [0, 0, W, H];
   box = [clamp(box[0], 0, W), clamp(box[1], 0, H), clamp(box[2], 0, W), clamp(box[3], 0, H)];
-  const bw = box[2] - box[0], bh = box[3] - box[1], s = 760 / Math.max(bw, bh), w = Math.round(bw * s), h = Math.round(bh * s), n = w * h;
+  const bw = box[2] - box[0], bh = box[3] - box[1], s = 1000 / Math.max(bw, bh), u = 1000 / 760, w = Math.round(bw * s), h = Math.round(bh * s), n = w * h;
   const c = canvas(w, h), g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(full, box[0], box[1], bw, bh, 0, 0, w, h);
   let mask = null;
   if (tools) {
     try { const r = tools.seg.segment(c); const cm = r.confidenceMasks[r.confidenceMasks.length - 1]; const m = cm.getAsFloat32Array(), mw = cm.width, mh = cm.height; mask = new Float32Array(n); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) mask[y * w + x] = m[Math.min(mh - 1, (y * mh / h) | 0) * mw + Math.min(mw - 1, (x * mw / w) | 0)]; r.close(); let sum = 0; for (let i = 0; i < n; i += 7) sum += mask[i]; if (sum * 7 / n < 0.06) mask = null; } catch (e) { console.warn(e); mask = null; }
   }
   const auto = !!mask;
-  if (mask) { mask = blur(mask, w, h, 2); for (let i = 0; i < n; i++) mask[i] = step(0.4, 0.8, mask[i]); }
+  if (mask) { mask = blur(mask, w, h, 2 * u); for (let i = 0; i < n; i++) mask[i] = step(0.4, 0.8, mask[i]); }
   else { mask = new Float32Array(n); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const dx = (x / w - 0.5) / 0.5, dy = (y / h - 0.5) / 0.5; mask[y * w + x] = 1 - step(0.72, 0.98, Math.hypot(dx, dy)); } }
   // דהייה רכה בתחתית ובצדדים, כמו בחריטות האמיתיות
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const nx = Math.abs(x / w - 0.5) * 2, ny = y / h; const e = ny + 0.16 * nx * nx * nx; mask[y * w + x] *= (1 - step(0.84, 0.99, e)) * (1 - step(0.93, 1, nx) * step(0.3, 0.6, ny)); }
@@ -71,7 +73,7 @@ export async function makeSketch(src) {
   let lo = 0, hi = 255, a = 0; for (let i = 0; i < 256; i++) { a += hist[i]; if (a < cnt * 0.02) lo = i; if (a < cnt * 0.97) hi = i; } hi = Math.max(hi, lo + 30);
   for (let i = 0; i < n; i++) L[i] = clamp((L[i] - lo) / (hi - lo), 0, 1);
   L = blur(L, w, h, 1);
-  const big = blur(L, w, h, 34), mid = blur(L, w, h, 7), fine = blur(L, w, h, 2), ink = new Float32Array(n);
+  const big = blur(L, w, h, 34 * u), mid = blur(L, w, h, 7 * u), fine = blur(L, w, h, 2 * u), ink = new Float32Array(n);
   let x0 = w, x1 = 0, y0 = h, y1 = 0;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const i = y * w + x, l = clamp(L[i] + 0.55 * (L[i] - big[i]) + 0.05, 0, 1);
@@ -99,13 +101,13 @@ export function mount(el, opt) { // opt: cover (שם הצבע או ''), label (i
     '<p class="sk-note"><strong>זו סקיצה ראשונית, להמחשה בלבד.</strong> היא נוצרת אוטומטית. לפני החריטה נכין סקיצה סופית ונשלח אותה אליכם לאישור.</p>';
   const $ = (s) => el.querySelector(s), cov = $('#skCover'), pap = $('#skPaper'), stat = $('#skStatus');
   const ink = (key, rgb) => tints[key] || (tints[key] = tint(st.sk, rgb));
-  async function draw() {
+  async function draw(clean) {
     if (cov) {
       const C = COVERS[st.cover]; if (!C) return; const name = st.cover;
-      if (!imgs[C.f]) { try { imgs[C.f] = await load('img/covers/' + C.f + '.jpg'); } catch (e) { return; } } if (name !== st.cover) return;
+      if (!imgs[C.f]) { try { imgs[C.f] = await load('img/covers/' + C.f + '-2.jpg'); } catch (e) { return; } } if (name !== st.cover) return;
       const g = cov.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.drawImage(imgs[C.f], 0, 0, 800, 1000);
-      const [a, b, , d] = C.q, FW = 600, FH = 860; g.setTransform((b[0] - a[0]) / FW, (b[1] - a[1]) / FW * 0.6, (d[0] - a[0]) / FH, (d[1] - a[1]) / FH, a[0], a[1]);
-      const cx = ((C.t[0] + C.t[1]) / 2 - a[0]) / (b[0] - a[0]) * FW, top = (C.t[2] - a[1]) / (d[1] - a[1]) * FH + 26;
+      const [fx, fy, fr, fb] = FACE, FW = 600, FH = 860; g.setTransform((fr - fx) / FW, 0, 0, (fb - fy) / FH, fx, fy);
+      const cx = ((C.t[0] + C.t[1]) / 2 - fx) / (fr - fx) * FW, top = (C.t[2] - fy) / (fb - fy) * FH + 26;
       g.font = '700 30px "Frank Ruhl Libre",serif'; let size = 34, lines = [];
       if (st.text) { for (size = 34; size >= 16; size -= 2) { g.font = '700 ' + size + 'px "Frank Ruhl Libre",serif'; lines = wrap(g, st.text, 440); if (lines.length * size * 1.25 <= 170) break; } }
       const th = lines.length * size * 1.25, bot = FH - 48 - (th ? th + 22 : 40);
@@ -116,11 +118,16 @@ export function mount(el, opt) { // opt: cover (שם הצבע או ''), label (i
         g.drawImage(ink(C.f, C.ink), bx, by, bw, bh, cx - w / 2 + st.dx, bot - h + (st.z < 1 ? -(bot - top) * (1 - st.z) / 2 : 0) + st.dy, w, h); g.restore();
       } else { const hint = C.f === 'brown' ? '240,226,205' : C.ink; g.globalCompositeOperation = 'source-over'; g.strokeStyle = 'rgba(' + hint + ',.7)'; g.lineWidth = 2; g.setLineDash([9, 8]); g.beginPath(); g.ellipse(cx, (top + bot) / 2, 120, Math.min(160, (bot - top) / 2 - 6), 0, 0, 7); g.stroke(); g.setLineDash([]); g.fillStyle = 'rgb(' + hint + ')'; g.font = '500 24px Heebo,Arial,sans-serif'; g.textAlign = 'center'; g.direction = 'rtl'; g.fillText('כאן תופיע', cx, (top + bot) / 2 - 6); g.fillText('התמונה שלכם', cx, (top + bot) / 2 + 26); g.globalCompositeOperation = 'multiply'; }
       if (lines.length) { g.fillStyle = 'rgba(' + C.ink + ',.9)'; g.font = '700 ' + size + 'px "Frank Ruhl Libre",serif'; g.textAlign = 'center'; g.direction = 'rtl'; lines.forEach((l, i) => g.fillText(l, cx, FH - 48 - th + size + i * size * 1.25)); }
-      g.globalCompositeOperation = 'source-over'; badge(g, 800, 1000); $('#skColor').textContent = ' · ' + st.cover; el.querySelectorAll('.sk-dots button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === st.cover));
+      g.globalCompositeOperation = 'source-over'; if (clean !== true) badge(g, 800, 1000); $('#skColor').textContent = ' · ' + st.cover; el.querySelectorAll('.sk-dots button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === st.cover));
     }
     if (st.sk) {
       const g = pap.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#fff'; g.fillRect(0, 0, 800, 1000);
-      const [bx, by, bw, bh] = st.sk.box, k = Math.min(700 / bw, 860 / bh); g.imageSmoothingQuality = 'high'; g.drawImage(ink('paper', [30, 28, 27]), bx, by, bw, bh, 400 - bw * k / 2, 470 - bh * k / 2, bw * k, bh * k); badge(g, 800, 1000);
+      let size = 40, lines = [];
+      if (st.text) for (size = 44; size >= 20; size -= 2) { g.font = '700 ' + size + 'px "Frank Ruhl Libre",serif'; lines = wrap(g, st.text, 700); if (lines.length * size * 1.25 <= 220) break; }
+      const th = lines.length * size * 1.25, room = 905 - (th ? th + 24 : 0);
+      const [bx, by, bw, bh] = st.sk.box, k = Math.min(700 / bw, room / bh); g.imageSmoothingQuality = 'high'; g.drawImage(ink('paper', [30, 28, 27]), bx, by, bw, bh, 400 - bw * k / 2, 30 + (room - bh * k) / 2, bw * k, bh * k);
+      if (lines.length) { g.fillStyle = '#1e1c1b'; g.textAlign = 'center'; g.direction = 'rtl'; lines.forEach((l, i) => g.fillText(l, 400, 30 + room + 24 + size + i * size * 1.25)); }
+      if (clean !== true) badge(g, 800, 1000);
     }
   }
   el.querySelectorAll('.sk-dots button').forEach((b) => b.addEventListener('click', () => opt.onColor(b.dataset.c)));
@@ -132,9 +139,11 @@ export function mount(el, opt) { // opt: cover (שם הצבע או ''), label (i
     cov.addEventListener('pointermove', (e) => { if (!p) return; const r = 800 / cov.clientWidth; st.dx = clamp(p[2] + (e.clientX - p[0]) * r, -170, 170); if (e.pointerType === 'mouse') { st.dy = clamp(p[3] + (e.clientY - p[1]) * r, -120, 120); $('#skY').value = st.dy; } draw(); });
     ['pointerup', 'pointercancel'].forEach((t) => cov.addEventListener(t, () => { p = null; }));
   }
-  draw(); if (document.fonts && document.fonts.load) document.fonts.load('700 30px "Frank Ruhl Libre"', 'א').then(draw, () => {});
+  draw(); if (document.fonts && document.fonts.load) document.fonts.load('700 30px "Frank Ruhl Libre"', 'א').then(() => draw(), () => {});
   return {
     setCover(c) { if (COVERS[c]) { st.cover = c; draw(); } },
+    // הסקיצות המוכנות שנשלחות עם ההזמנה, בלי הכיתוב "להמחשה"
+    async files() { if (!st.sk) return null; await draw(true); const o = { white: pap.toDataURL('image/jpeg', 0.86) }; if (cov) o.cover = cov.toDataURL('image/jpeg', 0.84); await draw(); return o; },
     setText(t) { st.text = t.trim(); draw(); },
     async setPhoto(src) {
       const job = ++st.job; el.classList.add('busy'); stat.textContent = 'מכינים סקיצה מהתמונה... זה יכול לקחת כמה שניות';

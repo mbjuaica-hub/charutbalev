@@ -109,7 +109,7 @@
   const card = (p) => '<a class="card" href="product.html?id=' + encodeURIComponent(p.id) + '">' + media(p) + '<div class="info"><span class="name">' + esc(p.name) + '</span>' + (p.nusach ? '<span class="meta">נוסח ' + esc(p.nusach) + '</span>' : '') + '<span class="price">' + (p.price ? ils(p.price) : 'מחיר בפנייה') + '</span></div></a>';
 
   /* ---------- עגלה ---------- */
-  const SKV = '202612221030';
+  const SKV = '202612221130';
   const SWATCH = { 'חום שוקולד': '#5a413a', 'אבן טבעית': '#b9b1a0', 'ניוד פנינה': '#c49a88', 'ורוד': '#df8489', 'תכלת יהלום': '#74b8c0', 'ירוק פיסטוק': '#647f61', 'לבן': '#f3f3f1' };
   const CK = 'cb_cart';
   const cart = { get() { try { return JSON.parse(localStorage.getItem(CK)) || []; } catch (e) { return []; } }, set(v) { try { localStorage.setItem(CK, JSON.stringify(v)); } catch (e) { toast('הדפדפן לא שמר את העגלה. נסו להעלות תמונה קטנה יותר.'); throw e; } updateCount(); } };
@@ -213,7 +213,7 @@
       f.querySelectorAll('.addon-txt').forEach((tx) => tx.addEventListener('input', refresh));
       f.querySelectorAll('input[type=radio][data-label]').forEach((r) => r.addEventListener('change', () => { showColor(r.value); refresh(); }));
       f.querySelectorAll('input[type=radio][data-label]:checked').forEach((r) => showColor(r.value));
-      let photoData = '';
+      let photoData = '', skJob = null;
       const ph = $('#photo');
       if (ph) { ph.addEventListener('click', () => sketch.then((s) => s && s.warm())); ph.addEventListener('change', async () => {
         const file = ph.files[0]; if (!file) return;
@@ -221,18 +221,22 @@
         $('#addErr').textContent = ''; $('#photoLbl').textContent = 'התמונה נבחרה ✓ (להחלפה לחצו כאן)';
         const s = await sketch; if (!s) return;
         $('#sketch').scrollIntoView({ block: 'start', behavior: 'smooth' });
-        if (await s.setPhoto(photoData)) { const go = $('#skGo'); if (go) go.hidden = false; }
+        skJob = s.setPhoto(photoData); if (await skJob) { const go = $('#skGo'); if (go) go.hidden = false; }
       }); }
-      f.addEventListener('submit', (e) => {
+      f.addEventListener('submit', async (e) => {
         e.preventDefault();
         const opt = [...f.querySelectorAll('input[type=radio][data-label]:checked')].map((r) => r.dataset.label + ': ' + r.value + (Number(r.dataset.add) ? ' (+' + ils(Number(r.dataset.add)) + ')' : '')).join(', ');
         const adds = calcAddons();
         const missing = adds.find((a) => (a.flag === 'טקסט' || a.flag === 'לאות') && !a.text);
         if (missing) { $('#addErr').textContent = 'נא לכתוב את הטקסט עבור: ' + missing.name; return; }
         $('#addErr').textContent = '';
-        const item = { key: Date.now() + '', id: p.id, name: p.name, addons: adds, opts: p.options.map((g, gi) => { const r = f.querySelector('input[name="opt' + gi + '"]:checked'); return r ? r.value : ''; }), price: p.price + optAdd() + adds.reduce((x, y) => x + y.price, 0), qty: Math.max(1, parseInt($('#qty').value) || 1), option: opt, dedication: ded && !ded.closest('[hidden]') ? ded.value.trim() : '', photo: photoData, needsPhoto: yes(p.photo) || adds.some((a) => a.flag === 'תמונה'), image: ($('#mainImg img') && $('#mainImg img').getAttribute('src')) || p.images[0] || '' };
+        const needsPhoto = yes(p.photo) || adds.some((a) => a.flag === 'תמונה');
+        let sk = null; if (needsPhoto && photoData) { const s = await sketch; try { if (s) { if (skJob) await skJob; sk = await s.files(); } } catch (x) { console.error(x); } }
+        const item = { key: Date.now() + '', id: p.id, name: p.name, addons: adds, opts: p.options.map((g, gi) => { const r = f.querySelector('input[name="opt' + gi + '"]:checked'); return r ? r.value : ''; }), price: p.price + optAdd() + adds.reduce((x, y) => x + y.price, 0), qty: Math.max(1, parseInt($('#qty').value) || 1), option: opt, dedication: ded && !ded.closest('[hidden]') ? ded.value.trim() : '', photo: needsPhoto ? photoData : '', sketch: (sk && sk.cover) || '', sketchWhite: (sk && sk.white) || '', needsPhoto, image: ($('#mainImg img') && $('#mainImg img').getAttribute('src')) || p.images[0] || '' };
         const c = cart.get(); c.push(item);
-        try { cart.set(c); } catch (err) { item.photo = ''; c[c.length - 1] = item; try { cart.set(c); } catch (e2) { return; } }
+        let saved = false;
+        for (const drop of [null, 'sketch', 'sketchWhite', 'photo']) { if (drop) item[drop] = ''; try { cart.set(c); saved = true; break; } catch (x) {} }
+        if (!saved) { $('#addErr').textContent = 'הזיכרון של הדפדפן מלא. נסו להסיר פריט מהעגלה.'; return; }
         toast('נוסף לעגלה ✓');
         f.querySelector('button[type=submit]').textContent = 'נוסף ✓ להוסיף עוד אחד?';
       });
@@ -243,7 +247,7 @@
         const wrap = $('#cartItems');
         if (!items.length) { wrap.innerHTML = '<div class="empty">העגלה ריקה. <a href="index.html#cats">לכל הסידורים</a></div>'; $('#checkout').hidden = true; return; }
         $('#checkout').hidden = false;
-        wrap.innerHTML = items.map((it) => '<div class="citem"><div class="media">' + (it.photo ? '<img src="' + it.photo + '" alt="התמונה לחריטה">' : it.image ? '<img src="' + esc(it.image) + '" alt="">' : placeholder(it.name)) + '</div><div class="body"><div class="row"><strong>' + esc(it.name) + '</strong><span>' + ils(it.price * it.qty) + '</span></div>' +
+        wrap.innerHTML = items.map((it) => '<div class="citem"><div class="media">' + (it.sketch || it.photo ? '<img src="' + (it.sketch || it.photo) + '" alt="' + (it.sketch ? 'סקיצה להמחשה' : 'התמונה לחריטה') + '">' : it.image ? '<img src="' + esc(it.image) + '" alt="">' : placeholder(it.name)) + '</div><div class="body"><div class="row"><strong>' + esc(it.name) + '</strong><span>' + ils(it.price * it.qty) + '</span></div>' +
           '<div class="extra">' + [it.option && esc(it.option), ...(it.addons || []).map((a) => '+ ' + esc(a.name) + (a.text ? ' "' + esc(a.text) + '"' : '') + ' (' + ils(a.price) + ')'), it.dedication && 'הקדשה: ' + esc(it.dedication), it.needsPhoto && (it.photo ? 'תמונה לחריטה: צורפה ✓' : 'תמונה לחריטה: לא צורפה – אפשר לשלוח אחר כך בוואטסאפ')].filter(Boolean).join('\n') + '</div>' +
           '<div class="row"><div class="qty"><button type="button" data-k="' + it.key + '" data-d="-1" aria-label="הפחתת כמות">−</button><input type="text" value="' + it.qty + '" aria-label="כמות" readonly><button type="button" data-k="' + it.key + '" data-d="1" aria-label="הוספת כמות">+</button></div><button class="link-btn" data-rm="' + it.key + '">הסרה</button></div></div></div>').join('');
         const sub = items.reduce((a, b) => a + b.price * b.qty, 0);
@@ -263,14 +267,14 @@
         const items = cart.get(); if (!items.length) return;
         const sub = items.reduce((a, b) => a + b.price * b.qty, 0), total = sub + C.shippingPrice;
         const orderNo = 'TC' + Date.now().toString().slice(-6);
-        const details = items.map((it, i) => (i + 1) + '. ' + it.name + ' × ' + it.qty + ' – ' + ils(it.price * it.qty) + (it.option ? ' | ' + it.option : '') + (it.addons || []).map((a) => ' | תוספת: ' + a.name + (a.text ? ' "' + a.text + '"' : '') + ' (' + ils(a.price) + ')').join('') + (it.dedication ? ' | הקדשה: ' + it.dedication : '') + (it.needsPhoto ? ' | תמונה: ' + (it.photo ? 'מצורפת (photo' + (i + 1) + ')' : 'תישלח בוואטסאפ') : '')).join('\n');
+        const details = items.map((it, i) => (i + 1) + '. ' + it.name + ' × ' + it.qty + ' – ' + ils(it.price * it.qty) + (it.option ? ' | ' + it.option : '') + (it.addons || []).map((a) => ' | תוספת: ' + a.name + (a.text ? ' "' + a.text + '"' : '') + ' (' + ils(a.price) + ')').join('') + (it.dedication ? ' | הקדשה: ' + it.dedication : '') + (it.needsPhoto ? ' | תמונה: ' + (it.photo ? 'מצורפת (item' + (i + 1) + ')' + (it.sketchWhite ? ' + סקיצה מצורפת' : '') : 'תישלח בוואטסאפ') : '')).join('\n');
         const fd = new FormData(form);
         fd.set('form-name', 'order'); fd.set('order_number', orderNo); fd.set('order_details', details); fd.set('total', ils(total) + ' (כולל משלוח ' + ils(C.shippingPrice) + ')');
         let n = 0;
         for (let i = 0; i < items.length && n < 5; i++) { if (items[i].photo) { const b = await (await fetch(items[i].photo)).blob(); n++; fd.set('photo' + n, b, orderNo + '-item' + (i + 1) + '.jpg'); } }
         const btn = form.querySelector('button[type=submit]'); const btnTxt = btn.textContent; btn.disabled = true; btn.textContent = C.payOnline ? 'מעביר לתשלום...' : 'שולח...';
         const data = { form: 'order' }; fd.forEach((v, k) => { if (typeof v === 'string' && k !== 'bot-field') data[k] = v; }); const ph = (data.phone || '').replace(/\D/g, ''); if (ph.length >= 9) data.phone = ph.slice(0, 3) + '-' + ph.slice(3);
-        data.photos = []; for (let i = 0; i < items.length; i++) if (items[i].photo) data.photos.push({ name: orderNo + '-item' + (i + 1) + '.jpg', data: items[i].photo });
+        data.photos = []; items.forEach((it, i) => { const nm = orderNo + '-item' + (i + 1); [[it.photo, ''], [it.sketch, '-sketch-siddur'], [it.sketchWhite, '-sketch-white']].forEach(([d, x]) => { if (d) data.photos.push({ name: nm + x + '.jpg', data: d }); }); });
         const sendOrder = (extra) => fetch(C.formEndpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({}, data, extra || {})) });
         const done = (o, url) => { try { sessionStorage.setItem('cb_last', JSON.stringify(o)); } catch (x) {} cart.set([]); location.href = url; };
         try {
