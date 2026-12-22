@@ -8,7 +8,11 @@ class Attr { constructor(attr, val) { this.a = attr; this.v = val; } element(el)
 class Text { constructor(t) { this.t = t; } element(el) { el.setInnerContent(this.t); } }
 class Append { constructor(h) { this.h = h; } element(el) { el.append(this.h, { html: true }); } }
 
+// תמונות שהוסרו מהאתר: חוסמים גם גישה ישירה אליהן
+const REMOVED = new Set(['/img/own/gal-ofer.jpg', '/img/own/gal-zug.jpg', '/img/own/memorial-2.jpg', '/img/own/memorial-3.jpg']);
+
 export async function onRequest(ctx) {
+  if (REMOVED.has(new URL(ctx.request.url).pathname)) return new Response('Gone', { status: 410, headers: { 'Cache-Control': 'no-store' } });
   const res = await ctx.next();
   const url = new URL(ctx.request.url);
   const p = url.pathname.replace(/\.html$/, '');
