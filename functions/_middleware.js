@@ -2,7 +2,7 @@
 const SITE = 'https://tfilacharuta.co.il';
 const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const cut = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s\S*$/, '') + '…' : s; };
-const GROUPS = { siddurim: 'סידורים', tehillim: 'תהילים', machzorim: 'מחזורים וחומשים', tallit: 'טלית ותפילין', gifts: 'מזוזות ומתנות' };
+const GROUPS = { siddurim: 'סידורים', tehillim: 'תהילים', machzorim: 'מחזורים וחומשים', tallit: 'טליתות', bags: 'תפילין ותיקים לטלית ולתפילין', gifts: 'מזוזות ומתנות' };
 
 class Attr { constructor(attr, val) { this.a = attr; this.v = val; } element(el) { el.setAttribute(this.a, this.v); } }
 class Text { constructor(t) { this.t = t; } element(el) { el.setInnerContent(this.t); } }
@@ -37,6 +37,10 @@ export async function onRequest(ctx) {
       const name = c || GROUPS[g]; if (!name) return res;
       title = name + ' | תפילה חרוטה';
       desc = cut(name + ' באתר תפילה חרוטה. מחירים, צבעים ואפשרויות להתאמה אישית, תשלום מאובטח ומשלוח לכל הארץ.', 158);
+      if (c === 'טליתות מעוצבות') {
+        title = 'טליתות מעוצבות עם רקמה: מגן דוד, אש ועיצוב אישי | תפילה חרוטה';
+        desc = 'טליתות מעוצבות עם רקמה גדולה בגב: מגן דוד, אש ועיצוב אישי. אפשר להוסיף עטרה ופינות רקומות. משלוח לכל הארץ.';
+      }
       if (c === 'טליתות') {
         title = 'טליתות צמר וכותנה: מוסף, למנצח, ישתבח, הלל | תפילה חרוטה';
         desc = 'טליתות צמר וטליתות כותנה במגוון צבעים ומידות, עם קשירה ספרדית או אשכנזית. תשלום מאובטח ומשלוח לכל הארץ.';

@@ -401,3 +401,9 @@ footer.site a:focus-visible,.lightbox button:focus-visible{outline-color:#FFD479
 /* מדריך מידות */
 .size-guide{margin-top:10px;font-size:15px}.size-guide summary{cursor:pointer;min-height:32px;color:var(--navy);text-decoration:underline}
 .size-guide table{width:100%;border-collapse:collapse;margin-top:6px}.size-guide th,.size-guide td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--line)}.size-guide td[dir=ltr]{text-align:right}.size-guide p{color:var(--muted);margin:8px 0 0}
+
+/* שש מחלקות בדף הבית */
+@media (min-width:961px){.depts{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (max-width:700px){.depts .dept:first-child{grid-column:auto}.depts .dept:first-child .media{aspect-ratio:1/1}}
+/* תפריט במחשב בשורה אחת */
+@media (min-width:1200px){nav.main{gap:18px}nav.main a{white-space:nowrap;font-size:15.5px}}
