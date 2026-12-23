@@ -3583,6 +3583,779 @@
   "colorImages": ""
  },
  {
+  "id": "mf-set-esh",
+  "name": "סט עטרה ופינות \"האש שלי תוקד\"",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרה בחיתוך לייזר עם הכיתוב \"האש שלי תוקד עד ביאת המשיח\" ולהבה בכל צד, ופינות עם אותה להבה. הסט כולל עטרה וארבע פינות תואמות, כמו בתמונה. המחיר הוא לסט, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-set-esh-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "צבע=כחול|חום|בז'|אפור|שמנת",
+  "addons": "",
+  "colorImages": "",
+  "colorSets": {
+   "כחול": [
+    "https://tfilacharuta.co.il/img/p/mf-set-esh-1a.jpg"
+   ],
+   "חום": [
+    "https://tfilacharuta.co.il/img/p/mf-set-esh-2a.jpg"
+   ],
+   "בז'": [
+    "https://tfilacharuta.co.il/img/p/mf-set-esh-3a.jpg"
+   ],
+   "אפור": [
+    "https://tfilacharuta.co.il/img/p/mf-set-esh-4a.jpg"
+   ],
+   "שמנת": [
+    "https://tfilacharuta.co.il/img/p/mf-set-esh-5a.jpg"
+   ]
+  }
+ },
+ {
+  "id": "mf-set-kohanim",
+  "name": "סט עטרה ופינות ברכת כהנים ומגן דוד",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרה בחיתוך לייזר עם פסוקי ברכת כהנים בניקוד, מ\"יברכך\" ועד \"שלום\", ופינות עם מגן דוד. הסט כולל עטרה וארבע פינות תואמות, כמו בתמונה. המחיר הוא לסט, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-set-kohanim-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "צבע=כחול|אפור|חום אפרפר|בז'|שמנת",
+  "addons": "",
+  "colorImages": "",
+  "colorSets": {
+   "כחול": [
+    "https://tfilacharuta.co.il/img/p/mf-set-kohanim-1a.jpg"
+   ],
+   "אפור": [
+    "https://tfilacharuta.co.il/img/p/mf-set-kohanim-2a.jpg"
+   ],
+   "חום אפרפר": [
+    "https://tfilacharuta.co.il/img/p/mf-set-kohanim-3a.jpg"
+   ],
+   "בז'": [
+    "https://tfilacharuta.co.il/img/p/mf-set-kohanim-4a.jpg"
+   ],
+   "שמנת": [
+    "https://tfilacharuta.co.il/img/p/mf-set-kohanim-5a.jpg"
+   ]
+  }
+ },
+ {
+  "id": "mf-set-bracha",
+  "name": "סט עטרה ופינות ברכת הטלית ומגן דוד",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרה בחיתוך לייזר עם נוסח הברכה \"להתעטף בציצית\" בניקוד, ופינות עם מגן דוד. הסט כולל עטרה וארבע פינות תואמות, כמו בתמונה. המחיר הוא לסט, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-set-bracha-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "צבע=כחול|אפור|חום|בז'",
+  "addons": "",
+  "colorImages": "",
+  "colorSets": {
+   "כחול": [
+    "https://tfilacharuta.co.il/img/p/mf-set-bracha-1a.jpg"
+   ],
+   "אפור": [
+    "https://tfilacharuta.co.il/img/p/mf-set-bracha-2a.jpg"
+   ],
+   "חום": [
+    "https://tfilacharuta.co.il/img/p/mf-set-bracha-3a.jpg"
+   ],
+   "בז'": [
+    "https://tfilacharuta.co.il/img/p/mf-set-bracha-4a.jpg"
+   ]
+  }
+ },
+ {
+  "id": "mf-set-shema",
+  "name": "סט עטרה ופינות \"שמע ישראל\" ומגן דוד",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרה אפורה בחיתוך לייזר עם הפסוק \"שמע ישראל\" באותיות גדולות, ופינות עם מגן דוד. הסט כולל עטרה וארבע פינות תואמות, כמו בתמונה. המחיר הוא לסט, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-set-shema-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "",
+  "addons": "",
+  "colorImages": ""
+ },
+ {
+  "id": "mf-vel-yevarechecha",
+  "name": "עטרת קטיפה \"יברכך ה' וישמרך\"",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרת קטיפה בחיתוך לייזר, עם הפסוק \"יברכך ה' וישמרך\" ועיטור פרחים משני הצדדים. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-vel-yevarechecha-1a.jpg",
+  "image2": "https://tfilacharuta.co.il/img/p/mf-vel-yevarechecha-1b.jpg",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "צבע=כחול כהה|שחור",
+  "addons": "",
+  "colorImages": "",
+  "colorSets": {
+   "כחול כהה": [
+    "https://tfilacharuta.co.il/img/p/mf-vel-yevarechecha-1a.jpg",
+    "https://tfilacharuta.co.il/img/p/mf-vel-yevarechecha-1b.jpg"
+   ],
+   "שחור": [
+    "https://tfilacharuta.co.il/img/p/mf-vel-yevarechecha-2a.jpg",
+    "https://tfilacharuta.co.il/img/p/mf-vel-yevarechecha-2b.jpg"
+   ]
+  }
+ },
+ {
+  "id": "mf-vel-yerushalayim",
+  "name": "עטרת קטיפה \"אם אשכחך ירושלים\"",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרת קטיפה בחיתוך לייזר, עם הפסוק \"אם אשכחך ירושלים תשכח ימיני\", ולצידו קו החומות וטחנת הרוח. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-vel-yerushalayim-1a.jpg",
+  "image2": "https://tfilacharuta.co.il/img/p/mf-vel-yerushalayim-1b.jpg",
+  "image3": "https://tfilacharuta.co.il/img/p/mf-vel-yerushalayim-1c.jpg",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "צבע=כחול כהה|שחור",
+  "addons": "",
+  "colorImages": "",
+  "colorSets": {
+   "כחול כהה": [
+    "https://tfilacharuta.co.il/img/p/mf-vel-yerushalayim-1a.jpg",
+    "https://tfilacharuta.co.il/img/p/mf-vel-yerushalayim-1b.jpg",
+    "https://tfilacharuta.co.il/img/p/mf-vel-yerushalayim-1c.jpg"
+   ],
+   "שחור": [
+    "https://tfilacharuta.co.il/img/p/mf-vel-yerushalayim-2a.jpg",
+    "https://tfilacharuta.co.il/img/p/mf-vel-yerushalayim-2b.jpg",
+    "https://tfilacharuta.co.il/img/p/mf-vel-yerushalayim-2c.jpg"
+   ]
+  }
+ },
+ {
+  "id": "mf-vel-cubes",
+  "name": "עטרת קטיפה דגם קוביות",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרת קטיפה בחיתוך לייזר, בדוגמת קוביות גאומטרית. הדגם עם הכי הרבה צבעים. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-vel-cubes-1a.jpg",
+  "image2": "https://tfilacharuta.co.il/img/p/mf-vel-cubes-1b.jpg",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "צבע=כחול כהה|שחור|חום אפרפר|בז'|אפור בהיר",
+  "addons": "",
+  "colorImages": "",
+  "colorSets": {
+   "כחול כהה": [
+    "https://tfilacharuta.co.il/img/p/mf-vel-cubes-1a.jpg",
+    "https://tfilacharuta.co.il/img/p/mf-vel-cubes-1b.jpg"
+   ],
+   "שחור": [
+    "https://tfilacharuta.co.il/img/p/mf-vel-cubes-2a.jpg"
+   ],
+   "חום אפרפר": [
+    "https://tfilacharuta.co.il/img/p/mf-vel-cubes-3a.jpg"
+   ],
+   "בז'": [
+    "https://tfilacharuta.co.il/img/p/mf-vel-cubes-4a.jpg"
+   ],
+   "אפור בהיר": [
+    "https://tfilacharuta.co.il/img/p/mf-vel-cubes-5a.jpg"
+   ]
+  }
+ },
+ {
+  "id": "mf-vel-honeycomb",
+  "name": "עטרת קטיפה דגם כוורת",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרת קטיפה בחיתוך לייזר, בדוגמת משושים צפופה. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-vel-honeycomb-1a.jpg",
+  "image2": "https://tfilacharuta.co.il/img/p/mf-vel-honeycomb-1b.jpg",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "צבע=כחול כהה|שחור",
+  "addons": "",
+  "colorImages": "",
+  "colorSets": {
+   "כחול כהה": [
+    "https://tfilacharuta.co.il/img/p/mf-vel-honeycomb-1a.jpg",
+    "https://tfilacharuta.co.il/img/p/mf-vel-honeycomb-1b.jpg"
+   ],
+   "שחור": [
+    "https://tfilacharuta.co.il/img/p/mf-vel-honeycomb-2a.jpg"
+   ]
+  }
+ },
+ {
+  "id": "mf-vel-diamonds",
+  "name": "עטרת קטיפה דגם מעוינים",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרת קטיפה בחיתוך לייזר, בדוגמת מעוינים פתוחה ונקייה. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-vel-diamonds-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "צבע=כחול כהה|שחור",
+  "addons": "",
+  "colorImages": "",
+  "colorSets": {
+   "כחול כהה": [
+    "https://tfilacharuta.co.il/img/p/mf-vel-diamonds-1a.jpg"
+   ],
+   "שחור": [
+    "https://tfilacharuta.co.il/img/p/mf-vel-diamonds-2a.jpg"
+   ]
+  }
+ },
+ {
+  "id": "mf-vel-lattice",
+  "name": "עטרת קטיפה דגם סבכה",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרת קטיפה בחיתוך לייזר, בדוגמת סבכה עם קווים מעוטרים. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-vel-lattice-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "צבע=כחול כהה|שחור",
+  "addons": "",
+  "colorImages": "",
+  "colorSets": {
+   "כחול כהה": [
+    "https://tfilacharuta.co.il/img/p/mf-vel-lattice-1a.jpg"
+   ],
+   "שחור": [
+    "https://tfilacharuta.co.il/img/p/mf-vel-lattice-2a.jpg"
+   ]
+  }
+ },
+ {
+  "id": "mf-vel-shards",
+  "name": "עטרת קטיפה דגם שברים",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרת קטיפה בחיתוך לייזר, בדוגמת קווים ישרים שנפגשים בזוויות שונות. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-vel-shards-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "צבע=כחול כהה|שחור",
+  "addons": "",
+  "colorImages": "",
+  "colorSets": {
+   "כחול כהה": [
+    "https://tfilacharuta.co.il/img/p/mf-vel-shards-1a.jpg"
+   ],
+   "שחור": [
+    "https://tfilacharuta.co.il/img/p/mf-vel-shards-2a.jpg"
+   ]
+  }
+ },
+ {
+  "id": "mf-vel-grid",
+  "name": "עטרת קטיפה דגם רשת",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרת קטיפה בחיתוך לייזר, בדוגמת רשת חופשית, שאף משבצת בה לא זהה לשנייה. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-vel-grid-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "צבע=כחול כהה|שחור",
+  "addons": "",
+  "colorImages": "",
+  "colorSets": {
+   "כחול כהה": [
+    "https://tfilacharuta.co.il/img/p/mf-vel-grid-1a.jpg"
+   ],
+   "שחור": [
+    "https://tfilacharuta.co.il/img/p/mf-vel-grid-2a.jpg"
+   ]
+  }
+ },
+ {
+  "id": "mf-vel-stones",
+  "name": "עטרת קטיפה דגם אבנים",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרת קטיפה בחיתוך לייזר, בדוגמת חלוקי אבן. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-vel-stones-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "צבע=כחול כהה|בז'",
+  "addons": "",
+  "colorImages": "",
+  "colorSets": {
+   "כחול כהה": [
+    "https://tfilacharuta.co.il/img/p/mf-vel-stones-1a.jpg"
+   ],
+   "בז'": [
+    "https://tfilacharuta.co.il/img/p/mf-vel-stones-2a.jpg"
+   ]
+  }
+ },
+ {
+  "id": "mf-vel-leaves",
+  "name": "עטרת קטיפה דגם עלים",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרת קטיפה בחיתוך לייזר, בדוגמת עלים צפופה. בשחור הדוגמה על רקע לבן, ובחום היא עדינה, גוון על גוון. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-vel-leaves-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "צבע=שחור|חום",
+  "addons": "",
+  "colorImages": "",
+  "colorSets": {
+   "שחור": [
+    "https://tfilacharuta.co.il/img/p/mf-vel-leaves-1a.jpg"
+   ],
+   "חום": [
+    "https://tfilacharuta.co.il/img/p/mf-vel-leaves-2a.jpg"
+   ]
+  }
+ },
+ {
+  "id": "mf-vel-flowers",
+  "name": "עטרת קטיפה דגם פרחים",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרת קטיפה בחיתוך לייזר, בדוגמת פרחים גוון על גוון. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-vel-flowers-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "צבע=חום כהה|בז'",
+  "addons": "",
+  "colorImages": "",
+  "colorSets": {
+   "חום כהה": [
+    "https://tfilacharuta.co.il/img/p/mf-vel-flowers-1a.jpg"
+   ],
+   "בז'": [
+    "https://tfilacharuta.co.il/img/p/mf-vel-flowers-2a.jpg"
+   ]
+  }
+ },
+ {
+  "id": "mf-vel-arches",
+  "name": "עטרת קטיפה דגם קשתות",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרת קטיפה בחיתוך לייזר, בצבע כחול כהה, עם קשתות שמשתלבות זו בזו. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-vel-arches-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "",
+  "addons": "",
+  "colorImages": ""
+ },
+ {
+  "id": "mf-vel-checks",
+  "name": "עטרת קטיפה דגם משבצות מעוגלות",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרת קטיפה בחיתוך לייזר, בצבע שחור, בדוגמת משבצות רכות. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-vel-checks-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "",
+  "addons": "",
+  "colorImages": ""
+ },
+ {
+  "id": "mf-vel-waves",
+  "name": "עטרת קטיפה דגם גלים",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרת קטיפה בחיתוך לייזר, בצבע שחור, בדוגמת גלים לאורך העטרה. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-vel-waves-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "",
+  "addons": "",
+  "colorImages": ""
+ },
+ {
+  "id": "mf-vel-mosaic",
+  "name": "עטרת קטיפה דגם פסיפס",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרת קטיפה בחיתוך לייזר, בצבע שחור, בדוגמת פסיפס. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-vel-mosaic-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "",
+  "addons": "",
+  "colorImages": ""
+ },
+ {
+  "id": "mf-vel-stars",
+  "name": "עטרת קטיפה דגם כוכבים",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרת קטיפה בחיתוך לייזר, בצבע שחור, בדוגמת כוכבים ופרחים. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-vel-stars-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "",
+  "addons": "",
+  "colorImages": ""
+ },
+ {
+  "id": "mf-vel-weave",
+  "name": "עטרת קטיפה דגם שתי וערב",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרת קטיפה בחיתוך לייזר, בצבע שחור, בדוגמת פסים לאורך ולרוחב. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-vel-weave-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "",
+  "addons": "",
+  "colorImages": ""
+ },
+ {
+  "id": "mf-silver",
+  "name": "עטרת ציפוי כסף דגם משבצות",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרה נוצצת בציפוי כסף, בחמש שורות של משבצות על בד לבן. אפשר לבחור גוון כסף או גוון זהב. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-silver-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "צבע=כסף|זהב",
+  "addons": "",
+  "colorImages": "",
+  "colorSets": {
+   "כסף": [
+    "https://tfilacharuta.co.il/img/p/mf-silver-1a.jpg"
+   ],
+   "זהב": [
+    "https://tfilacharuta.co.il/img/p/mf-silver-2a.jpg"
+   ]
+  }
+ },
+ {
+  "id": "mf-braid-keter",
+  "name": "עטרה קלועה (גיפלוכטענע) דגם כתר",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרה קלועה בגוון כסף, בעבודת גיפלוכטענע קלאסית. דגם כתר, מספר 704. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-braid-keter-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "",
+  "addons": "",
+  "colorImages": ""
+ },
+ {
+  "id": "mf-braid-lev",
+  "name": "עטרה קלועה (גיפלוכטענע) דגם לב",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרה קלועה בגוון כסף, בעבודת גיפלוכטענע קלאסית. דגם לב, מספר 704. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-braid-lev-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "",
+  "addons": "",
+  "colorImages": ""
+ },
+ {
+  "id": "mf-braid-elegant",
+  "name": "עטרה קלועה (גיפלוכטענע) דגם אלגנט",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרה קלועה בגוון כסף, בעבודת גיפלוכטענע קלאסית. דגם אלגנט, מספר 511. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-braid-elegant-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "",
+  "addons": "",
+  "colorImages": ""
+ },
+ {
+  "id": "mf-braid-alim",
+  "name": "עטרה קלועה (גיפלוכטענע) דגם עלים",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרה קלועה בגוון כסף, בעבודת גיפלוכטענע קלאסית. דגם עלים, מספר 747. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-braid-alim-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "",
+  "addons": "",
+  "colorImages": ""
+ },
+ {
+  "id": "mf-braid-elipsa",
+  "name": "עטרה קלועה (גיפלוכטענע) דגם אליפסה",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרה קלועה בגוון כסף, בעבודת גיפלוכטענע קלאסית. דגם אליפסה, מספר 735. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-braid-elipsa-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "",
+  "addons": "",
+  "colorImages": ""
+ },
+ {
+  "id": "mf-braid-chatzi",
+  "name": "עטרה קלועה (גיפלוכטענע) דגם חצי עיגול",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרה קלועה בגוון כסף, בעבודת גיפלוכטענע קלאסית. דגם חצי עיגול, מספר 746. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-braid-chatzi-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "",
+  "addons": "",
+  "colorImages": ""
+ },
+ {
+  "id": "mf-braid-igulim",
+  "name": "עטרה קלועה (גיפלוכטענע) דגם עיגולים",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרה קלועה בגוון כסף, בעבודת גיפלוכטענע קלאסית. דגם עיגולים, מספר 625. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-braid-igulim-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "",
+  "addons": "",
+  "colorImages": ""
+ },
+ {
+  "id": "mf-braid-ribuim",
+  "name": "עטרה קלועה (גיפלוכטענע) דגם ריבועים",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרה קלועה בגוון כסף, בעבודת גיפלוכטענע קלאסית. דגם ריבועים, מספר 617. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-braid-ribuim-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "",
+  "addons": "",
+  "colorImages": ""
+ },
+ {
+  "id": "mf-braid-pas",
+  "name": "עטרה קלועה (גיפלוכטענע) דגם פס מתעגל",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרה קלועה בגוון כסף, בעבודת גיפלוכטענע קלאסית. דגם פס מתעגל, מספר 727. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-braid-pas-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "",
+  "addons": "",
+  "colorImages": ""
+ },
+ {
+  "id": "mf-braid-pasim",
+  "name": "עטרה קלועה (גיפלוכטענע) דגם פסים",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרה קלועה בגוון כסף, בעבודת גיפלוכטענע קלאסית. דגם פסים, מספר 507. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-braid-pasim-1a.jpg",
+  "image2": "https://tfilacharuta.co.il/img/p/mf-braid-pasim-1b.jpg",
+  "image3": "https://tfilacharuta.co.il/img/p/mf-braid-pasim-1c.jpg",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "",
+  "addons": "",
+  "colorImages": ""
+ },
+ {
+  "id": "mf-braid-ragil",
+  "name": "עטרה קלועה (גיפלוכטענע) דגם רגיל",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרה קלועה בגוון כסף, בעבודת גיפלוכטענע קלאסית. דגם רגיל, מספר 101. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-braid-ragil-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "",
+  "addons": "",
+  "colorImages": ""
+ },
+ {
+  "id": "mf-braid-ragil-double",
+  "name": "עטרה קלועה (גיפלוכטענע) דגם רגיל דאבל",
+  "category": "עטרות לטלית",
+  "price": "285",
+  "description": "עטרה קלועה בגוון כסף, בעבודת גיפלוכטענע קלאסית. דגם רגיל דאבל, מספר 101. המחיר הוא לעטרה עצמה, בלי הטלית.",
+  "nusach": "",
+  "image": "https://tfilacharuta.co.il/img/p/mf-braid-ragil-double-1a.jpg",
+  "image2": "",
+  "image3": "",
+  "featured": "",
+  "active": "כן",
+  "dedication": "",
+  "photo": "",
+  "options": "",
+  "addons": "",
+  "colorImages": ""
+ },
+ {
   "id": "jl-fw01",
   "name": "ארנק פרווה חום-לבן",
   "category": "ארנקים",
