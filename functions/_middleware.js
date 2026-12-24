@@ -17,6 +17,8 @@ const GOOGLE_VERIFY = new Set(['/google77e971627ef3d7e4.html', '/googlef08d29114
 export async function onRequest(ctx) {
   const path = new URL(ctx.request.url).pathname;
   if (GOOGLE_VERIFY.has(path)) return new Response('google-site-verification: ' + path.slice(1), { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+  // כתובות מפה שהוקלדו בטעות ב-Search Console (S גדולה, xmi) מקבלות את המפה האמיתית
+  if (/^\/sitemap\.xm[li]$/i.test(path) && path !== '/sitemap.xml') return ctx.env.ASSETS.fetch(new URL('/sitemap.xml', ctx.request.url));
   if (REMOVED.has(new URL(ctx.request.url).pathname)) return new Response('Gone', { status: 410, headers: { 'Cache-Control': 'no-store' } });
   const res = await ctx.next();
   const url = new URL(ctx.request.url);
