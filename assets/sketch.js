@@ -89,7 +89,7 @@ export async function makeSketch(src) {
 
 function tint(sk, rgb) { const c = canvas(sk.w, sk.h), g = c.getContext('2d'), id = g.createImageData(sk.w, sk.h), d = id.data; for (let i = 0; i < sk.ink.length; i++) { d[i * 4] = rgb[0]; d[i * 4 + 1] = rgb[1]; d[i * 4 + 2] = rgb[2]; d[i * 4 + 3] = sk.ink[i] * 255; } g.putImageData(id, 0, 0); return c; }
 function wrap(g, text, max) { const out = []; text.split('\n').forEach((ln) => { let cur = ''; ln.trim().split(/\s+/).forEach((wd) => { const t = cur ? cur + ' ' + wd : wd; if (cur && g.measureText(t).width > max) { out.push(cur); cur = wd; } else cur = t; }); if (cur) out.push(cur); }); return out; }
-function badge(g, w, h) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = '500 24px Heebo,Arial,sans-serif'; g.direction = 'rtl'; g.textAlign = 'center'; const t = 'סקיצה להמחשה בלבד', tw = g.measureText(t).width + 36; g.fillStyle = 'rgba(27,42,65,.82)'; g.fillRect((w - tw) / 2, h - 46, tw, 38); g.fillStyle = '#fff'; g.fillText(t, w / 2, h - 19); g.restore(); }
+function badge(g, w, h) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = '600 24px Assistant,Arial,sans-serif'; g.direction = 'rtl'; g.textAlign = 'center'; const t = 'סקיצה להמחשה בלבד', tw = g.measureText(t).width + 36; g.fillStyle = 'rgba(29,22,19,.82)'; g.fillRect((w - tw) / 2, h - 46, tw, 38); g.fillStyle = '#fff'; g.fillText(t, w / 2, h - 19); g.restore(); }
 
 export function mount(el, opt) { // opt: cover (שם הצבע או ''), label (id של כפתור התמונה)
   const st = { cover: opt.cover, text: '', sk: null, z: 1, dx: 0, dy: 0, job: 0 }, imgs = {}, tints = {};
@@ -108,23 +108,23 @@ export function mount(el, opt) { // opt: cover (שם הצבע או ''), label (i
       const g = cov.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.drawImage(imgs[C.f], 0, 0, 800, 1000);
       const [fx, fy, fr, fb] = FACE, FW = 600, FH = 860; g.setTransform((fr - fx) / FW, 0, 0, (fb - fy) / FH, fx, fy);
       const cx = ((C.t[0] + C.t[1]) / 2 - fx) / (fr - fx) * FW, top = (C.t[2] - fy) / (fb - fy) * FH + 26;
-      g.font = '700 30px "Frank Ruhl Libre",serif'; let size = 34, lines = [];
-      if (st.text) { for (size = 34; size >= 16; size -= 2) { g.font = '700 ' + size + 'px "Frank Ruhl Libre",serif'; lines = wrap(g, st.text, 440); if (lines.length * size * 1.25 <= 170) break; } }
+      g.font = '700 30px "Miriam Libre",Arial,sans-serif'; let size = 34, lines = [];
+      if (st.text) { for (size = 34; size >= 16; size -= 2) { g.font = '700 ' + size + 'px "Miriam Libre",Arial,sans-serif'; lines = wrap(g, st.text, 440); if (lines.length * size * 1.25 <= 170) break; } }
       const th = lines.length * size * 1.25, bot = FH - 48 - (th ? th + 22 : 40);
       g.globalCompositeOperation = 'multiply';
       if (st.sk) {
         const [bx, by, bw, bh] = st.sk.box, k = Math.min(400 / bw, (bot - top) / bh) * st.z, w = bw * k, h = bh * k;
         g.save(); g.beginPath(); g.rect(14, top - 8, FW - 28, bot - top + 14); g.clip(); g.globalAlpha = 0.96;
         g.drawImage(ink(C.f, C.ink), bx, by, bw, bh, cx - w / 2 + st.dx, bot - h + (st.z < 1 ? -(bot - top) * (1 - st.z) / 2 : 0) + st.dy, w, h); g.restore();
-      } else { const hint = C.f === 'brown' ? '240,226,205' : C.ink; g.globalCompositeOperation = 'source-over'; g.strokeStyle = 'rgba(' + hint + ',.7)'; g.lineWidth = 2; g.setLineDash([9, 8]); g.beginPath(); g.ellipse(cx, (top + bot) / 2, 120, Math.min(160, (bot - top) / 2 - 6), 0, 0, 7); g.stroke(); g.setLineDash([]); g.fillStyle = 'rgb(' + hint + ')'; g.font = '500 24px Heebo,Arial,sans-serif'; g.textAlign = 'center'; g.direction = 'rtl'; g.fillText('כאן תופיע', cx, (top + bot) / 2 - 6); g.fillText('התמונה שלכם', cx, (top + bot) / 2 + 26); g.globalCompositeOperation = 'multiply'; }
-      if (lines.length) { g.fillStyle = 'rgba(' + C.ink + ',.9)'; g.font = '700 ' + size + 'px "Frank Ruhl Libre",serif'; g.textAlign = 'center'; g.direction = 'rtl'; lines.forEach((l, i) => g.fillText(l, cx, FH - 48 - th + size + i * size * 1.25)); }
+      } else { const hint = C.f === 'brown' ? '240,226,205' : C.ink; g.globalCompositeOperation = 'source-over'; g.strokeStyle = 'rgba(' + hint + ',.7)'; g.lineWidth = 2; g.setLineDash([9, 8]); g.beginPath(); g.ellipse(cx, (top + bot) / 2, 120, Math.min(160, (bot - top) / 2 - 6), 0, 0, 7); g.stroke(); g.setLineDash([]); g.fillStyle = 'rgb(' + hint + ')'; g.font = '600 24px Assistant,Arial,sans-serif'; g.textAlign = 'center'; g.direction = 'rtl'; g.fillText('כאן תופיע', cx, (top + bot) / 2 - 6); g.fillText('התמונה שלכם', cx, (top + bot) / 2 + 26); g.globalCompositeOperation = 'multiply'; }
+      if (lines.length) { g.fillStyle = 'rgba(' + C.ink + ',.9)'; g.font = '700 ' + size + 'px "Miriam Libre",Arial,sans-serif'; g.textAlign = 'center'; g.direction = 'rtl'; lines.forEach((l, i) => g.fillText(l, cx, FH - 48 - th + size + i * size * 1.25)); }
       g.globalCompositeOperation = 'source-over'; if (clean !== true) badge(g, 800, 1000); $('#skColor').textContent = ' · ' + st.cover; cov.setAttribute('aria-label', 'הדמיה: סידור בצבע ' + st.cover + (st.sk ? ', עם התמונה שהעליתם חרוטה מתחת למילה סידור' : ', עדיין בלי תמונה') + (st.text ? ', ולמטה ההקדשה: ' + st.text : '') + '. להמחשה בלבד.'); el.querySelectorAll('.sk-dots button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === st.cover));
     }
     if (st.sk) {
       pap.setAttribute('aria-label', 'הסקיצה על רקע לבן: רישום בשחור לבן של התמונה שהעליתם' + (st.text ? ', ומתחתיו ההקדשה: ' + st.text : ''));
       const g = pap.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#fff'; g.fillRect(0, 0, 800, 1000);
       let size = 40, lines = [];
-      if (st.text) for (size = 44; size >= 20; size -= 2) { g.font = '700 ' + size + 'px "Frank Ruhl Libre",serif'; lines = wrap(g, st.text, 700); if (lines.length * size * 1.25 <= 220) break; }
+      if (st.text) for (size = 44; size >= 20; size -= 2) { g.font = '700 ' + size + 'px "Miriam Libre",Arial,sans-serif'; lines = wrap(g, st.text, 700); if (lines.length * size * 1.25 <= 220) break; }
       const th = lines.length * size * 1.25, room = 905 - (th ? th + 24 : 0);
       const [bx, by, bw, bh] = st.sk.box, k = Math.min(700 / bw, room / bh); g.imageSmoothingQuality = 'high'; g.drawImage(ink('paper', [30, 28, 27]), bx, by, bw, bh, 400 - bw * k / 2, 30 + (room - bh * k) / 2, bw * k, bh * k);
       if (lines.length) { g.fillStyle = '#1e1c1b'; g.textAlign = 'center'; g.direction = 'rtl'; lines.forEach((l, i) => g.fillText(l, 400, 30 + room + 24 + size + i * size * 1.25)); }
@@ -140,8 +140,10 @@ export function mount(el, opt) { // opt: cover (שם הצבע או ''), label (i
     cov.addEventListener('pointermove', (e) => { if (!p) return; const r = 800 / cov.clientWidth; st.dx = clamp(p[2] + (e.clientX - p[0]) * r, -170, 170); if (e.pointerType === 'mouse') { st.dy = clamp(p[3] + (e.clientY - p[1]) * r, -120, 120); $('#skY').value = st.dy; } draw(); });
     ['pointerup', 'pointercancel'].forEach((t) => cov.addEventListener(t, () => { p = null; }));
   }
-  draw(); if (document.fonts && document.fonts.load) document.fonts.load('700 30px "Frank Ruhl Libre"', 'א').then(() => draw(), () => {});
+  draw(); if (document.fonts && document.fonts.load) document.fonts.load('700 30px "Miriam Libre"', 'א').then(() => draw(), () => {});
   return {
+    // רק החריטה עצמה, שקופה, בצבע הצריבה של הכריכה. לשימוש בסידור החי
+    art() { if (!st.sk) return ''; const [x, y, w, h] = st.sk.box, k = Math.min(1, 760 / Math.max(w, h)), c = canvas(w * k, h * k); const C = COVERS[st.cover]; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(ink(C ? C.f : 'paper', C ? C.ink : [30, 28, 27]), x, y, w, h, 0, 0, c.width, c.height); return c.toDataURL('image/png'); },
     setCover(c) { if (COVERS[c]) { st.cover = c; draw(); } },
     // הסקיצות המוכנות שנשלחות עם ההזמנה, בלי הכיתוב "להמחשה"
     async files() { if (!st.sk) return null; await draw(true); const o = { white: pap.toDataURL('image/jpeg', 0.86) }; if (cov) o.cover = cov.toDataURL('image/jpeg', 0.84); await draw(); return o; },
