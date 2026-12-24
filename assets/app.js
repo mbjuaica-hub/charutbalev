@@ -117,7 +117,7 @@
   const card = (p) => '<a class="card" href="product.html?id=' + encodeURIComponent(p.id) + '">' + media(p) + '<div class="info"><span class="name">' + esc(p.name) + '</span>' + (p.nusach ? '<span class="meta">נוסח ' + esc(p.nusach) + '</span>' : '') + '<span class="price">' + (p.price ? (varies(p) ? 'החל מ־' + ils(minPrice(p)) : ils(p.price)) : esc(p.priceText || 'מחיר בפנייה')) + '</span></div></a>';
 
   /* ---------- עגלה ---------- */
-  const SKV = '202612241100';
+  const SKV = '202612241210';
   const SWATCH = { 'חום שוקולד': '#5a413a', 'אבן טבעית': '#b9b1a0', 'ניוד פנינה': '#c49a88', 'ורוד': '#df8489', 'תכלת יהלום': '#74b8c0', 'ירוק פיסטוק': '#647f61', 'לבן': '#f3f3f1' };
   const CK = 'cb_cart';
   const cart = { get() { try { return JSON.parse(localStorage.getItem(CK)) || []; } catch (e) { return []; } }, set(v) { try { localStorage.setItem(CK, JSON.stringify(v)); } catch (e) { toast('הדפדפן לא שמר את העגלה. נסו להעלות תמונה קטנה יותר.'); throw e; } updateCount(); } };
@@ -230,7 +230,7 @@
         (yes(p.custom) ? '<a class="btn" href="' + wa('היי, אני רוצה טלית בעיצוב אישי, ראיתי באתר את ' + p.name) + '" target="_blank" rel="noopener">ספרו לנו מה תרצו, בוואטסאפ</a><p class="err" id="addErr" role="alert"></p><div hidden>' : '<div>') +
         '<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="qty"><button type="button" data-d="-1" aria-label="הפחתת כמות">−</button><input id="qty" type="text" inputmode="numeric" value="1" aria-label="כמות"><button type="button" data-d="1" aria-label="הוספת כמות">+</button></div>' +
         '<button class="btn" type="submit">הוספה לעגלה</button></div></div>' + (yes(p.custom) ? '' : '<p class="err" id="addErr" role="alert"></p>') +
-        '<ul class="trust">' + ((yes(p.photo) || p.addons.some((a) => a.flag === 'תמונה')) ? '<li>✓ בחריטת תמונה: סקיצה לאישור שלך לפני החריטה</li>' : '') + '<li>✓ משלוח ' + C.shippingPrice + ' ₪ לכל הארץ, ' + C.shippingDays + '</li><li>✓ שאלות? <a href="' + wa('היי, יש לי שאלה על ' + p.name) + '" target="_blank" rel="noopener">וואטסאפ ' + C.phoneDisplay + '</a></li></ul></form>';
+        '<ul class="trust">' + ((yes(p.photo) || p.addons.some((a) => a.flag === 'תמונה')) ? '<li>✓ בחריטת תמונה: סקיצה לאישור שלך לפני החריטה</li>' : '') + '<li>✓ משלוח ' + C.shippingPrice + ' ₪ לכל הארץ, ' + C.shippingDays + '</li><li>✓ או איסוף עצמי באלעד, חינם ובתיאום מראש</li><li>✓ שאלות? <a href="' + wa('היי, יש לי שאלה על ' + p.name) + '" target="_blank" rel="noopener">וואטסאפ ' + C.phoneDisplay + '</a></li></ul></form>';
       const f = $('#addForm');
       if (p.price) { const bar = document.createElement('div'); bar.className = 'sticky-buy'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'הוספה מהירה לעגלה'); bar.innerHTML = '<b id="stickyPrice">' + (varies(p) ? 'מ־' + ils(minPrice(p)) : ils(p.price)) + '</b><button type="button" class="btn">הוספה לעגלה</button>'; document.body.appendChild(bar); document.body.classList.add('has-sticky'); const sbtn = f.querySelector('button[type=submit]'); bar.querySelector('button').addEventListener('click', () => { if (f.requestSubmit) f.requestSubmit(sbtn); else sbtn.click(); setTimeout(() => { const er = $('#addErr'); if (er && er.textContent) er.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60); }); if ('IntersectionObserver' in window) new IntersectionObserver((e) => { bar.hidden = e[0].isIntersecting; }).observe(sbtn); }
       const bindThumbs = () => root.querySelectorAll('.thumbs button').forEach((b) => b.addEventListener('click', () => { $('#mainImg img').src = b.dataset.u; root.querySelectorAll('.thumbs button').forEach((x) => x.setAttribute('aria-pressed', x === b)); }));
@@ -282,6 +282,8 @@
       });
     },
     cart() {
+      const pickup = () => { const r = document.querySelector('#orderForm input[name=delivery]:checked'); return !!r && r.value === 'איסוף עצמי'; };
+      const shipCost = () => (pickup() ? 0 : C.shippingPrice);
       const render = () => {
         const items = cart.get();
         const wrap = $('#cartItems');
@@ -291,12 +293,14 @@
           '<div class="extra">' + [it.option && esc(it.option), ...(it.addons || []).map((a) => '+ ' + esc(a.name) + (a.text ? ' "' + esc(a.text) + '"' : '') + ' (' + (a.price ? ils(a.price) : 'כלול') + ')'), it.dedication && 'הקדשה: ' + esc(it.dedication), it.needsPhoto && (it.photo ? 'תמונה לחריטה: צורפה ✓' : 'תמונה לחריטה: לא צורפה – אפשר לשלוח אחר כך בוואטסאפ')].filter(Boolean).join('\n') + '</div>' +
           '<div class="row"><div class="qty"><button type="button" data-k="' + it.key + '" data-d="-1" aria-label="הפחתת כמות: ' + esc(it.name) + '">−</button><input type="text" value="' + it.qty + '" aria-label="כמות: ' + esc(it.name) + '" readonly><button type="button" data-k="' + it.key + '" data-d="1" aria-label="הוספת כמות: ' + esc(it.name) + '">+</button></div><button class="link-btn" data-rm="' + it.key + '" aria-label="הסרה: ' + esc(it.name) + '">הסרה</button></div></div></div>').join('');
         const sub = items.reduce((a, b) => a + b.price * b.qty, 0);
-        $('#sub').textContent = ils(sub); $('#ship').textContent = ils(C.shippingPrice); $('#total').textContent = ils(sub + C.shippingPrice);
+        $('#sub').textContent = ils(sub); $('#shipLbl').textContent = pickup() ? 'איסוף עצמי באלעד' : 'משלוח'; $('#ship').textContent = pickup() ? 'חינם' : ils(shipCost()); $('#total').textContent = ils(sub + shipCost());
         wrap.querySelectorAll('[data-d]').forEach((b) => b.addEventListener('click', () => { const c = cart.get(); const it = c.find((x) => x.key === b.dataset.k); it.qty = Math.max(1, Math.min(20, it.qty + +b.dataset.d)); cart.set(c); render(); const again = wrap.querySelector('[data-k="' + b.dataset.k + '"][data-d="' + b.dataset.d + '"]'); if (again) again.focus(); toast('הכמות עודכנה ל־' + it.qty + '. ' + $('#total').textContent + ' סך הכול'); }));
         wrap.querySelectorAll('[data-rm]').forEach((b) => b.addEventListener('click', () => { cart.set(cart.get().filter((x) => x.key !== b.dataset.rm)); render(); const h1 = $('main h1'); h1.tabIndex = -1; h1.focus(); toast('הפריט הוסר מהעגלה'); }));
       };
       render();
       const form = $('#orderForm');
+      const setDelivery = () => { [form.city, form.address].forEach((i) => { i.required = !pickup(); i.closest('.field').hidden = pickup(); }); $('#pickNote').hidden = !pickup(); render(); };
+      form.querySelectorAll('input[name=delivery]').forEach((r) => r.addEventListener('change', setDelivery)); setDelivery();
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const err = $('#formErr'); err.textContent = ''; form.querySelectorAll('[aria-invalid]').forEach((x) => { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); }); const flag = (x) => { x.setAttribute('aria-invalid', 'true'); x.setAttribute('aria-describedby', 'formErr'); x.focus(); x.addEventListener('input', () => { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); }, { once: true }); };
@@ -305,11 +309,11 @@
         if (!/^0\d{8,9}$/.test(form.phone.value.replace(/\D/g, ''))) { err.textContent = 'מספר הטלפון לא נראה תקין'; flag(form.phone); return; }
         if (!form.agree.checked) { err.textContent = 'כדי להמשיך יש לאשר את התקנון ומדיניות הפרטיות'; flag(form.agree); return; }
         const items = cart.get(); if (!items.length) return;
-        const sub = items.reduce((a, b) => a + b.price * b.qty, 0), total = sub + C.shippingPrice;
+        const sub = items.reduce((a, b) => a + b.price * b.qty, 0), total = sub + shipCost();
         const orderNo = 'TC' + Date.now().toString().slice(-6);
         const details = items.map((it, i) => (i + 1) + '. ' + it.name + ' × ' + it.qty + ' – ' + ils(it.price * it.qty) + (it.option ? ' | ' + it.option : '') + (it.addons || []).map((a) => ' | תוספת: ' + a.name + (a.text ? ' "' + a.text + '"' : '') + ' (' + (a.price ? ils(a.price) : 'כלול') + ')').join('') + (it.dedication ? ' | הקדשה: ' + it.dedication : '') + (it.needsPhoto ? ' | תמונה: ' + (it.photo ? 'מצורפת (item' + (i + 1) + ')' + (it.sketchWhite ? ' + סקיצה מצורפת' : '') : 'תישלח בוואטסאפ') : '')).join('\n');
         const fd = new FormData(form);
-        fd.set('form-name', 'order'); fd.set('order_number', orderNo); fd.set('order_details', details); fd.set('total', ils(total) + ' (כולל משלוח ' + ils(C.shippingPrice) + ')');
+        fd.set('form-name', 'order'); fd.set('order_number', orderNo); fd.set('order_details', details); fd.set('total', ils(total) + (pickup() ? ' (איסוף עצמי, בלי משלוח)' : ' (כולל משלוח ' + ils(C.shippingPrice) + ')')); if (pickup()) { fd.set('city', 'איסוף עצמי'); fd.set('address', 'איסוף עצמי באלעד'); }
         let n = 0;
         for (let i = 0; i < items.length && n < 5; i++) { if (items[i].photo) { const b = await (await fetch(items[i].photo)).blob(); n++; fd.set('photo' + n, b, orderNo + '-item' + (i + 1) + '.jpg'); } }
         const btn = form.querySelector('button[type=submit]'); const btnTxt = btn.textContent; btn.disabled = true; btn.textContent = C.payOnline ? 'מעביר לתשלום...' : 'שולח...';
@@ -320,7 +324,7 @@
         try {
           if (C.payOnline && C.formEndpoint) {
             let payUrl = '';
-            try { const pr = await fetch('/api/pay', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderNo, customer: { name: form.fullname.value, phone: form.phone.value, email: form.email ? form.email.value : '', city: form.city ? form.city.value : '', address: form.address ? form.address.value : '' }, items: items.map((it) => ({ id: it.id, qty: it.qty, opts: it.opts || [], addons: (it.addons || []).map((a) => ({ name: a.name, text: a.text })) })) }) }); const pj = await pr.json(); if (pj.ok && pj.url) payUrl = pj.url; } catch (x) {}
+            try { const pr = await fetch('/api/pay', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderNo, delivery: pickup() ? 'pickup' : 'ship', customer: { name: form.fullname.value, phone: form.phone.value, email: form.email ? form.email.value : '', city: pickup() ? '' : form.city.value, address: pickup() ? '' : form.address.value }, items: items.map((it) => ({ id: it.id, qty: it.qty, opts: it.opts || [], addons: (it.addons || []).map((a) => ({ name: a.name, text: a.text })) })) }) }); const pj = await pr.json(); if (pj.ok && pj.url) payUrl = pj.url; } catch (x) {}
             if (payUrl) {
               let kept = true; try { localStorage.setItem('cb_pending', JSON.stringify({ orderNo, total, name: form.fullname.value, payUrl, data })); } catch (x) { kept = false; }
               if (!kept) await sendOrder({ total: data.total + ' – ממתין לתשלום באשראי (לבדוק ב-SUMIT)' });

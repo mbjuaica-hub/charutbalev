@@ -15,9 +15,9 @@
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="תפילה חרוטה">
-<link rel="stylesheet" href="assets/style.css?v=202612241100">
-<script src="assets/config.js?v=202612241100" defer></script>
-<script src="assets/app.js?v=202612241100" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=202612241210">
+<script src="assets/config.js?v=202612241210" defer></script>
+<script src="assets/app.js?v=202612241210" defer></script>
 <link rel="canonical" href="https://tfilacharuta.co.il/cart">
 <meta property="og:url" content="https://tfilacharuta.co.il/cart">
 <meta property="og:image" content="https://tfilacharuta.co.il/img/own/hero.jpg">
@@ -31,11 +31,16 @@
     <aside id="checkout" hidden aria-labelledby="coH">
       <h2 id="coH" style="font-size:26px">פרטי ההזמנה</h2>
       <div class="sum"><span>סכום ביניים</span><span id="sub"></span></div>
-      <div class="sum"><span>משלוח</span><span id="ship"></span></div>
+      <div class="sum"><span id="shipLbl">משלוח</span><span id="ship"></span></div>
       <div class="sum total"><span>סה"כ לתשלום</span><span id="total"></span></div>
       <form id="orderForm" name="order" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" novalidate>
         <input type="hidden" name="form-name" value="order">
         <p class="sr"><label>לא למלא <input name="bot-field"></label></p>
+        <fieldset class="delivery"><legend>איך תרצו לקבל?</legend>
+          <label class="chk"><input type="radio" name="delivery" value="משלוח" checked><span>משלוח עד הבית <b>(+₪30)</b></span></label>
+          <label class="chk"><input type="radio" name="delivery" value="איסוף עצמי"><span>איסוף עצמי באלעד <b>(חינם)</b></span></label>
+          <p class="note" id="pickNote" hidden>נעדכן אתכם בוואטסאפ או בטלפון כשההזמנה מוכנה, ונתאם שעה ומקום באלעד. לא להגיע לפני שתיאמנו.</p>
+        </fieldset>
         <div class="form-grid">
           <div class="field full"><label for="f1">שם מלא *</label><input id="f1" type="text" name="fullname" autocomplete="name" required></div>
           <div class="field"><label for="f2">טלפון *</label><input id="f2" type="tel" name="phone" autocomplete="tel" inputmode="tel" required></div>
@@ -47,7 +52,7 @@
         <input type="hidden" name="order_number"><input type="hidden" name="order_details"><input type="hidden" name="total">
         <input type="file" name="photo1" hidden><input type="file" name="photo2" hidden><input type="file" name="photo3" hidden><input type="file" name="photo4" hidden><input type="file" name="photo5" hidden>
         <label class="chk" style="margin-top:12px"><input type="checkbox" name="agree" value="כן" required><span>קראתי ואני מסכים/ה ל<a href="terms.html" target="_blank">תקנון</a>, ל<a href="terms.html#returns" target="_blank">מדיניות הביטולים</a> ול<a href="privacy.html" target="_blank">מדיניות הפרטיות</a> *</span></label>
-        <p class="note" id="privNote"><strong>למה אנחנו מבקשים פרטים?</strong> כדי להכין את ההזמנה, לגבות תשלום, לשלוח וליצור איתכם קשר. אין חובה חוקית למסור אותם, אבל בלי השדות המסומנים בכוכבית לא נוכל לספק את ההזמנה. המידע נשמר אצל מיכאל ביטון (M.B JUDAICA) ונמסר רק למי שעוזר לבצע את ההזמנה, כמו חברת הסליקה והשליח. אפשר לבקש לעיין במידע ולתקן אותו. הפירוט המלא ב<a href="privacy.html" target="_blank">מדיניות הפרטיות</a>.</p>
+        <p class="note" id="privNote"><strong>למה אנחנו מבקשים פרטים?</strong> כדי להכין את ההזמנה, לגבות תשלום, למסור אותה וליצור איתכם קשר. אין חובה חוקית למסור אותם, אבל בלי השדות המסומנים בכוכבית לא נוכל לספק את ההזמנה. המידע נשמר אצל מיכאל ביטון (M.B JUDAICA) ונמסר רק למי שעוזר לבצע את ההזמנה, כמו חברת הסליקה והשליח. אפשר לבקש לעיין במידע ולתקן אותו. הפירוט המלא ב<a href="privacy.html" target="_blank">מדיניות הפרטיות</a>.</p>
         <p class="note">אחרי שליחת ההזמנה תעברו לתשלום. בהזמנה עם חריטת תמונה נשלח לכם סקיצה לאישור בוואטסאפ לפני החריטה. שם או הקדשה נחרטים בדיוק כפי שכתבתם, אז כדאי לבדוק את האיות.</p>
         <p class="err" id="formErr" role="alert"></p>
         <button class="btn" type="submit" style="width:100%">מעבר לתשלום בטוח</button>

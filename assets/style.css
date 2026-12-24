@@ -416,3 +416,5 @@ footer.site a{display:inline-block;padding:5px 0}
 .brand b{white-space:nowrap}
 @media (max-width:700px){section.wrap:not(.story):not(.cancel-band){padding-top:40px;padding-bottom:40px}}
 @media (max-width:480px){.strip-x{display:none}.cart-w{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.hero .cta .btn{width:100%;max-width:320px;justify-content:center;text-align:center}}
+
+.delivery{border:0;padding:0;margin:14px 0 16px;display:flex;flex-direction:column;gap:8px}.delivery legend{font-weight:700;margin-bottom:8px}.delivery .note{margin:0}

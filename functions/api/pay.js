@@ -50,7 +50,8 @@ export async function onRequestPost({ request, env }) {
     items.push({ Item: { Name: p.name.slice(0, 100) }, Description: [chosen.filter(Boolean).join(', '), extra.join(', ')].filter(Boolean).join(' | ').slice(0, 200) || null, Quantity: qty, UnitPrice: unit });
   }
   if (!items.length) return json({ ok: false, error: 'empty' }, 400);
-  const ship = env.SHIPPING_PRICE !== undefined ? num(env.SHIPPING_PRICE) : 30;
+  const pickup = body.delivery === 'pickup';
+  const ship = pickup ? 0 : env.SHIPPING_PRICE !== undefined ? num(env.SHIPPING_PRICE) : 30;
   if (ship) items.push({ Item: { Name: 'משלוח' }, Quantity: 1, UnitPrice: ship });
 
   const orderNo = String(body.orderNo || '').replace(/[^\w-]/g, '').slice(0, 30);
@@ -63,7 +64,7 @@ export async function onRequestPost({ request, env }) {
     RedirectURL: origin + '/thanks.html?paid=1',
     CancelRedirectURL: origin + '/thanks.html?cancel=1',
     ExternalIdentifier: orderNo || null,
-    DocumentDescription: orderNo ? 'הזמנה מהאתר ' + orderNo : null,
+    DocumentDescription: orderNo ? 'הזמנה מהאתר ' + orderNo + (pickup ? ' (איסוף עצמי)' : '') : null,
     MaximumPayments: env.MAX_PAYMENTS ? Number(env.MAX_PAYMENTS) : null,
     ExpirationHours: 24,
     UpdateOrganizationOnSuccess: true,
