@@ -11,7 +11,12 @@ class Append { constructor(h) { this.h = h; } element(el) { el.append(this.h, { 
 // תמונות שהוסרו מהאתר: חוסמים גם גישה ישירה אליהן
 const REMOVED = new Set(['/img/own/gal-ofer.jpg', '/img/own/gal-zug.jpg']);
 
+// קובצי אימות של Google Search Console: מוגשים ישירות, בלי ההפניה שמורידה את .html. לא להסיר
+const GOOGLE_VERIFY = new Set(['/google77e971627ef3d7e4.html', '/googlef08d29114909cdcd.html']);
+
 export async function onRequest(ctx) {
+  const path = new URL(ctx.request.url).pathname;
+  if (GOOGLE_VERIFY.has(path)) return new Response('google-site-verification: ' + path.slice(1), { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
   if (REMOVED.has(new URL(ctx.request.url).pathname)) return new Response('Gone', { status: 410, headers: { 'Cache-Control': 'no-store' } });
   const res = await ctx.next();
   const url = new URL(ctx.request.url);
