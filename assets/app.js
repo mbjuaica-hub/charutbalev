@@ -109,7 +109,7 @@
   const media = (p, cls) => '<div class="media' + (cls ? ' ' + cls : '') + '">' + (p && p.images && p.images[0] ? '<img src="' + esc(p.images[0]) + '" alt="' + esc(p.name) + '" loading="lazy">' : placeholder(p && p.name)) + '</div>';
   const priceOf = (p) => (p.price ? (varies(p) ? 'מ־' + ils(minPrice(p)) : ils(p.price)) : esc(p.priceText || 'מחיר בפנייה'));
   const purl = (p) => 'product.html?id=' + encodeURIComponent(p.id);
-  const fullImg = (p) => /\/vd\d|img\/(own|ba)\//.test(p.images[0] || '');
+  const fullImg = (p) => /^vd\d|^(memorial-siddur|machzor-set)$/.test(p.id);
   // אותו דגם בכמה צבעים מוצג ככרטיס אחד. השמות מוגדרים ב-config.js, תחת families
   const famOf = (p) => (C.families || []).find((f) => p.name.startsWith(f + ' – ') && !/דמוי עור/.test(p.name)) || '';
   const tone = (p) => p.name.split(' – ')[1] || p.name;
@@ -265,7 +265,7 @@
       const nus = (p) => { const o = p.options.find((x) => x.label === 'נוסח'); return o ? o.vals.map((v) => v.v) : p.nusach ? [p.nusach] : []; };
       const f = { s: '', max: '', n: '' };
       const wrap = $('#chips'); wrap.insertAdjacentHTML('afterend', '<div class="filters" id="filters" hidden></div>');
-      const base = () => (q ? all.map((p) => [hit(p), p]).filter((x, i, a) => x[0] > (a.some((y) => y[0] > 1) ? 1 : 0)).sort((a, b) => b[0] - a[0]).map((x) => x[1]) : cat ? all.filter((p) => p.category === cat) : g ? all.filter((p) => g.cats.includes(p.category)) : []);
+      const base = () => (q ? all.map((p) => [hit(p), p]).filter((x, i, a) => x[0] > (a.filter((y) => y[0] > 1).length > 7 ? 1 : 0)).sort((a, b) => b[0] - a[0]).map((x) => x[1]) : cat ? all.filter((p) => p.category === cat) : g ? all.filter((p) => g.cats.includes(p.category)) : []);
       const grid = () => {
         const full = base(); let list = full.filter((p) => (!f.max || (p.price && minPrice(p) <= +f.max)) && (!f.n || nus(p).includes(f.n)));
         let cards = fold(list); if (cards.length === 1) cards = list.map((p) => [p]); if (f.s) cards = cards.slice().sort((a, b) => (minPrice(a[0]) - minPrice(b[0])) * (f.s === 'up' ? 1 : -1));

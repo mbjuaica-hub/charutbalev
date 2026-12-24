@@ -230,3 +230,6 @@ footer.site .links a{min-height:46px;display:flex;align-items:center;padding:0}
   .tell blockquote{font-size:34px}
 }
 @media (prefers-reduced-motion:no-preference){.bld .stage,header.site{transition:background-color .2s}}
+
+.prose .hint,.prose .upd{font-size:16px;color:var(--muted)}
+.prose .toc,.prose .biz{border:0;background:var(--tint);border-radius:4px}
