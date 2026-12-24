@@ -407,3 +407,12 @@ footer.site a:focus-visible,.lightbox button:focus-visible{outline-color:#FFD479
 @media (max-width:700px){.depts .dept:first-child{grid-column:auto}.depts .dept:first-child .media{aspect-ratio:1/1}}
 /* תפריט במחשב בשורה אחת */
 @media (min-width:1200px){nav.main{gap:18px}nav.main a{white-space:nowrap;font-size:15.5px}}
+
+/* ליטוש 24.12.2026 */
+[hidden]{display:none !important}
+section.wrap:not(.story):not(.cancel-band){padding-top:52px;padding-bottom:52px}
+#bestMedia img{object-fit:contain;width:100%;height:100%}
+footer.site a{display:inline-block;padding:5px 0}
+.brand b{white-space:nowrap}
+@media (max-width:700px){section.wrap:not(.story):not(.cancel-band){padding-top:40px;padding-bottom:40px}}
+@media (max-width:480px){.strip-x{display:none}.cart-w{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.hero .cta .btn{width:100%;max-width:320px;justify-content:center;text-align:center}}

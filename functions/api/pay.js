@@ -37,7 +37,7 @@ export async function onRequestPost({ request, env }) {
     let unit = p.price;
     const chosen = Array.isArray(it.opts) ? it.opts : [];
     // ברקמה, במידה ובקשירה אין ברירת מחדל: בלי בחירה תקינה לא יוצרים תשלום
-    if (p.options.some((g, gi) => ['רקמה', 'מידה', 'קשירה'].includes(p.labels[gi]) && !g.some((x) => x.v === chosen[gi]))) return json({ ok: false, error: 'missing-option' }, 400);
+    if (p.options.some((g, gi) => g.length > 1 && ['רקמה', 'מידה', 'קשירה', 'נוסח', 'נוסח הכתב', 'יד ההנחה', 'תפילין'].includes(p.labels[gi]) && !g.some((x) => x.v === chosen[gi]))) return json({ ok: false, error: 'missing-option' }, 400);
     p.options.forEach((g, gi) => { const o = g.find((x) => x.v === chosen[gi]) || g[0]; unit += o ? o.add : 0; });
     const extra = [];
     for (const a of (it.addons || [])) {
