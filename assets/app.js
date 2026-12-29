@@ -132,23 +132,24 @@
       (many ? '<div class="fam-t" role="group" aria-label="צבעים">' + g.map((x, i) => '<button type="button" aria-pressed="' + !i + '" aria-label="' + esc(tone(x)) + '" data-h="' + esc(purl(x)) + '" data-t="' + esc(tone(x)) + '"><img src="' + esc(x.images[0]) + '" alt="" loading="lazy"></button>').join('') + '</div>' : '') + '</div>'; };
   document.addEventListener('click', (e) => { const b = e.target.closest('.fam-t button'); if (!b) return; const c = b.closest('.card'); c.querySelector('.open').href = b.dataset.h; const im = c.querySelector('.media img'); im.src = b.querySelector('img').src; im.alt = b.dataset.t; c.querySelector('.meta').textContent = b.dataset.t; c.querySelectorAll('.fam-t button').forEach((x) => x.setAttribute('aria-pressed', x === b)); });
 
-  // הרשימה הקבועה בדף המוצר, והחלון שקופץ בכניסה. מי שסגר את החלון לא יראה אותו שוב לאותו סט באותו ביקור
+  // הרשימה הקבועה בדף המוצר, והחלון שקופץ בכניסה. כשהחלון נסגר או כשגוללים הוא מתכווץ ללשונית קטנה שנשארת תמיד
   function matesUi(p, mt, mk, f) {
     const now = () => { const r = f.querySelector('input[data-label="צבע"]:checked'); return r ? r.value : ''; };
-    const box = $('#mates'), KEY = 'tc_set_' + p.set; let pop = null;
+    const box = $('#mates'), KEY = 'tc_set_' + p.set, k = kind(mt[0]); let pop = null;
+    const mini = document.createElement('a'); mini.className = 'mate-mini'; mini.hidden = true; mini.innerHTML = '<img alt=""><span>' + k + '<br>תואם</span>'; document.body.appendChild(mini);
     const draw = () => {
       const c = now();
       box.querySelector('.mates-in').innerHTML = mt.map((x) => { const v = mateView(x, c); return '<a href="' + esc(v.href) + '"><img src="' + esc(v.img) + '" alt=""><span><b>' + esc(x.name) + '</b><small>' + esc(v.note) + '</small></span><strong>' + priceOf(x) + '</strong></a>'; }).join('');
-      if (pop) { const v = mateView(mt[0], c); pop.querySelector('img').src = v.img; pop.querySelector('.go-mate').href = v.href; pop.querySelector('small').textContent = v.note; }
+      const v = mateView(mt[0], c); mini.href = v.href; mini.querySelector('img').src = v.img; mini.setAttribute('aria-label', 'מעבר ל' + mt[0].name + ', ' + v.note);
+      if (pop) { pop.querySelector('img').src = v.img; pop.querySelector('.go-mate').href = v.href; pop.querySelector('small').textContent = v.note; }
     };
     draw(); f.querySelectorAll('input[data-label="צבע"]').forEach((r) => r.addEventListener('change', draw));
-    let seen = qs('from') === 'set'; try { seen = seen || !!sessionStorage.getItem(KEY); } catch (e) {} if (seen) return;
-    const shut = (keep) => { if (!pop) return; const inside = pop.contains(document.activeElement); pop.remove(); pop = null; document.removeEventListener('keydown', onEsc); if (keep) try { sessionStorage.setItem(KEY, '1'); } catch (e) {} if (inside) { const h = $('#prod h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); } };
+    let seen = qs('from') === 'set'; try { seen = seen || !!sessionStorage.getItem(KEY); } catch (e) {} if (seen) { mini.hidden = false; return; }
+    const shut = (keep) => { if (!pop) return; const inside = pop.contains(document.activeElement); pop.remove(); pop = null; mini.hidden = false; document.removeEventListener('keydown', onEsc); if (keep) try { sessionStorage.setItem(KEY, '1'); } catch (e) {} if (inside) mini.focus({ preventScroll: true }); };
     const onEsc = (e) => { if (e.key === 'Escape') shut(true); };
-    let inView = false;
-    if ('IntersectionObserver' in window) new IntersectionObserver((e) => { inView = e[0].isIntersecting; if (inView) shut(false); }, { threshold: .6 }).observe(box);
+    let y0 = scrollY; addEventListener('scroll', () => { if (pop && Math.abs(scrollY - y0) > 160) shut(true); }, { passive: true });
     setTimeout(() => {
-      if (inView) return; const x = mt[0], k = kind(x);
+      const x = mt[0]; y0 = scrollY;
       pop = document.createElement('aside'); pop.className = 'mate-pop'; pop.setAttribute('aria-label', 'יש גם ' + k + ' תואם');
       pop.innerHTML = '<button type="button" class="tool" aria-label="סגירה">' + ico('x') + '</button><img alt=""><div><p role="status">יש גם ' + k + ' באותו עיצוב</p><small></small><a class="btn go-mate">מעבר ל' + k + ', ' + priceOf(x) + '</a></div>';
       document.body.appendChild(pop); draw(); pop.querySelector('button').addEventListener('click', () => shut(true)); pop.querySelector('a').addEventListener('click', () => { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} }); document.addEventListener('keydown', onEsc);
