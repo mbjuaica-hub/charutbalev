@@ -231,7 +231,8 @@
   "photo": "",
   "options": "נוסח=אשכנז|ספרד|עדות המזרח;צבע=בז'|ורוד|חום|כחול|כסף|לבן",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/2095-c1.jpg|חום=https://tfilacharuta.co.il/img/p/2095-c2.jpg|בז'=https://tfilacharuta.co.il/img/p/2095-c3.jpg|לבן=https://tfilacharuta.co.il/img/p/2095-c4.jpg|כסף=https://tfilacharuta.co.il/img/p/2095-c5.jpg|כחול=https://tfilacharuta.co.il/img/p/2095-c6.jpg"
+  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/2095-c1.jpg|חום=https://tfilacharuta.co.il/img/p/2095-c2.jpg|בז'=https://tfilacharuta.co.il/img/p/2095-c3.jpg|לבן=https://tfilacharuta.co.il/img/p/2095-c4.jpg|כסף=https://tfilacharuta.co.il/img/p/2095-c5.jpg|כחול=https://tfilacharuta.co.il/img/p/2095-c6.jpg",
+  "set": "דמוי עור קלאסי"
  },
  {
   "id": "m2120",
@@ -249,7 +250,8 @@
   "photo": "",
   "options": "נוסח=אשכנז|ספרד|עדות המזרח;צבע=בז'|ורוד|חום|כחול|כסף|לבן",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/2120-c1.jpg|חום=https://tfilacharuta.co.il/img/p/2120-c2.jpg|בז'=https://tfilacharuta.co.il/img/p/2120-c3.jpg|לבן=https://tfilacharuta.co.il/img/p/2120-c4.jpg|כסף=https://tfilacharuta.co.il/img/p/2120-c5.jpg|כחול=https://tfilacharuta.co.il/img/p/2120-c6.jpg"
+  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/2120-c1.jpg|חום=https://tfilacharuta.co.il/img/p/2120-c2.jpg|בז'=https://tfilacharuta.co.il/img/p/2120-c3.jpg|לבן=https://tfilacharuta.co.il/img/p/2120-c4.jpg|כסף=https://tfilacharuta.co.il/img/p/2120-c5.jpg|כחול=https://tfilacharuta.co.il/img/p/2120-c6.jpg",
+  "set": "דמוי עור קלאסי"
  },
  {
   "id": "m2235",
@@ -284,7 +286,8 @@
   "photo": "",
   "options": "נוסח=אשכנז|ספרד|עדות המזרח;צבע=בורדו|ורוד",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/2281-c1.jpg|בורדו=https://tfilacharuta.co.il/img/p/2281-c2.jpg"
+  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/2281-c1.jpg|בורדו=https://tfilacharuta.co.il/img/p/2281-c2.jpg",
+  "set": "סקאי"
  },
  {
   "id": "m2231",
@@ -372,7 +375,8 @@
   "photo": "",
   "options": "נוסח=אשכנז|ספרד|עדות המזרח;צבע=בורדו",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "בורדו=https://tfilacharuta.co.il/img/p/2299-c1.jpg"
+  "colorImages": "בורדו=https://tfilacharuta.co.il/img/p/2299-c1.jpg",
+  "set": "סקאי"
  },
  {
   "id": "m2294",
@@ -390,7 +394,8 @@
   "photo": "",
   "options": "נוסח=אשכנז|ספרד|עדות המזרח;צבע=בורדו",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "בורדו=https://tfilacharuta.co.il/img/p/2294-c1.jpg"
+  "colorImages": "בורדו=https://tfilacharuta.co.il/img/p/2294-c1.jpg",
+  "set": "סקאי"
  },
  {
   "id": "m2337",
@@ -588,7 +593,8 @@
   "photo": "",
   "options": "נוסח=עדות המזרח;צבע=אבן&חום|אבן&כחול|אופוויט משי|כחול משי",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "כחול משי=https://tfilacharuta.co.il/img/p/10765-c1.jpg|אבן&amp;כחול=https://tfilacharuta.co.il/img/p/10765-c2.jpg|אופוויט משי=https://tfilacharuta.co.il/img/p/10765-c3.jpg|אבן&amp;חום=https://tfilacharuta.co.il/img/p/10765-c4.jpg"
+  "colorImages": "כחול משי=https://tfilacharuta.co.il/img/p/10765-c1.jpg|אבן&כחול=https://tfilacharuta.co.il/img/p/10765-c2.jpg|אופוויט משי=https://tfilacharuta.co.il/img/p/10765-c3.jpg|אבן&חום=https://tfilacharuta.co.il/img/p/10765-c4.jpg",
+  "set": "כותל"
  },
  {
   "id": "m10760",
@@ -606,7 +612,8 @@
   "photo": "",
   "options": "נוסח=עדות המזרח;צבע=אבן&חום|אבן&כחול|אופוויט משי|חום מריר משי|כחול משי",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "אבן&amp;כחול=https://tfilacharuta.co.il/img/p/10760-c1.jpg|אופוויט משי=https://tfilacharuta.co.il/img/p/10760-c2.jpg|כחול משי=https://tfilacharuta.co.il/img/p/10760-c3.jpg|חום מריר משי=https://tfilacharuta.co.il/img/p/10760-c4.jpg|אבן&amp;חום=https://tfilacharuta.co.il/img/p/10760-c5.jpg"
+  "colorImages": "אבן&כחול=https://tfilacharuta.co.il/img/p/10760-c1.jpg|אופוויט משי=https://tfilacharuta.co.il/img/p/10760-c2.jpg|כחול משי=https://tfilacharuta.co.il/img/p/10760-c3.jpg|חום מריר משי=https://tfilacharuta.co.il/img/p/10760-c4.jpg|אבן&חום=https://tfilacharuta.co.il/img/p/10760-c5.jpg",
+  "set": "כותל"
  },
  {
   "id": "m10770",
@@ -624,7 +631,8 @@
   "photo": "",
   "options": "נוסח=אשכנז|ספרד|עדות המזרח;צבע=אבן&חום|אבן&כחול|אופוויט משי|חום מריר משי|כחול משי",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "אבן&amp;כחול=https://tfilacharuta.co.il/img/p/10770-c1.jpg|אופוויט משי=https://tfilacharuta.co.il/img/p/10770-c2.jpg|כחול משי=https://tfilacharuta.co.il/img/p/10770-c3.jpg|חום מריר משי=https://tfilacharuta.co.il/img/p/10760-c4.jpg|אבן&amp;חום=https://tfilacharuta.co.il/img/p/10770-c4.jpg"
+  "colorImages": "אבן&כחול=https://tfilacharuta.co.il/img/p/10770-c1.jpg|אופוויט משי=https://tfilacharuta.co.il/img/p/10770-c2.jpg|כחול משי=https://tfilacharuta.co.il/img/p/10770-c3.jpg|חום מריר משי=https://tfilacharuta.co.il/img/p/10760-c4.jpg|אבן&חום=https://tfilacharuta.co.il/img/p/10770-c4.jpg",
+  "set": "כותל"
  },
  {
   "id": "m8967",
@@ -678,7 +686,8 @@
   "photo": "",
   "options": "נוסח=אשכנז|ספרד|עדות המזרח;צבע=אופוויט משי|כחול משי",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "כחול משי=https://tfilacharuta.co.il/img/p/14297-c1.jpg|אופוויט משי=https://tfilacharuta.co.il/img/p/14297-c2.jpg"
+  "colorImages": "כחול משי=https://tfilacharuta.co.il/img/p/14297-c1.jpg|אופוויט משי=https://tfilacharuta.co.il/img/p/14297-c2.jpg",
+  "set": "משי"
  },
  {
   "id": "m14320",
@@ -696,7 +705,8 @@
   "photo": "",
   "options": "נוסח=אשכנז|ספרד|עדות המזרח;צבע=אופוויט משי|כחול משי",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "כחול משי=https://tfilacharuta.co.il/img/p/14320-c1.jpg|אופוויט משי=https://tfilacharuta.co.il/img/p/14320-c2.jpg"
+  "colorImages": "כחול משי=https://tfilacharuta.co.il/img/p/14320-c1.jpg|אופוויט משי=https://tfilacharuta.co.il/img/p/14320-c2.jpg",
+  "set": "משי"
  },
  {
   "id": "m1803",
@@ -840,7 +850,8 @@
   "photo": "",
   "options": "נוסח=אשכנז|ספרד|עדות המזרח;צבע=בז'|ורוד|חום|כחול|כסף|לבן",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/2145-c1.jpg|חום=https://tfilacharuta.co.il/img/p/2145-c2.jpg|בז'=https://tfilacharuta.co.il/img/p/2145-c3.jpg|לבן=https://tfilacharuta.co.il/img/p/2145-c4.jpg|כסף=https://tfilacharuta.co.il/img/p/2145-c5.jpg|כחול=https://tfilacharuta.co.il/img/p/2145-c6.jpg"
+  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/2145-c1.jpg|חום=https://tfilacharuta.co.il/img/p/2145-c2.jpg|בז'=https://tfilacharuta.co.il/img/p/2145-c3.jpg|לבן=https://tfilacharuta.co.il/img/p/2145-c4.jpg|כסף=https://tfilacharuta.co.il/img/p/2145-c5.jpg|כחול=https://tfilacharuta.co.il/img/p/2145-c6.jpg",
+  "set": "דמוי עור קלאסי"
  },
  {
   "id": "m15373",
@@ -858,7 +869,8 @@
   "photo": "",
   "options": "נוסח=אשכנז|ספרד|עדות המזרח;צבע=ורוד|חום|כחול|לבן",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/15373-c1.jpg|חום=https://tfilacharuta.co.il/img/p/15373-c2.jpg|לבן=https://tfilacharuta.co.il/img/p/15373-c3.jpg|כחול=https://tfilacharuta.co.il/img/p/15373-c4.jpg"
+  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/15373-c1.jpg|חום=https://tfilacharuta.co.il/img/p/15373-c2.jpg|לבן=https://tfilacharuta.co.il/img/p/15373-c3.jpg|כחול=https://tfilacharuta.co.il/img/p/15373-c4.jpg",
+  "set": "פלקסי"
  },
  {
   "id": "m9658",
@@ -876,7 +888,8 @@
   "photo": "",
   "options": "נוסח=אשכנז|ספרד|עדות המזרח;צבע=ורוד|חום|כחול|לבן",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "לבן=https://tfilacharuta.co.il/img/p/15373-c3.jpg|חום=https://tfilacharuta.co.il/img/p/15373-c2.jpg|כחול=https://tfilacharuta.co.il/img/p/15373-c4.jpg|ורוד=https://tfilacharuta.co.il/img/p/15373-c1.jpg"
+  "colorImages": "לבן=https://tfilacharuta.co.il/img/p/15373-c3.jpg|חום=https://tfilacharuta.co.il/img/p/15373-c2.jpg|כחול=https://tfilacharuta.co.il/img/p/15373-c4.jpg|ורוד=https://tfilacharuta.co.il/img/p/15373-c1.jpg",
+  "set": "פלקסי"
  },
  {
   "id": "m11588",
@@ -912,7 +925,8 @@
   "photo": "",
   "options": "נוסח=אשכנז|ספרד|עדות המזרח;צבע=ורוד|חום|כחול|לבן",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "לבן=https://tfilacharuta.co.il/img/p/8903-c1.jpg|חום=https://tfilacharuta.co.il/img/p/8903-c2.jpg|כחול=https://tfilacharuta.co.il/img/p/8903-c3.jpg|ורוד=https://tfilacharuta.co.il/img/p/8903-c4.jpg"
+  "colorImages": "לבן=https://tfilacharuta.co.il/img/p/8903-c1.jpg|חום=https://tfilacharuta.co.il/img/p/8903-c2.jpg|כחול=https://tfilacharuta.co.il/img/p/8903-c3.jpg|ורוד=https://tfilacharuta.co.il/img/p/8903-c4.jpg",
+  "set": "פלקסי"
  },
  {
   "id": "m8890",
@@ -930,7 +944,8 @@
   "photo": "",
   "options": "נוסח=אשכנז|ספרד|עדות המזרח;צבע=ורוד|חום|כחול|לבן",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "לבן=https://tfilacharuta.co.il/img/p/8890-c1.jpg|ורוד=https://tfilacharuta.co.il/img/p/8890-c2.jpg|חום=https://tfilacharuta.co.il/img/p/8890-c3.jpg|כחול=https://tfilacharuta.co.il/img/p/8890-c4.jpg"
+  "colorImages": "לבן=https://tfilacharuta.co.il/img/p/8890-c1.jpg|ורוד=https://tfilacharuta.co.il/img/p/8890-c2.jpg|חום=https://tfilacharuta.co.il/img/p/8890-c3.jpg|כחול=https://tfilacharuta.co.il/img/p/8890-c4.jpg",
+  "set": "פלקסי"
  },
  {
   "id": "m2389",
@@ -948,7 +963,8 @@
   "photo": "",
   "options": "נוסח=אשכנז|ספרד|עדות המזרח;צבע=בורדו|בז'|חום בהיר|חום כהה|כחול|לבן",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "בז'=https://tfilacharuta.co.il/img/p/2389-c1.jpg|לבן=https://tfilacharuta.co.il/img/p/2389-c2.jpg|כחול=https://tfilacharuta.co.il/img/p/2389-c3.jpg|חום כהה=https://tfilacharuta.co.il/img/p/2389-c4.jpg|חום בהיר=https://tfilacharuta.co.il/img/p/2389-c5.jpg|בורדו=https://tfilacharuta.co.il/img/p/2389-c6.jpg"
+  "colorImages": "בז'=https://tfilacharuta.co.il/img/p/2389-c1.jpg|לבן=https://tfilacharuta.co.il/img/p/2389-c2.jpg|כחול=https://tfilacharuta.co.il/img/p/2389-c3.jpg|חום כהה=https://tfilacharuta.co.il/img/p/2389-c4.jpg|חום בהיר=https://tfilacharuta.co.il/img/p/2389-c5.jpg|בורדו=https://tfilacharuta.co.il/img/p/2389-c6.jpg",
+  "set": "משוחזר רך"
  },
  {
   "id": "m2414",
@@ -966,7 +982,8 @@
   "photo": "",
   "options": "נוסח=אשכנז|ספרד|עדות המזרח;צבע=ורוד|כחול",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/2414-c1.jpg|כחול=https://tfilacharuta.co.il/img/p/2414-c2.jpg"
+  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/2414-c1.jpg|כחול=https://tfilacharuta.co.il/img/p/2414-c2.jpg",
+  "set": "דמוי עור רך"
  },
  {
   "id": "m2488",
@@ -984,7 +1001,8 @@
   "photo": "",
   "options": "נוסח=אשכנז|ספרד|עדות המזרח;צבע=בורדו|בז'|חום בהיר|חום כהה|כחול|לבן",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "בז'=https://tfilacharuta.co.il/img/p/2488-c1.jpg|לבן=https://tfilacharuta.co.il/img/p/2488-c2.jpg|כחול=https://tfilacharuta.co.il/img/p/2488-c3.jpg|חום כהה=https://tfilacharuta.co.il/img/p/2488-c4.jpg|חום בהיר=https://tfilacharuta.co.il/img/p/2488-c5.jpg|בורדו=https://tfilacharuta.co.il/img/p/2488-c6.jpg"
+  "colorImages": "בז'=https://tfilacharuta.co.il/img/p/2488-c1.jpg|לבן=https://tfilacharuta.co.il/img/p/2488-c2.jpg|כחול=https://tfilacharuta.co.il/img/p/2488-c3.jpg|חום כהה=https://tfilacharuta.co.il/img/p/2488-c4.jpg|חום בהיר=https://tfilacharuta.co.il/img/p/2488-c5.jpg|בורדו=https://tfilacharuta.co.il/img/p/2488-c6.jpg",
+  "set": "משוחזר רך"
  },
  {
   "id": "m2442",
@@ -1002,7 +1020,8 @@
   "photo": "",
   "options": "נוסח=אשכנז|ספרד|עדות המזרח;צבע=בורדו|בז'|חום בהיר|חום כהה|כחול|לבן",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "בז'=https://tfilacharuta.co.il/img/p/2442-c1.jpg|לבן=https://tfilacharuta.co.il/img/p/2442-c2.jpg|כחול=https://tfilacharuta.co.il/img/p/2442-c3.jpg|חום כהה=https://tfilacharuta.co.il/img/p/2442-c4.jpg|חום בהיר=https://tfilacharuta.co.il/img/p/2442-c5.jpg|בורדו=https://tfilacharuta.co.il/img/p/2442-c6.jpg"
+  "colorImages": "בז'=https://tfilacharuta.co.il/img/p/2442-c1.jpg|לבן=https://tfilacharuta.co.il/img/p/2442-c2.jpg|כחול=https://tfilacharuta.co.il/img/p/2442-c3.jpg|חום כהה=https://tfilacharuta.co.il/img/p/2442-c4.jpg|חום בהיר=https://tfilacharuta.co.il/img/p/2442-c5.jpg|בורדו=https://tfilacharuta.co.il/img/p/2442-c6.jpg",
+  "set": "משוחזר רך"
  },
  {
   "id": "m2539",
@@ -1020,7 +1039,8 @@
   "photo": "",
   "options": "נוסח=אשכנז|ספרד|עדות המזרח;צבע=בורדו|בז'|חום בהיר|חום כהה|כחול|לבן",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "בז'=https://tfilacharuta.co.il/img/p/2539-c1.jpg|לבן=https://tfilacharuta.co.il/img/p/2539-c2.jpg|כחול=https://tfilacharuta.co.il/img/p/2539-c3.jpg|חום כהה=https://tfilacharuta.co.il/img/p/2539-c4.jpg|חום בהיר=https://tfilacharuta.co.il/img/p/2539-c5.jpg|בורדו=https://tfilacharuta.co.il/img/p/2539-c6.jpg"
+  "colorImages": "בז'=https://tfilacharuta.co.il/img/p/2539-c1.jpg|לבן=https://tfilacharuta.co.il/img/p/2539-c2.jpg|כחול=https://tfilacharuta.co.il/img/p/2539-c3.jpg|חום כהה=https://tfilacharuta.co.il/img/p/2539-c4.jpg|חום בהיר=https://tfilacharuta.co.il/img/p/2539-c5.jpg|בורדו=https://tfilacharuta.co.il/img/p/2539-c6.jpg",
+  "set": "משוחזר רך"
  },
  {
   "id": "m2421",
@@ -1038,7 +1058,8 @@
   "photo": "",
   "options": "נוסח=אשכנז|ספרד|עדות המזרח;צבע=בורדו|בז'|חום כהה|כחול|לבן",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "בז'=https://tfilacharuta.co.il/img/p/2421-c1.jpg|לבן=https://tfilacharuta.co.il/img/p/2421-c2.jpg|כחול=https://tfilacharuta.co.il/img/p/2421-c3.jpg|חום כהה=https://tfilacharuta.co.il/img/p/2421-c4.jpg|בורדו=https://tfilacharuta.co.il/img/p/2421-c5.jpg"
+  "colorImages": "בז'=https://tfilacharuta.co.il/img/p/2421-c1.jpg|לבן=https://tfilacharuta.co.il/img/p/2421-c2.jpg|כחול=https://tfilacharuta.co.il/img/p/2421-c3.jpg|חום כהה=https://tfilacharuta.co.il/img/p/2421-c4.jpg|בורדו=https://tfilacharuta.co.il/img/p/2421-c5.jpg",
+  "set": "למינציה"
  },
  {
   "id": "m2513",
@@ -1056,7 +1077,8 @@
   "photo": "",
   "options": "נוסח=אשכנז|ספרד|עדות המזרח;צבע=בורדו|בז'|חום|כחול|לבן",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "חום=https://tfilacharuta.co.il/img/p/2513-c1.jpg|בז'=https://tfilacharuta.co.il/img/p/2513-c2.jpg|לבן=https://tfilacharuta.co.il/img/p/2513-c3.jpg|כחול=https://tfilacharuta.co.il/img/p/2513-c4.jpg|בורדו=https://tfilacharuta.co.il/img/p/2513-c5.jpg"
+  "colorImages": "חום=https://tfilacharuta.co.il/img/p/2513-c1.jpg|בז'=https://tfilacharuta.co.il/img/p/2513-c2.jpg|לבן=https://tfilacharuta.co.il/img/p/2513-c3.jpg|כחול=https://tfilacharuta.co.il/img/p/2513-c4.jpg|בורדו=https://tfilacharuta.co.il/img/p/2513-c5.jpg",
+  "set": "למינציה"
  },
  {
   "id": "m2467",
@@ -1074,7 +1096,8 @@
   "photo": "",
   "options": "נוסח=אשכנז|ספרד|עדות המזרח;צבע=בורדו|בז'|חום|כחול|לבן",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "חום=https://tfilacharuta.co.il/img/p/2467-c1.jpg|בז'=https://tfilacharuta.co.il/img/p/2467-c2.jpg|לבן=https://tfilacharuta.co.il/img/p/2467-c3.jpg|כחול=https://tfilacharuta.co.il/img/p/2467-c4.jpg|בורדו=https://tfilacharuta.co.il/img/p/2467-c5.jpg"
+  "colorImages": "חום=https://tfilacharuta.co.il/img/p/2467-c1.jpg|בז'=https://tfilacharuta.co.il/img/p/2467-c2.jpg|לבן=https://tfilacharuta.co.il/img/p/2467-c3.jpg|כחול=https://tfilacharuta.co.il/img/p/2467-c4.jpg|בורדו=https://tfilacharuta.co.il/img/p/2467-c5.jpg",
+  "set": "למינציה"
  },
  {
   "id": "m2564",
@@ -1092,7 +1115,8 @@
   "photo": "",
   "options": "נוסח=אשכנז|ספרד|עדות המזרח;צבע=בורדו|בז'|חום|כחול|לבן",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "חום=https://tfilacharuta.co.il/img/p/2564-c1.jpg|בז'=https://tfilacharuta.co.il/img/p/2564-c2.jpg|לבן=https://tfilacharuta.co.il/img/p/2564-c3.jpg|כחול=https://tfilacharuta.co.il/img/p/2564-c4.jpg|בורדו=https://tfilacharuta.co.il/img/p/2564-c5.jpg"
+  "colorImages": "חום=https://tfilacharuta.co.il/img/p/2564-c1.jpg|בז'=https://tfilacharuta.co.il/img/p/2564-c2.jpg|לבן=https://tfilacharuta.co.il/img/p/2564-c3.jpg|כחול=https://tfilacharuta.co.il/img/p/2564-c4.jpg|בורדו=https://tfilacharuta.co.il/img/p/2564-c5.jpg",
+  "set": "למינציה"
  },
  {
   "id": "m13452",
@@ -1128,7 +1152,8 @@
   "photo": "",
   "options": "צבע=אבן&חום|אבן&כחול|אופוויט משי|חום מריר משי|כחול משי",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "אופוויט משי=https://tfilacharuta.co.il/img/p/11065-c1.jpg|כחול משי=https://tfilacharuta.co.il/img/p/11065-c2.jpg|חום מריר משי=https://tfilacharuta.co.il/img/p/11065-c3.jpg|אבן&amp;חום=https://tfilacharuta.co.il/img/p/11065-c4.jpg|אבן&amp;כחול=https://tfilacharuta.co.il/img/p/11065-c5.jpg"
+  "colorImages": "אופוויט משי=https://tfilacharuta.co.il/img/p/11065-c1.jpg|כחול משי=https://tfilacharuta.co.il/img/p/11065-c2.jpg|חום מריר משי=https://tfilacharuta.co.il/img/p/11065-c3.jpg|אבן&חום=https://tfilacharuta.co.il/img/p/11065-c4.jpg|אבן&כחול=https://tfilacharuta.co.il/img/p/11065-c5.jpg",
+  "set": "כותל"
  },
  {
   "id": "m3154",
@@ -1164,7 +1189,8 @@
   "photo": "",
   "options": "צבע=אופוויט משי|כחול משי",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "כחול משי=https://tfilacharuta.co.il/img/p/12738-c1.jpg|אופוויט משי=https://tfilacharuta.co.il/img/p/12738-c2.jpg"
+  "colorImages": "כחול משי=https://tfilacharuta.co.il/img/p/12738-c1.jpg|אופוויט משי=https://tfilacharuta.co.il/img/p/12738-c2.jpg",
+  "set": "משי"
  },
  {
   "id": "m2170",
@@ -1182,7 +1208,8 @@
   "photo": "",
   "options": "צבע=בז'|ורוד|חום|כחול|כסף|לבן",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/2170-c1.jpg|חום=https://tfilacharuta.co.il/img/p/2170-c2.jpg|בז'=https://tfilacharuta.co.il/img/p/2170-c3.jpg|לבן=https://tfilacharuta.co.il/img/p/2170-c4.jpg|כסף=https://tfilacharuta.co.il/img/p/2170-c5.jpg|כחול=https://tfilacharuta.co.il/img/p/2170-c6.jpg"
+  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/2170-c1.jpg|חום=https://tfilacharuta.co.il/img/p/2170-c2.jpg|בז'=https://tfilacharuta.co.il/img/p/2170-c3.jpg|לבן=https://tfilacharuta.co.il/img/p/2170-c4.jpg|כסף=https://tfilacharuta.co.il/img/p/2170-c5.jpg|כחול=https://tfilacharuta.co.il/img/p/2170-c6.jpg",
+  "set": "דמוי עור קלאסי"
  },
  {
   "id": "m14280",
@@ -1200,7 +1227,8 @@
   "photo": "",
   "options": "צבע=אופוויט משי|כחול משי",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "כחול משי=https://tfilacharuta.co.il/img/p/14280-c1.jpg|אופוויט משי=https://tfilacharuta.co.il/img/p/14280-c2.jpg"
+  "colorImages": "כחול משי=https://tfilacharuta.co.il/img/p/14280-c1.jpg|אופוויט משי=https://tfilacharuta.co.il/img/p/14280-c2.jpg",
+  "set": "משי"
  },
  {
   "id": "m2183",
@@ -1218,7 +1246,8 @@
   "photo": "",
   "options": "צבע=בז'|ורוד|חום|כחול|כסף|לבן",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/2183-c1.jpg|חום=https://tfilacharuta.co.il/img/p/2183-c2.jpg|בז'=https://tfilacharuta.co.il/img/p/2183-c3.jpg|לבן=https://tfilacharuta.co.il/img/p/2183-c4.jpg|כסף=https://tfilacharuta.co.il/img/p/2183-c5.jpg|כחול=https://tfilacharuta.co.il/img/p/2183-c6.jpg"
+  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/2183-c1.jpg|חום=https://tfilacharuta.co.il/img/p/2183-c2.jpg|בז'=https://tfilacharuta.co.il/img/p/2183-c3.jpg|לבן=https://tfilacharuta.co.il/img/p/2183-c4.jpg|כסף=https://tfilacharuta.co.il/img/p/2183-c5.jpg|כחול=https://tfilacharuta.co.il/img/p/2183-c6.jpg",
+  "set": "דמוי עור קלאסי"
  },
  {
   "id": "m8913",
@@ -1236,7 +1265,8 @@
   "photo": "",
   "options": "צבע=ורוד|חום|כחול|לבן",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "לבן=https://tfilacharuta.co.il/img/p/8913-c1.jpg|ורוד=https://tfilacharuta.co.il/img/p/8913-c2.jpg|חום=https://tfilacharuta.co.il/img/p/8913-c3.jpg|כחול=https://tfilacharuta.co.il/img/p/8913-c4.jpg"
+  "colorImages": "לבן=https://tfilacharuta.co.il/img/p/8913-c1.jpg|ורוד=https://tfilacharuta.co.il/img/p/8913-c2.jpg|חום=https://tfilacharuta.co.il/img/p/8913-c3.jpg|כחול=https://tfilacharuta.co.il/img/p/8913-c4.jpg",
+  "set": "פלקסי"
  },
  {
   "id": "m2197",
@@ -1254,7 +1284,8 @@
   "photo": "",
   "options": "צבע=בז'|ורוד|חום|כחול|כסף|לבן",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/2197-c1.jpg|חום=https://tfilacharuta.co.il/img/p/2197-c2.jpg|בז'=https://tfilacharuta.co.il/img/p/2197-c3.jpg|לבן=https://tfilacharuta.co.il/img/p/2197-c4.jpg|כסף=https://tfilacharuta.co.il/img/p/2197-c5.jpg|כחול=https://tfilacharuta.co.il/img/p/2197-c6.jpg"
+  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/2197-c1.jpg|חום=https://tfilacharuta.co.il/img/p/2197-c2.jpg|בז'=https://tfilacharuta.co.il/img/p/2197-c3.jpg|לבן=https://tfilacharuta.co.il/img/p/2197-c4.jpg|כסף=https://tfilacharuta.co.il/img/p/2197-c5.jpg|כחול=https://tfilacharuta.co.il/img/p/2197-c6.jpg",
+  "set": "דמוי עור קלאסי"
  },
  {
   "id": "m2585",
@@ -1272,7 +1303,8 @@
   "photo": "",
   "options": "צבע=בורדו|בז'|חום בהיר|חום כהה|לבן",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "בז'=https://tfilacharuta.co.il/img/p/2585-c1.jpg|לבן=https://tfilacharuta.co.il/img/p/2585-c2.jpg|חום כהה=https://tfilacharuta.co.il/img/p/2585-c3.jpg|חום בהיר=https://tfilacharuta.co.il/img/p/2585-c4.jpg|בורדו=https://tfilacharuta.co.il/img/p/2585-c5.jpg"
+  "colorImages": "בז'=https://tfilacharuta.co.il/img/p/2585-c1.jpg|לבן=https://tfilacharuta.co.il/img/p/2585-c2.jpg|חום כהה=https://tfilacharuta.co.il/img/p/2585-c3.jpg|חום בהיר=https://tfilacharuta.co.il/img/p/2585-c4.jpg|בורדו=https://tfilacharuta.co.il/img/p/2585-c5.jpg",
+  "set": "משוחזר רך"
  },
  {
   "id": "m2611",
@@ -1290,7 +1322,8 @@
   "photo": "",
   "options": "צבע=בורדו|בז'|חום בהיר|חום כהה|כחול|לבן",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "בז'=https://tfilacharuta.co.il/img/p/2611-c1.jpg|לבן=https://tfilacharuta.co.il/img/p/2611-c2.jpg|כחול=https://tfilacharuta.co.il/img/p/2611-c3.jpg|חום כהה=https://tfilacharuta.co.il/img/p/2611-c4.jpg|חום בהיר=https://tfilacharuta.co.il/img/p/2611-c5.jpg|בורדו=https://tfilacharuta.co.il/img/p/2611-c6.jpg"
+  "colorImages": "בז'=https://tfilacharuta.co.il/img/p/2611-c1.jpg|לבן=https://tfilacharuta.co.il/img/p/2611-c2.jpg|כחול=https://tfilacharuta.co.il/img/p/2611-c3.jpg|חום כהה=https://tfilacharuta.co.il/img/p/2611-c4.jpg|חום בהיר=https://tfilacharuta.co.il/img/p/2611-c5.jpg|בורדו=https://tfilacharuta.co.il/img/p/2611-c6.jpg",
+  "set": "משוחזר רך"
  },
  {
   "id": "m2596",
@@ -1308,7 +1341,8 @@
   "photo": "",
   "options": "צבע=בז'|ברונזה|ורוד|חום|כחול|כסף|לבן",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/2596-c1.jpg|חום=https://tfilacharuta.co.il/img/p/2596-c2.jpg|בז'=https://tfilacharuta.co.il/img/p/2596-c3.jpg|לבן=https://tfilacharuta.co.il/img/p/2596-c4.jpg|כסף=https://tfilacharuta.co.il/img/p/2596-c5.jpg|כחול=https://tfilacharuta.co.il/img/p/2596-c6.jpg"
+  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/2596-c1.jpg|חום=https://tfilacharuta.co.il/img/p/2596-c2.jpg|בז'=https://tfilacharuta.co.il/img/p/2596-c3.jpg|לבן=https://tfilacharuta.co.il/img/p/2596-c4.jpg|כסף=https://tfilacharuta.co.il/img/p/2596-c5.jpg|כחול=https://tfilacharuta.co.il/img/p/2596-c6.jpg",
+  "set": "דמוי עור רך"
  },
  {
   "id": "m2304",
@@ -1326,7 +1360,8 @@
   "photo": "",
   "options": "צבע=בורדו|ורוד",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/2304-c1.jpg|בורדו=https://tfilacharuta.co.il/img/p/2304-c2.jpg"
+  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/2304-c1.jpg|בורדו=https://tfilacharuta.co.il/img/p/2304-c2.jpg",
+  "set": "סקאי"
  },
  {
   "id": "m2624",
@@ -1344,7 +1379,8 @@
   "photo": "",
   "options": "צבע=בורדו|בז'|ורוד|חום|כחול|לבן",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/2624-c1.jpg|חום=https://tfilacharuta.co.il/img/p/2624-c2.jpg|לבן=https://tfilacharuta.co.il/img/p/2624-c3.jpg|כחול=https://tfilacharuta.co.il/img/p/2624-c4.jpg"
+  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/2624-c1.jpg|חום=https://tfilacharuta.co.il/img/p/2624-c2.jpg|לבן=https://tfilacharuta.co.il/img/p/2624-c3.jpg|כחול=https://tfilacharuta.co.il/img/p/2624-c4.jpg",
+  "set": "למינציה"
  },
  {
   "id": "m9929",
@@ -1434,7 +1470,8 @@
   "photo": "",
   "options": "נוסח=אשכנז|ספרד|עדות המזרח;צבע=בז'|ורוד|חום|לבן",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/2257-c1.jpg|חום=https://tfilacharuta.co.il/img/p/2257-c2.jpg|בז'=https://tfilacharuta.co.il/img/p/2257-c3.jpg|לבן=https://tfilacharuta.co.il/img/p/2257-c4.jpg"
+  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/2257-c1.jpg|חום=https://tfilacharuta.co.il/img/p/2257-c2.jpg|בז'=https://tfilacharuta.co.il/img/p/2257-c3.jpg|לבן=https://tfilacharuta.co.il/img/p/2257-c4.jpg",
+  "set": "דמוי עור קלאסי"
  },
  {
   "id": "m2240",
@@ -1452,7 +1489,8 @@
   "photo": "",
   "options": "נוסח=אשכנז|ספרד|עדות המזרח;צבע=בז'|ורוד|חום|כחול|לבן",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "כחול=https://tfilacharuta.co.il/img/p/2240-c1.jpg|ורוד=https://tfilacharuta.co.il/img/p/2240-c2.jpg|חום=https://tfilacharuta.co.il/img/p/2240-c3.jpg|בז'=https://tfilacharuta.co.il/img/p/2240-c4.jpg|לבן=https://tfilacharuta.co.il/img/p/2240-c5.jpg"
+  "colorImages": "כחול=https://tfilacharuta.co.il/img/p/2240-c1.jpg|ורוד=https://tfilacharuta.co.il/img/p/2240-c2.jpg|חום=https://tfilacharuta.co.il/img/p/2240-c3.jpg|בז'=https://tfilacharuta.co.il/img/p/2240-c4.jpg|לבן=https://tfilacharuta.co.il/img/p/2240-c5.jpg",
+  "set": "דמוי עור קלאסי"
  },
  {
   "id": "m9280",
@@ -1650,7 +1688,8 @@
   "photo": "",
   "options": "נוסח=אשכנז|ספרד|עדות המזרח;צבע=אופוויט משי|כחול משי",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "כחול משי=https://tfilacharuta.co.il/img/p/14347-c1.jpg|אופוויט משי=https://tfilacharuta.co.il/img/p/14347-c2.jpg"
+  "colorImages": "כחול משי=https://tfilacharuta.co.il/img/p/14347-c1.jpg|אופוויט משי=https://tfilacharuta.co.il/img/p/14347-c2.jpg",
+  "set": "משי"
  },
  {
   "id": "m2078",
@@ -1668,7 +1707,8 @@
   "photo": "",
   "options": "נוסח=אשכנז|ספרד|עדות המזרח;צבע=בז'|ורוד|חום|לבן",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/2078-c1.jpg|חום=https://tfilacharuta.co.il/img/p/2078-c2.jpg|בז'=https://tfilacharuta.co.il/img/p/2078-c3.jpg|לבן=https://tfilacharuta.co.il/img/p/2078-c4.jpg"
+  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/2078-c1.jpg|חום=https://tfilacharuta.co.il/img/p/2078-c2.jpg|בז'=https://tfilacharuta.co.il/img/p/2078-c3.jpg|לבן=https://tfilacharuta.co.il/img/p/2078-c4.jpg",
+  "set": "דמוי עור קלאסי"
  },
  {
   "id": "m1911",
@@ -1686,7 +1726,8 @@
   "photo": "",
   "options": "נוסח=אשכנז|ספרד|עדות המזרח;צבע=בז'|ורוד|חום|לבן",
   "addons": "הטבעת שם:20:טקסט",
-  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/1911-c1.jpg|חום=https://tfilacharuta.co.il/img/p/1911-c2.jpg|בז'=https://tfilacharuta.co.il/img/p/1911-c3.jpg|לבן=https://tfilacharuta.co.il/img/p/1911-c4.jpg"
+  "colorImages": "ורוד=https://tfilacharuta.co.il/img/p/1911-c1.jpg|חום=https://tfilacharuta.co.il/img/p/1911-c2.jpg|בז'=https://tfilacharuta.co.il/img/p/1911-c3.jpg|לבן=https://tfilacharuta.co.il/img/p/1911-c4.jpg",
+  "set": "דמוי עור קלאסי"
  },
  {
   "id": "tallit-design-blue",

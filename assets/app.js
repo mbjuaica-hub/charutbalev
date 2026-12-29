@@ -53,7 +53,7 @@
   function toast(msg) { const t = $('.toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600); }
 
   /* ---------- מוצרים ---------- */
-  const HEB = { 'מזהה': 'id', 'שם': 'name', 'שם המוצר': 'name', 'קטגוריה': 'category', 'מחיר': 'price', 'תיאור': 'description', 'נוסח': 'nusach', 'תמונה': 'image', 'תמונה 1': 'image', 'תמונה 2': 'image2', 'תמונה 3': 'image3', 'תמונה 4': 'image4', 'תמונה 5': 'image5', 'מומלץ': 'featured', 'מוצג באתר': 'active', 'מוצג': 'active', 'הקדשה': 'dedication', 'תמונה לחריטה': 'photo', 'אפשרויות': 'options', 'תוספות': 'addons', 'תמונות לפי צבע': 'colorImages' };
+  const HEB = { 'מזהה': 'id', 'שם': 'name', 'שם המוצר': 'name', 'קטגוריה': 'category', 'מחיר': 'price', 'תיאור': 'description', 'נוסח': 'nusach', 'תמונה': 'image', 'תמונה 1': 'image', 'תמונה 2': 'image2', 'תמונה 3': 'image3', 'תמונה 4': 'image4', 'תמונה 5': 'image5', 'מומלץ': 'featured', 'מוצג באתר': 'active', 'מוצג': 'active', 'הקדשה': 'dedication', 'תמונה לחריטה': 'photo', 'אפשרויות': 'options', 'תוספות': 'addons', 'תמונות לפי צבע': 'colorImages', 'סט': 'set' };
   function parseCSV(text) {
     const rows = []; let row = [], f = '', q = false;
     for (let i = 0; i < text.length; i++) {
@@ -114,10 +114,46 @@
   const famOf = (p) => (C.families || []).find((f) => p.name.startsWith(f + ' – ') && !/דמוי עור/.test(p.name)) || '';
   const tone = (p) => p.name.split(' – ')[1] || p.name;
   function fold(list) { const out = [], by = {}; list.forEach((p) => { const f = famOf(p); if (!f) { out.push([p]); return; } if (by[f]) by[f].push(p); else out.push(by[f] = [p]); }); return out; }
+  // סטים תואמים: מוצרים עם אותו ערך בשדה set (בגיליון: "סט"). בסידור מציעים תהילים, בתהילים סידור, ובחומש ובמחזור את שניהם
+  const kind = (p) => (/^תהילים/.test(p.name) ? 'תהילים' : /^סידור/.test(p.name) ? 'סידור' : '');
+  const sizeOf = (p) => (p.name.match(/גדול|בינוני|כיס|אלבומי/) || [''])[0];
+  function mates(p, list) {
+    if (!p.set) return [];
+    const near = (x) => (sizeOf(x) === sizeOf(p) ? 0 : 1);
+    return list.filter((x) => x.id !== p.id && x.set === p.set && kind(x) && kind(x) !== kind(p)).sort((a, b) => (kind(a) === kind(b) ? 0 : kind(a) === 'תהילים' ? -1 : 1) || near(a) - near(b));
+  }
+  // אותו צבע שהלקוח בחר, אם הוא קיים גם במוצר התואם
+  function mateView(x, color) {
+    const has = !!color && x.options.some((g) => g.label === 'צבע' && g.vals.some((o) => o.v === color)), im = has && x.colorImgs[color];
+    return { href: purl(x) + '&from=set' + (has ? '&color=' + encodeURIComponent(color) : ''), img: im || x.images[0], note: has ? 'גם בצבע ' + color + (im ? '' : ' (בתמונה צבע אחר)') : 'בצבעים אחרים' };
+  }
   const card = (g) => { g = Array.isArray(g) ? g : [g]; const p = g[0], many = g.length > 1;
     return '<div class="card' + (fullImg(p) ? ' full' : '') + '"><a class="open" href="' + purl(p) + '">' + media(p) + '<span class="info"><span class="name">' + esc(many ? famOf(p) : p.name) + '</span>' + (many ? '<span class="meta">' + esc(tone(p)) + '</span>' : p.nusach ? '<span class="meta">נוסח ' + esc(p.nusach) + '</span>' : '') + '<span class="price">' + priceOf(p) + '</span></span></a>' +
       (many ? '<div class="fam-t" role="group" aria-label="צבעים">' + g.map((x, i) => '<button type="button" aria-pressed="' + !i + '" aria-label="' + esc(tone(x)) + '" data-h="' + esc(purl(x)) + '" data-t="' + esc(tone(x)) + '"><img src="' + esc(x.images[0]) + '" alt="" loading="lazy"></button>').join('') + '</div>' : '') + '</div>'; };
   document.addEventListener('click', (e) => { const b = e.target.closest('.fam-t button'); if (!b) return; const c = b.closest('.card'); c.querySelector('.open').href = b.dataset.h; const im = c.querySelector('.media img'); im.src = b.querySelector('img').src; im.alt = b.dataset.t; c.querySelector('.meta').textContent = b.dataset.t; c.querySelectorAll('.fam-t button').forEach((x) => x.setAttribute('aria-pressed', x === b)); });
+
+  // הרשימה הקבועה בדף המוצר, והחלון שקופץ בכניסה. מי שסגר את החלון לא יראה אותו שוב לאותו סט באותו ביקור
+  function matesUi(p, mt, mk, f) {
+    const now = () => { const r = f.querySelector('input[data-label="צבע"]:checked'); return r ? r.value : ''; };
+    const box = $('#mates'), KEY = 'tc_set_' + p.set; let pop = null;
+    const draw = () => {
+      const c = now();
+      box.querySelector('.mates-in').innerHTML = mt.map((x) => { const v = mateView(x, c); return '<a href="' + esc(v.href) + '"><img src="' + esc(v.img) + '" alt=""><span><b>' + esc(x.name) + '</b><small>' + esc(v.note) + '</small></span><strong>' + priceOf(x) + '</strong></a>'; }).join('');
+      if (pop) { const v = mateView(mt[0], c); pop.querySelector('img').src = v.img; pop.querySelector('.go-mate').href = v.href; pop.querySelector('small').textContent = v.note; }
+    };
+    draw(); f.querySelectorAll('input[data-label="צבע"]').forEach((r) => r.addEventListener('change', draw));
+    let seen = qs('from') === 'set'; try { seen = seen || !!sessionStorage.getItem(KEY); } catch (e) {} if (seen) return;
+    const shut = (keep) => { if (!pop) return; const inside = pop.contains(document.activeElement); pop.remove(); pop = null; document.removeEventListener('keydown', onEsc); if (keep) try { sessionStorage.setItem(KEY, '1'); } catch (e) {} if (inside) { const h = $('#prod h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); } };
+    const onEsc = (e) => { if (e.key === 'Escape') shut(true); };
+    let inView = false;
+    if ('IntersectionObserver' in window) new IntersectionObserver((e) => { inView = e[0].isIntersecting; if (inView) shut(false); }, { threshold: .6 }).observe(box);
+    setTimeout(() => {
+      if (inView) return; const x = mt[0], k = kind(x);
+      pop = document.createElement('aside'); pop.className = 'mate-pop'; pop.setAttribute('aria-label', 'יש גם ' + k + ' תואם');
+      pop.innerHTML = '<button type="button" class="tool" aria-label="סגירה">' + ico('x') + '</button><img alt=""><div><p role="status">יש גם ' + k + ' באותו עיצוב</p><small></small><a class="btn go-mate">מעבר ל' + k + ', ' + priceOf(x) + '</a></div>';
+      document.body.appendChild(pop); draw(); pop.querySelector('button').addEventListener('click', () => shut(true)); pop.querySelector('a').addEventListener('click', () => { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} }); document.addEventListener('keydown', onEsc);
+    }, 1200);
+  }
 
   /* ---------- הסידור החי: בונים את סידור ההנצחה על הכריכה עצמה ---------- */
   const EG = { img: 'img/own/saba-engr.webp', ded: 'לע״נ הרב משה ביטון זצ״ל' };
@@ -302,6 +338,7 @@
         $('#pw').innerHTML = p.images.slice(1, 3).map((u) => '<figure><img src="' + esc(u) + '" alt="' + esc(p.name) + ', עבודה שעשינו" loading="lazy"></figure>').join(''); builder($('#live'), p, 'h1'); return;
       }
       const sib = famOf(p) ? (await products()).filter((x) => famOf(x) === famOf(p)) : [];
+      const mt = mates(p, await products()), mk = [...new Set(mt.map(kind))].join(' ו');
       const photoAddon = p.addons.some((a) => a.flag === 'תמונה');
       const sizeGuide = (q) => !q.sizeGuide ? '' : '<details class="size-guide"><summary>איזו מידה מתאימה לי?</summary><table><thead><tr><th scope="col">מידה</th><th scope="col">גודל בס"מ</th><th scope="col">גובה מתאים</th></tr></thead><tbody>' + q.sizeGuide.split('|').map((r) => { const c = r.split(','); return '<tr><th scope="row">' + esc(c[0]) + '</th><td dir="ltr">' + esc(c[1]) + '</td><td>' + esc(c[2]) + '</td></tr>'; }).join('') + '</tbody></table><p>המידות משוערות ויכולות להשתנות מעט. מתלבטים? כתבו לנו גובה בוואטסאפ ונעזור לבחור.</p></details>';
       const showPreview = yes(p.dedication) || yes(p.photo) || photoAddon;
@@ -314,7 +351,7 @@
         (showPreview ? '<div class="order-steps" role="group" aria-label="שלבי ההזמנה"><span>1. בוחרים אפשרויות</span><span>2. הקדשה ותמונה</span><span>3. סקיצה לאישור</span></div>' : '') +
         (sib.length > 1 ? '<div class="field"><span class="lbl">הצבע: ' + esc(tone(p)) + '</span><div class="sibs">' + sib.map((x) => '<a href="' + esc(purl(x)) + '" aria-label="' + esc(tone(x)) + '"' + (x.id === p.id ? ' aria-current="true"' : '') + '><img src="' + esc(x.images[0]) + '" alt=""></a>').join('') + '</div></div>' : '') +
         (p.nusach ? '<div><strong>נוסח:</strong> ' + esc(p.nusach) + '</div>' : '') +
-        (p.description ? '<p class="desc">' + esc(p.description) + '</p>' : '') + opts + addonsHtml +
+        (p.description ? '<p class="desc">' + esc(p.description) + '</p>' : '') + (mt.length ? '<section class="mates" id="mates" aria-labelledby="matesH"><h2 id="matesH">יש גם ' + mk + ' באותו עיצוב</h2><div class="mates-in"></div></section>' : '') + opts + addonsHtml +
         (yes(p.dedication) || photoAddon ? '<div class="field" id="dedField"' + (yes(p.dedication) ? '' : ' hidden') + '><label for="ded">טקסט ההקדשה</label><textarea id="ded" maxlength="200" placeholder="לדוגמה: לעילוי נשמת סבא היקר..."></textarea><small>עד 200 תווים. אפשר לכתוב כמה שורות.</small></div>' : '') +
         (yes(p.photo) || photoAddon ? '<div class="field" id="photoField"' + (yes(p.photo) ? '' : ' hidden') + '><span class="lbl">תמונה לחריטה</span><input type="file" id="photo" accept="image/*" class="sr"><label for="photo" class="btn ghost" id="photoLbl" style="font-weight:500">בחירת תמונה מהטלפון</label><small>תמונה ברורה של הפנים, באור טוב. אם צריך תמונה אחרת, נחזור אליך. התמונה נשלחת אלינו רק עם ההזמנה, לצורך הכנת החריטה. <a href="privacy.html">פרטיות</a></small></div>' : '') +
         (yes(p.custom) ? '<a class="btn" href="' + wa('היי, אני רוצה טלית בעיצוב אישי, ראיתי באתר את ' + p.name) + '" target="_blank" rel="noopener">ספרו לנו מה תרצו, בוואטסאפ</a><p class="err" id="addErr" role="alert"></p><div hidden>' : '<div>') +
@@ -341,7 +378,9 @@
       f.querySelectorAll('input[type=checkbox][data-ai]').forEach((cb) => cb.addEventListener('change', () => { const tx = f.querySelector('.addon-txt[data-ai="' + cb.dataset.ai + '"]'); if (tx) { tx.hidden = !cb.checked; if (cb.checked) tx.focus(); } refresh(); }));
       f.querySelectorAll('.addon-txt').forEach((tx) => tx.addEventListener('input', refresh));
       f.querySelectorAll('input[type=radio][data-label]').forEach((r) => r.addEventListener('change', () => { showColor(r.value); refresh(); }));
+      const want = qs('color'); if (want) { const r = [...f.querySelectorAll('input[data-label="צבע"]')].find((x) => x.value === want); if (r) r.checked = true; }
       f.querySelectorAll('input[type=radio][data-label]:checked').forEach((r) => showColor(r.value));
+      if (mt.length) matesUi(p, mt, mk, f);
       let photoData = '', skJob = null;
       const ph = $('#photo');
       if (ph) { ph.addEventListener('click', () => sketch.then((s) => s && s.warm())); ph.addEventListener('change', async () => {
