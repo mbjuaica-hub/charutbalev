@@ -259,3 +259,4 @@ footer.site .links a{min-height:46px;display:flex;align-items:center;padding:0}
 @media (min-width:761px){.mate-pop{inset-inline:auto;right:24px;bottom:24px;width:390px}.mate-mini,.sticky-buy[hidden] ~ .mate-mini{left:auto;right:0;bottom:24px;border:1.5px solid var(--ink);border-right:0;border-radius:4px 0 0 4px}}
 @media (prefers-reduced-motion:no-preference){.mate-pop{animation:matein .25s ease-out}@keyframes matein{from{transform:translateY(24px);opacity:0}}}
 @media print{.mate-pop,.mate-mini{display:none}}
+@media (min-width:761px){body:has(.mate-mini) footer.site{padding-bottom:96px}}
